@@ -31,7 +31,7 @@ type ConsultationRow = {
   created_at: string;
 };
 
-type FilterKey = "all" | "new" | "in_review" | "other";
+type FilterKey = "all" | "new" | "under_review" | "other";
 
 export function ConsultationsManager({ requests }: { requests: ConsultationRow[] }) {
   const router = useRouter();
@@ -55,10 +55,10 @@ export function ConsultationsManager({ requests }: { requests: ConsultationRow[]
   const filtered = React.useMemo(() => {
     if (filter === "all") return requests;
     if (filter === "new") return requests.filter((r) => r.status === "new");
-    if (filter === "in_review") {
-      return requests.filter((r) => r.status === "in_review");
+    if (filter === "under_review") {
+      return requests.filter((r) => r.status === "under_review");
     }
-    return requests.filter((r) => r.status !== "new" && r.status !== "in_review");
+    return requests.filter((r) => r.status !== "new" && r.status !== "under_review");
   }, [filter, requests]);
 
   function selectRow(row: ConsultationRow) {
@@ -74,7 +74,7 @@ export function ConsultationsManager({ requests }: { requests: ConsultationRow[]
   const counts = {
     all: requests.length,
     new: requests.filter((r) => r.status === "new").length,
-    in_review: requests.filter((r) => r.status === "in_review").length,
+    under_review: requests.filter((r) => r.status === "under_review").length,
   };
 
   const fieldClass =
@@ -89,7 +89,7 @@ export function ConsultationsManager({ requests }: { requests: ConsultationRow[]
             [
               { key: "all", label: `Toutes (${counts.all})` },
               { key: "new", label: `Nouvelles (${counts.new})` },
-              { key: "in_review", label: `En examen (${counts.in_review})` },
+              { key: "under_review", label: `En examen (${counts.under_review})` },
               { key: "other", label: "Traitées" },
             ] as const
           ).map((tab) => (
