@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Clock,
   Compass,
   HeartHandshake,
   Lock,
@@ -18,6 +19,7 @@ import { getAllExpertises } from "@/content/expertises";
 import {
   APPROACH_STEPS,
   CORE_VALUES,
+  INSTITUTIONAL_DETAILS,
   MEDIA_ASSETS,
   PUBLIC_AUDIENCES,
   SITE_IDENTITY,
@@ -278,15 +280,15 @@ export default async function HomePage() {
       <section className="border-t border-stone-200/80 bg-ivory-50 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-8 rounded border border-stone-200 bg-ivory-100/50 p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-4">
               <p className="eyebrow text-gold-600">Contact</p>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-navy-950">
                 Joindre {SITE_IDENTITY.leadLawyer}
               </h2>
             </div>
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-8">
               <div className="flex items-start gap-3.5">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
@@ -302,7 +304,7 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
@@ -322,6 +324,25 @@ export default async function HomePage() {
                     <span>Formulaire de contact</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </Link>
+                </div>
+              </div>
+              <div className="flex items-start gap-3.5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
+                  <Clock className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                    Horaires
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-navy-950">
+                    {INSTITUTIONAL_DETAILS.hours.confirmed &&
+                    INSTITUTIONAL_DETAILS.hours.value
+                      ? INSTITUTIONAL_DETAILS.hours.value
+                      : "Sur accord préalable"}
+                  </p>
+                  <p className="text-xs text-stone-500">
+                    Présentiel, téléphone ou WhatsApp
+                  </p>
                 </div>
               </div>
             </div>

@@ -33,74 +33,70 @@ export default function ExpertisesPage() {
 
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {expertises.map((item, idx) => (
               <Reveal key={item.slug} delay={idx * 0.04} className="h-full">
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_2px_14px_rgba(15,31,51,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-400/70 hover:shadow-[0_18px_40px_rgba(15,31,51,0.1)]">
+                <article className="group flex h-full flex-col overflow-hidden rounded border border-stone-200 bg-ivory-50 shadow-[0_2px_12px_rgba(15,31,51,0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-400/70 hover:shadow-[0_14px_32px_rgba(15,31,51,0.08)]">
                   <Link
                     href={`/expertises/${item.slug}`}
-                    className="relative block aspect-[16/9] overflow-hidden bg-slate-100"
+                    className="relative block aspect-[16/10] overflow-hidden bg-ivory-100"
                   >
                     <Image
                       src={item.image.src}
                       alt={item.image.alt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                     />
                     <div
                       className="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-navy-950/20 to-transparent"
                       aria-hidden="true"
                     />
-                    <span className="absolute top-4 right-4 rounded-full bg-white/95 px-3 py-1 text-[0.7rem] font-bold tracking-wider text-navy-950 shadow-sm">
+                    <span className="absolute top-3 right-3 rounded-sm bg-ivory-50/95 px-2.5 py-0.5 text-[0.68rem] font-bold tracking-wider text-navy-950 shadow-sm">
                       {item.code}
                     </span>
-                    <div className="absolute bottom-4 left-5 flex items-center gap-3">
+                    <div className="absolute bottom-3.5 left-4 right-4 flex items-center gap-2.5">
                       <DomainIcon
                         slug={item.slug}
-                        size="md"
-                        className="border-white/40 bg-white/95 text-gold-600 shadow-md group-hover:bg-gold-500 group-hover:text-white group-hover:border-gold-500"
+                        size="sm"
+                        className="border-ivory-50/40 bg-ivory-50/95 text-gold-600 shadow-md group-hover:bg-gold-500 group-hover:text-ivory-50 group-hover:border-gold-500"
                       />
-                      <h2 className="font-display text-2xl font-bold text-white drop-shadow-sm">
+                      <h2 className="font-display text-xl font-bold text-ivory-50 drop-shadow-sm">
                         {item.title}
                       </h2>
                     </div>
                   </Link>
 
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
-                    <p className="text-base font-medium leading-relaxed text-slate-700">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="text-sm font-medium leading-relaxed text-stone-700">
                       {item.excerpt}
                     </p>
 
-                    <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                      {item.description}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {item.subdomains.slice(0, 4).map((sub) => (
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {item.subdomains.slice(0, 3).map((sub) => (
                         <span
                           key={sub}
-                          className="rounded-lg border border-slate-200 bg-[#f4f7fa] px-2.5 py-1 text-xs font-medium text-slate-700"
+                          className="rounded-sm border border-stone-200 bg-ivory-100 px-2 py-0.5 text-[0.7rem] font-medium text-stone-600"
                         >
                           {sub}
                         </span>
                       ))}
                     </div>
 
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5 mt-7">
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4 mt-6">
                       <Link
                         href={`/expertises/${item.slug}`}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-600 transition-colors hover:text-navy-950"
                       >
-                        <span>Consulter la fiche complète</span>
+                        <span>Voir le détail</span>
                         <ArrowRight
-                          className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                           aria-hidden="true"
                         />
                       </Link>
                       <Link
                         href={`/consultation?domaine=${encodeURIComponent(item.title)}`}
-                        className="rounded-lg bg-[#f4f7fa] px-3 py-1.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-blue-50 hover:text-gold-600"
+                        className="rounded-sm bg-ivory-100 px-2.5 py-1 text-xs font-semibold text-navy-950 transition-colors hover:bg-info-bg hover:text-gold-600"
                       >
                         Consultation
                       </Link>
