@@ -32,12 +32,12 @@ export default async function EspaceClientLayout({
 
   const navItems: WorkspaceNavItem[] = [
     { label: "Tableau de bord", href: "/espace-client", icon: "dashboard", group: "Principal" },
-    { label: "Mes dossiers", href: "/espace-client/dossiers", icon: "cases", group: "Mon suivi" },
-    { label: "Mes documents", href: "/espace-client/documents", icon: "documents", group: "Mon suivi" },
-    { label: "Mes consultations", href: "/espace-client/consultations", icon: "consultations", group: "Mon suivi" },
-    { label: "Mes rendez-vous", href: "/espace-client/rendez-vous", icon: "agenda", group: "Échanges" },
-    { label: "Ma messagerie", href: "/espace-client/messagerie", icon: "messages", group: "Échanges" },
-    { label: "Mon profil", href: "/espace-client/profil", icon: "profile", group: "Compte" },
+    { label: "Dossiers", href: "/espace-client/dossiers", icon: "cases", group: "Suivi" },
+    { label: "Documents", href: "/espace-client/documents", icon: "documents", group: "Suivi" },
+    { label: "Consultations", href: "/espace-client/consultations", icon: "consultations", group: "Suivi" },
+    { label: "Rendez-vous", href: "/espace-client/rendez-vous", icon: "agenda", group: "Échanges" },
+    { label: "Messagerie", href: "/espace-client/messagerie", icon: "messages", group: "Échanges" },
+    { label: "Profil", href: "/espace-client/profil", icon: "profile", group: "Compte" },
   ];
 
   return (
