@@ -1,7 +1,8 @@
 import type { ContactFormInput, ConsultationFormInput } from "@/schemas/forms";
+import { isSmtpConfigured, sendEmailViaSmtp } from "@/lib/email/smtp";
 
 export type DeliveryResult =
-  | { status: "delivered"; channel: "resend" | "webhook"; referenceId: string }
+  | { status: "delivered"; channel: "smtp" | "resend" | "webhook"; referenceId: string }
   | { status: "not_configured"; message: string }
   | { status: "error"; message: string };
 
@@ -27,8 +28,38 @@ async function sendViaResend(params: {
   text: string;
   referenceId: string;
 }): Promise<DeliveryResult | null> {
+  if (isSmtpConfigured()) {
+    const to =
+      process.env.CONTACT_RECIPIENT_EMAIL?.trim() ||
+      process.env.CONTACT_EMAIL?.trim() ||
+      process.env.SMTP_USER?.trim();
+    if (to) {
+      const smtpRes = await sendEmailViaSmtp({
+        to,
+        replyTo: params.replyTo,
+        subject: params.subject,
+        html: params.html,
+        text: params.text,
+      });
+      if (smtpRes.ok) {
+        return {
+          status: "delivered",
+          channel: "smtp",
+          referenceId: params.referenceId,
+        };
+      }
+      return {
+        status: "error",
+        message:
+          "Le service d'acheminement SMTP n'a pas pu traiter votre demande. Veuillez réessayer ultérieurement.",
+      };
+    }
+  }
+
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = process.env.CONTACT_RECIPIENT_EMAIL?.trim();
+  const to =
+    process.env.CONTACT_RECIPIENT_EMAIL?.trim() ||
+    process.env.CONTACT_EMAIL?.trim();
   const from = process.env.RESEND_FROM_EMAIL?.trim();
 
   if (!apiKey || !to || !from) {

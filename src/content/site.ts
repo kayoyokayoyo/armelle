@@ -89,6 +89,7 @@ export const PRIMARY_NAV: SiteNavigationItem[] = [
   { label: "Le cabinet", href: "/cabinet" },
   { label: "Domaines d'intervention", href: "/expertises" },
   { label: "Actualités", href: "/actualites" },
+  { label: "Suivre ma demande", href: "/suivi" },
   { label: "Contact", href: "/contact" },
 ];
 

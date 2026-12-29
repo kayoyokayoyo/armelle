@@ -22,7 +22,7 @@ export default async function ConsultationsPage() {
     <div>
       <PageHeader
         title="Demandes de consultation"
-        description="Examen préalable par l'avocat, communication des honoraires après examen et accord sur les modalités (présentiel, téléphone, WhatsApp)."
+        description="Examinez les demandes reçues, précisez les modalités et enregistrez votre réponse."
       />
       <ConsultationsManager requests={requests} />
     </div>

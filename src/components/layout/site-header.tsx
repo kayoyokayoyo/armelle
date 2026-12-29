@@ -16,7 +16,9 @@ import { PRIMARY_NAV, SITE_IDENTITY } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 function getNavDisplayLabel(label: string) {
-  return label === "Domaines d'intervention" ? "Domaines" : label;
+  if (label === "Domaines d'intervention") return "Domaines";
+  if (label === "Suivre ma demande") return "Suivi";
+  return label;
 }
 
 export function SiteHeader() {
@@ -68,18 +70,18 @@ export function SiteHeader() {
             : "border-slate-200/70 bg-white/92 backdrop-blur-md"
         )}
       >
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-[72px] max-w-[84rem] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
           <Link
             href="/"
             aria-label={`Accueil — ${SITE_IDENTITY.name}`}
-            className="min-w-0 shrink-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500"
+            className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-500"
           >
             <BrandMark variant="dark" />
           </Link>
 
           <nav
             aria-label="Navigation principale"
-            className="hidden lg:flex h-full items-center gap-1 xl:gap-2"
+            className="hidden h-full items-center gap-0.5 xl:gap-1.5 lg:flex"
           >
             {PRIMARY_NAV.map((item) => {
               const active = isNavItemActive(item.href);
@@ -89,7 +91,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative flex h-full items-center px-3 xl:px-3.5 text-[0.875rem] font-medium whitespace-nowrap transition-colors",
+                    "relative flex h-full items-center px-2.5 xl:px-3 text-[0.8125rem] xl:text-[0.875rem] font-medium whitespace-nowrap transition-colors",
                     active
                       ? "text-gold-600"
                       : "text-slate-600 hover:text-navy-950"
@@ -100,7 +102,7 @@ export function SiteHeader() {
                     <motion.span
                       layoutId="header-active-indicator"
                       transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-x-3 bottom-0 h-[2.5px] rounded-t-full bg-gold-500"
+                      className="absolute inset-x-2.5 bottom-0 h-[2.5px] rounded-t-full bg-gold-500"
                       aria-hidden="true"
                     />
                   )}
@@ -109,11 +111,11 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
             {SITE_IDENTITY.clientPortalUrl && (
               <a
                 href={SITE_IDENTITY.clientPortalUrl}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 whitespace-nowrap transition-colors hover:bg-slate-100 hover:text-navy-950"
+                className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-2 text-[0.8125rem] xl:text-sm font-medium text-slate-600 whitespace-nowrap transition-colors hover:bg-slate-100 hover:text-navy-950"
               >
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Espace client</span>
@@ -121,10 +123,10 @@ export function SiteHeader() {
             )}
             <Link
               href="/consultation"
-              className="inline-flex items-center gap-2 rounded-lg bg-gold-500 px-4 xl:px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_14px_rgba(43,108,176,0.24)] whitespace-nowrap transition-all hover:bg-gold-600 hover:shadow-[0_6px_18px_rgba(29,92,160,0.28)]"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-gold-500 px-3.5 xl:px-4 py-2 text-[0.8125rem] xl:text-sm font-semibold text-ivory-50 shadow-[0_2px_10px_rgba(43,108,176,0.2)] whitespace-nowrap transition-all hover:bg-gold-600"
             >
               <span>Consultation</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
@@ -202,9 +204,9 @@ export function SiteHeader() {
                   <Link
                     href="/consultation"
                     onClick={() => setMobileOpen(false)}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gold-600"
+                    className="inline-flex items-center justify-center gap-2 rounded-sm bg-gold-500 px-4 py-2.5 text-sm font-semibold text-ivory-50 transition-colors hover:bg-gold-600"
                   >
-                    <span>Demander une consultation</span>
+                    <span>Consultation</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   {SITE_IDENTITY.clientPortalUrl && (

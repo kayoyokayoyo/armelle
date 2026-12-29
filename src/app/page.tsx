@@ -42,14 +42,14 @@ export default async function HomePage() {
       <HomeHero />
 
       {/* Valeurs & engagements */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-ivory-50 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow text-gold-600">{SITE_IDENTITY.barAssociation}</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-navy-950">
               Une pratique du droit fondée sur la rigueur et l&apos;écoute
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
+            <p className="mt-4 text-base leading-relaxed text-stone-600">
               {SITE_IDENTITY.leadLawyer} accompagne les{" "}
               {PUBLIC_AUDIENCES.map((a) => a.toLowerCase()).join(", ")} à{" "}
               {SITE_IDENTITY.locationLabel}.
@@ -61,19 +61,19 @@ export default async function HomePage() {
               const Icon = VALUE_ICONS[idx % VALUE_ICONS.length];
               return (
                 <Reveal key={value.number} delay={idx * 0.05} className="h-full">
-                  <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-[#f8fafc] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-400/70 hover:bg-white hover:shadow-[0_12px_28px_rgba(15,31,51,0.06)]">
+                  <div className="flex h-full flex-col rounded border border-stone-200 bg-ivory-100/60 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-400/70 hover:bg-ivory-50 hover:shadow-[0_12px_28px_rgba(15,31,51,0.06)]">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-blue-200/80 bg-blue-50 text-gold-600">
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-gold-200 bg-info-bg text-gold-600">
                         <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
                       </span>
-                      <span className="text-xs font-bold tracking-wider text-slate-400">
+                      <span className="text-xs font-bold tracking-wider text-stone-400">
                         {value.number}
                       </span>
                     </div>
                     <h3 className="mt-5 font-display text-lg font-bold text-navy-950">
                       {value.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
                       {value.description}
                     </p>
                   </div>
@@ -85,7 +85,7 @@ export default async function HomePage() {
       </section>
 
       {/* Domaines d'intervention */}
-      <section className="border-y border-slate-200/80 bg-[#f4f7fa] py-20 sm:py-24">
+      <section className="border-y border-stone-200/80 bg-ivory-100 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <Reveal className="max-w-2xl">
@@ -93,7 +93,7 @@ export default async function HomePage() {
               <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-navy-950">
                 Six matières juridiques de référence
               </h2>
-              <p className="mt-3 text-base text-slate-600">
+              <p className="mt-3 text-base text-stone-600">
                 Un accompagnement structuré couvrant les principaux enjeux
                 juridiques des particuliers et des entreprises à Kolwezi.
               </p>
@@ -101,7 +101,7 @@ export default async function HomePage() {
             <Reveal delay={0.05}>
               <Link
                 href="/expertises"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy-950 transition-colors hover:border-gold-500 hover:text-gold-600"
+                className="inline-flex items-center gap-2 rounded border border-stone-300 bg-ivory-50 px-5 py-2.5 text-sm font-semibold text-navy-950 transition-colors hover:border-gold-500 hover:text-gold-600"
               >
                 <span>Voir tous les domaines</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -112,10 +112,10 @@ export default async function HomePage() {
           <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {expertises.map((item, idx) => (
               <Reveal key={item.slug} delay={idx * 0.04} className="h-full">
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_2px_12px_rgba(15,31,51,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-400/70 hover:shadow-[0_18px_40px_rgba(15,31,51,0.1)]">
+                <article className="group flex h-full flex-col overflow-hidden rounded border border-stone-200 bg-ivory-50 shadow-[0_2px_12px_rgba(15,31,51,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-400/70 hover:shadow-[0_18px_40px_rgba(15,31,51,0.1)]">
                   <Link
                     href={`/expertises/${item.slug}`}
-                    className="relative block aspect-[16/10] overflow-hidden bg-slate-100"
+                    className="relative block aspect-[16/10] overflow-hidden bg-ivory-100"
                   >
                     <Image
                       src={item.image.src}
@@ -128,14 +128,14 @@ export default async function HomePage() {
                       className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-navy-950/15 to-transparent"
                       aria-hidden="true"
                     />
-                    <span className="absolute top-4 right-4 rounded-full bg-white/95 px-2.5 py-1 text-[0.7rem] font-bold tracking-wider text-navy-950 shadow-sm">
+                    <span className="absolute top-4 right-4 rounded-sm bg-ivory-50/95 px-2.5 py-1 text-[0.7rem] font-bold tracking-wider text-navy-950 shadow-sm">
                       {item.code}
                     </span>
                     <div className="absolute bottom-4 left-4">
                       <DomainIcon
                         slug={item.slug}
                         size="md"
-                        className="border-white/40 bg-white/95 text-gold-600 shadow-md group-hover:bg-gold-500 group-hover:text-white group-hover:border-gold-500"
+                        className="border-ivory-50/40 bg-ivory-50/95 text-gold-600 shadow-md group-hover:bg-gold-500 group-hover:text-ivory-50 group-hover:border-gold-500"
                       />
                     </div>
                   </Link>
@@ -150,7 +150,7 @@ export default async function HomePage() {
                       </Link>
                     </h3>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
                       {item.excerpt}
                     </p>
 
@@ -175,36 +175,34 @@ export default async function HomePage() {
       </section>
 
       {/* Méthode d'accompagnement */}
-      <section className="bg-white py-20 sm:py-24">
+      <section className="bg-ivory-50 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow text-gold-600">Méthode de travail</p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-navy-950">
               Comment se déroule l&apos;accompagnement
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Chaque demande est examinée préalablement par l&apos;avocat. Les
-              consultations ont lieu en présentiel, par téléphone ou par
-              WhatsApp selon accord, et les honoraires sont communiqués après
-              examen.
+            <p className="mt-4 text-base leading-relaxed text-stone-600">
+              Un processus clair en quatre étapes, de la prise de contact au
+              suivi régulier de votre dossier.
             </p>
           </div>
 
           <div className="relative mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             <div
-              className="pointer-events-none hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-slate-200"
+              className="pointer-events-none hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-stone-200"
               aria-hidden="true"
             />
             {APPROACH_STEPS.map((step, idx) => (
               <Reveal key={step.number} delay={idx * 0.05} className="h-full">
-                <div className="relative flex h-full flex-col rounded-2xl border border-slate-200 bg-[#f8fafc] p-6 transition-colors hover:border-gold-400/70 hover:bg-white">
-                  <span className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy-950 text-sm font-bold text-white shadow-sm ring-4 ring-white">
+                <div className="relative flex h-full flex-col rounded border border-stone-200 bg-ivory-100/60 p-6 transition-colors hover:border-gold-400/70 hover:bg-ivory-50">
+                  <span className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-sm bg-navy-950 text-sm font-bold text-ivory-50 shadow-sm ring-4 ring-ivory-50">
                     {step.number}
                   </span>
                   <h3 className="mt-5 font-display text-lg font-bold leading-snug text-navy-950">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
                     {step.detail}
                   </p>
                 </div>
@@ -215,7 +213,7 @@ export default async function HomePage() {
       </section>
 
       {/* Actualités récentes */}
-      <section className="border-t border-slate-200/80 bg-[#f4f7fa] py-20 sm:py-24">
+      <section className="border-t border-stone-200/80 bg-ivory-100 py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <Reveal>
@@ -243,8 +241,8 @@ export default async function HomePage() {
             </div>
           ) : (
             <Reveal delay={0.06}>
-              <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-[#f8fafc] lg:grid-cols-12 lg:items-center">
-                <div className="relative aspect-[16/10] bg-slate-100 lg:col-span-5">
+              <div className="mt-12 grid grid-cols-1 overflow-hidden rounded border border-stone-200 bg-ivory-50 lg:grid-cols-12 lg:items-center">
+                <div className="relative aspect-[16/10] bg-ivory-100 lg:col-span-5">
                   <Image
                     src={MEDIA_ASSETS.editorialDesk}
                     alt="Espace de rédaction juridique"
@@ -258,13 +256,13 @@ export default async function HomePage() {
                   <h3 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-navy-950">
                     Les premières publications seront prochainement disponibles.
                   </h3>
-                  <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-slate-600">
+                  <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-stone-600">
                     Cette rubrique rassemblera les notes d&apos;analyse et
                     éclairages juridiques publiés par {SITE_IDENTITY.leadLawyer}.
                   </p>
                   <Link
                     href="/actualites"
-                    className="mt-6 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy-950 transition-colors hover:border-gold-500 hover:text-gold-600"
+                    className="mt-6 inline-flex items-center gap-2 rounded border border-stone-300 bg-ivory-50 px-5 py-2.5 text-sm font-semibold text-navy-950 transition-colors hover:border-gold-500 hover:text-gold-600"
                   >
                     <span>Accéder aux actualités</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -277,9 +275,9 @@ export default async function HomePage() {
       </section>
 
       {/* Contact rapide */}
-      <section className="border-t border-slate-200/80 bg-[#f4f7fa] py-16 sm:py-20">
+      <section className="border-t border-stone-200/80 bg-ivory-50 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-8 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-8 rounded border border-stone-200 bg-ivory-100/50 p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
               <p className="eyebrow text-gold-600">Contact</p>
               <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-navy-950">
@@ -288,27 +286,27 @@ export default async function HomePage() {
             </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
               <div className="flex items-start gap-3.5">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-gold-600">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                     Localisation
                   </p>
                   <p className="mt-1 text-sm font-semibold text-navy-950">
                     {SITE_IDENTITY.locationLabel}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-stone-500">
                     {SITE_IDENTITY.barAssociation}
                   </p>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-gold-600">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                   <Mail className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                     Email officiel
                   </p>
                   <a
@@ -319,7 +317,7 @@ export default async function HomePage() {
                   </a>
                   <Link
                     href="/contact"
-                    className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-navy-950"
+                    className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-stone-600 hover:text-navy-950"
                   >
                     <span>Formulaire de contact</span>
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -331,7 +329,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <CtaBanner />
+      <CtaBanner
+        secondaryLabel="Découvrir les domaines"
+        secondaryHref="/expertises"
+      />
     </>
   );
 }

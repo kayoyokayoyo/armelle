@@ -45,62 +45,62 @@ export default function ContactPage() {
         ]}
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="bg-ivory-50 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Coordonnées */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-6 lg:col-span-5">
               <div>
                 <p className="eyebrow mb-4 text-gold-600">
                   Coordonnées de référence
                 </p>
-                <div className="space-y-3">
-                  <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-[#f8fafc] p-5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-gold-600">
+                <div className="divide-y divide-stone-200 rounded border border-stone-200 bg-ivory-100/60">
+                  <div className="flex items-start gap-4 p-5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                       <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                         Avocat & Barreau
                       </p>
                       <p className="mt-1 text-sm font-bold text-navy-950">
                         {SITE_IDENTITY.leadLawyer}
                       </p>
-                      <p className="text-xs text-slate-600">
+                      <p className="text-xs text-stone-600">
                         {SITE_IDENTITY.barAssociation}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-[#f8fafc] p-5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-gold-600">
+                  <div className="flex items-start gap-4 p-5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                       <MapPin className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                         Localisation
                       </p>
                       <p className="mt-1 text-sm font-bold text-navy-950">
                         {SITE_IDENTITY.locationLabel}
                       </p>
-                      <p className="text-xs text-slate-600">
+                      <p className="text-xs text-stone-600">
                         {SITE_IDENTITY.city}, province du {SITE_IDENTITY.province},{" "}
                         {SITE_IDENTITY.country}
                       </p>
                       {confirmedAddress && (
-                        <p className="mt-1 text-xs font-medium text-slate-700">
+                        <p className="mt-1 text-xs font-medium text-stone-700">
                           {confirmedAddress}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-[#f8fafc] p-5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-gold-600">
+                  <div className="flex items-start gap-4 p-5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                       <Mail className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                         Adresse électronique
                       </p>
                       <a
@@ -113,12 +113,12 @@ export default function ContactPage() {
                   </div>
 
                   {confirmedPhone && (
-                    <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-[#f8fafc] p-5">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-gold-600">
+                    <div className="flex items-start gap-4 p-5">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                         <Phone className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                           Téléphone
                         </p>
                         <a
@@ -132,12 +132,12 @@ export default function ContactPage() {
                   )}
 
                   {confirmedWhatsapp && (
-                    <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-[#f8fafc] p-5">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-gold-600">
+                    <div className="flex items-start gap-4 p-5">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                         <MessageCircle className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                           WhatsApp
                         </p>
                         <a
@@ -154,12 +154,12 @@ export default function ContactPage() {
                   )}
 
                   {confirmedHours && (
-                    <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-[#f8fafc] p-5">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-gold-600">
+                    <div className="flex items-start gap-4 p-5">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                         <Clock className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
                           Horaires
                         </p>
                         <p className="mt-1 text-sm font-medium text-navy-950">
@@ -171,15 +171,15 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-navy-950 p-6 text-white">
+              <div className="rounded bg-navy-950 p-6 text-ivory-50">
                 <p className="eyebrow text-gold-300">Demande de consultation</p>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+                <p className="mt-2.5 text-sm leading-relaxed text-stone-300">
                   Vous souhaitez exposer votre besoin juridique afin qu&apos;il
                   soit examiné préalablement par l&apos;avocat ?
                 </p>
                 <Link
                   href="/consultation"
-                  className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gold-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-400"
+                  className="mt-5 inline-flex items-center gap-2 rounded-sm bg-gold-500 px-5 py-2.5 text-sm font-semibold text-ivory-50 transition-colors hover:bg-gold-400"
                 >
                   <span>Demander une consultation</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -189,12 +189,12 @@ export default function ContactPage() {
 
             {/* Formulaire */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_16px_44px_rgba(15,31,51,0.07)] sm:p-10">
+              <div className="rounded border border-stone-200 bg-ivory-50 p-6 shadow-[0_12px_32px_rgba(15,31,51,0.06)] sm:p-10">
                 <p className="eyebrow text-gold-600">Formulaire de contact</p>
                 <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-navy-950">
                   Écrire à {SITE_IDENTITY.leadLawyer}
                 </h2>
-                <p className="mt-2 mb-8 text-sm text-slate-600">
+                <p className="mt-2 mb-8 text-sm text-stone-600">
                   Les champs marqués d&apos;un astérisque (*) sont obligatoires.
                 </p>
                 <ContactForm />

@@ -1,4 +1,5 @@
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
+import { isSmtpConfigured, sendEmailViaSmtp } from "@/lib/email/smtp";
 
 export interface NotificationPayload {
   recipientUserId: string;
@@ -53,6 +54,43 @@ export async function createNotification(payload: NotificationPayload): Promise<
 
   if (!payload.sendEmail || !payload.recipientEmail) return;
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
+  const ctaUrl = payload.linkPath ? `${siteUrl}${payload.linkPath}` : `${siteUrl}/connexion`;
+  const subject = `[KMA Juridique] ${payload.title}`;
+  const html = `
+    <div style="font-family:Inter,Arial,sans-serif;color:#0f1f33;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:4px;background:#ffffff;">
+      <p style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#2b6cb0;margin:0 0 8px;font-weight:600;">KABILA MUTEKE ARMEL — AVOCAT</p>
+      <h2 style="margin:0 0 12px;font-size:20px;color:#0f1f33;">${payload.title}</h2>
+      <p style="font-size:14px;line-height:1.6;color:#334155;margin:0;">${payload.bodySafe}</p>
+      <p style="margin-top:22px;">
+        <a href="${ctaUrl}" style="display:inline-block;background:#2b6cb0;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600;">Accéder à l'espace sécurisé</a>
+      </p>
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 14px;" />
+      <p style="margin:0;font-size:12px;color:#64748b;">Barreau du Lualaba · Kolwezi, Lualaba — RDC</p>
+    </div>
+  `;
+  const text = `${payload.title}\n\n${payload.bodySafe}\n\nAccéder : ${ctaUrl}`;
+
+  if (isSmtpConfigured()) {
+    const smtpRes = await sendEmailViaSmtp({
+      to: payload.recipientEmail,
+      subject,
+      html,
+      text,
+    });
+    await admin.from("notification_deliveries").insert({
+      notification_id: notification.id,
+      channel: "email",
+      status: smtpRes.ok ? "sent" : "failed",
+      provider: "smtp",
+      provider_message_id: smtpRes.ok ? smtpRes.messageId : null,
+      error_message: smtpRes.ok ? null : smtpRes.error,
+      attempts: 1,
+      last_attempt_at: new Date().toISOString(),
+    });
+    return;
+  }
+
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.RESEND_FROM_EMAIL?.trim();
   if (!apiKey || !from) {
@@ -60,17 +98,14 @@ export async function createNotification(payload: NotificationPayload): Promise<
       notification_id: notification.id,
       channel: "email",
       status: "skipped",
-      provider: "resend",
-      error_message: "Service Resend non configuré.",
+      provider: "smtp",
+      error_message: "Aucun service email (SMTP ou Resend) configuré.",
       attempts: 0,
     });
     return;
   }
 
   try {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
-    const ctaUrl = payload.linkPath ? `${siteUrl}${payload.linkPath}` : `${siteUrl}/connexion`;
-
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -80,19 +115,9 @@ export async function createNotification(payload: NotificationPayload): Promise<
       body: JSON.stringify({
         from,
         to: [payload.recipientEmail],
-        subject: `[KMA Juridique] ${payload.title}`,
-        html: `
-          <div style="font-family:Inter,Arial,sans-serif;color:#0f1f33;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:6px;">
-            <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#2b6cb0;margin:0 0 8px;">KABILA MUTEKE ARMEL — AVOCAT</p>
-            <h2 style="margin:0 0 12px;font-size:20px;">${payload.title}</h2>
-            <p style="font-size:14px;line-height:1.6;color:#334155;">${payload.bodySafe}</p>
-            <p style="margin-top:20px;">
-              <a href="${ctaUrl}" style="display:inline-block;background:#2b6cb0;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600;">Accéder à l'espace sécurisé</a>
-            </p>
-            <p style="margin-top:24px;font-size:12px;color:#64748b;">Barreau du Lualaba · Kolwezi, Lualaba — RDC</p>
-          </div>
-        `,
-        text: `${payload.title}\n\n${payload.bodySafe}\n\nAccéder : ${ctaUrl}`,
+        subject,
+        html,
+        text,
       }),
     });
 
