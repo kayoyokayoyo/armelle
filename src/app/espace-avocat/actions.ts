@@ -6,6 +6,7 @@ import { requireLawyer } from "@/lib/auth/session";
 import { createSupabaseAdminClient, createSupabaseServerClient } from "@/lib/supabase/server";
 import { logAuditEvent } from "@/lib/security/audit";
 import { createNotification } from "@/lib/notifications";
+import { isSmtpConfigured, sendEmailViaSmtp } from "@/lib/email/smtp";
 import type {
   CasePriority,
   CaseStatusValue,
@@ -201,36 +202,56 @@ export async function inviteClientAction(
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
   const activationUrl = `${siteUrl}/activation/${rawToken}`;
 
-  // Envoi email si Resend configuré
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.RESEND_FROM_EMAIL?.trim();
-  if (apiKey && from) {
-    try {
-      await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from,
-          to: [cleanEmail],
-          subject: "Invitation à votre espace client — Me KABILA MUTEKE ARMEL",
-          html: `
-            <div style="font-family:Inter,Arial,sans-serif;color:#0f1f33;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:6px;">
-              <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#2b6cb0;margin:0 0 8px;">KABILA MUTEKE ARMEL — AVOCAT</p>
-              <h2 style="margin:0 0 12px;font-size:20px;">Invitation à votre espace client sécurisé</h2>
-              <p style="font-size:14px;line-height:1.6;color:#334155;">Me KABILA MUTEKE ARMEL vous invite à activer votre accès personnel au portail client KMA Juridique. Ce lien individuel est valable 7 jours.</p>
-              <p style="margin-top:20px;">
-                <a href="${activationUrl}" style="display:inline-block;background:#2b6cb0;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600;">Activer mon espace client</a>
-              </p>
-              <p style="margin-top:20px;font-size:12px;color:#64748b;">Si vous n'attendiez pas cette invitation, ignorez simplement ce message.</p>
-            </div>
-          `,
-        }),
-      });
-    } catch {
-      // Le lien est tout de même retourné à l'avocat pour transmission sécurisée manuelle.
+  const subject = "Invitation à votre espace client — Me KABILA MUTEKE ARMEL";
+  const html = `
+    <div style="font-family:Inter,Arial,sans-serif;color:#0f1f33;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:4px;background:#ffffff;">
+      <p style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#2b6cb0;margin:0 0 8px;font-weight:600;">KABILA MUTEKE ARMEL — AVOCAT</p>
+      <h2 style="margin:0 0 12px;font-size:20px;color:#0f1f33;">Invitation à votre espace client sécurisé</h2>
+      <p style="font-size:14px;line-height:1.6;color:#334155;margin:0;">Me KABILA MUTEKE ARMEL vous invite à activer votre accès personnel au portail client KMA Juridique. Ce lien individuel est valable 7 jours.</p>
+      <p style="margin-top:22px;">
+        <a href="${activationUrl}" style="display:inline-block;background:#2b6cb0;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600;">Activer mon espace client</a>
+      </p>
+      <p style="margin-top:16px;font-size:12px;color:#64748b;word-break:break-all;">Lien direct : <a href="${activationUrl}" style="color:#2b6cb0;">${activationUrl}</a></p>
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 14px;" />
+      <p style="margin:0;font-size:12px;color:#64748b;">Barreau du Lualaba · Kolwezi, Lualaba — RDC<br/>Si vous n'attendiez pas cette invitation, ignorez simplement ce message.</p>
+    </div>
+  `;
+  const text = `KABILA MUTEKE ARMEL — AVOCAT\n\nMe KABILA MUTEKE ARMEL vous invite à activer votre accès personnel au portail client KMA Juridique (lien valable 7 jours) :\n\n${activationUrl}\n\nSi vous n'attendiez pas cette invitation, ignorez ce message.`;
+
+  let emailSent = false;
+  if (isSmtpConfigured()) {
+    const smtpRes = await sendEmailViaSmtp({
+      to: cleanEmail,
+      subject,
+      html,
+      text,
+    });
+    emailSent = smtpRes.ok;
+  }
+
+  if (!emailSent) {
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    const from = process.env.RESEND_FROM_EMAIL?.trim();
+    if (apiKey && from) {
+      try {
+        const res = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from,
+            to: [cleanEmail],
+            subject,
+            html,
+            text,
+          }),
+        });
+        emailSent = res.ok;
+      } catch {
+        emailSent = false;
+      }
     }
   }
 
@@ -240,13 +261,17 @@ export async function inviteClientAction(
     action: "client.invited",
     entityType: "client",
     entityId: clientId,
-    summary: `Invitation envoyée à ${cleanEmail}`,
+    summary: emailSent
+      ? `Invitation envoyée par email à ${cleanEmail}`
+      : `Invitation créée pour ${cleanEmail} (email non transmis)`,
   });
 
   revalidatePath(`/espace-avocat/clients/${clientId}`);
   return {
     ok: true,
-    message: "Invitation créée (valable 7 jours). Lien copiable ci-dessous si l'email automatique n'est pas configuré.",
+    message: emailSent
+      ? `Invitation envoyée par email à ${cleanEmail} (lien valable 7 jours).`
+      : "Invitation créée (valable 7 jours). Copiez le lien ci-dessous pour le transmettre manuellement.",
     data: { activationUrl },
   };
 }

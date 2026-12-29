@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Mail, Pencil, Phone } from "lucide-react";
+import { Check, Copy, Mail, Pencil, Phone } from "lucide-react";
 import {
   inviteClientAction,
   revokeClientInvitationAction,
@@ -40,6 +40,41 @@ export function ClientDetailActions({
   const [editing, setEditing] = React.useState(false);
   const [inviteEmail, setInviteEmail] = React.useState(client.email ?? "");
   const [activationUrl, setActivationUrl] = React.useState<string | null>(null);
+  const [copiedLink, setCopiedLink] = React.useState(false);
+
+  async function handleCopyActivationUrl() {
+    if (!activationUrl) return;
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(activationUrl);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+    if (!copied) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = activationUrl;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.top = "-9999px";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+    if (copied) {
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2000);
+    }
+  }
   const [feedback, setFeedback] = React.useState<{
     tone: "success" | "error";
     message: string;
@@ -343,16 +378,35 @@ export function ClientDetailActions({
         </form>
 
         {activationUrl && (
-          <div className="rounded-sm border border-info-border bg-info-bg p-3 text-xs text-navy-950">
+          <div className="rounded-sm border border-info-border bg-info-bg p-3.5 text-xs text-navy-950">
             <p className="font-semibold">
               Lien d&apos;activation individuel (expire dans 7 jours) :
             </p>
-            <input
-              readOnly
-              value={activationUrl}
-              onFocus={(e) => e.target.select()}
-              className="mt-1.5 w-full rounded-sm border border-stone-300 bg-ivory-50 px-2.5 py-1.5 font-mono text-xs"
-            />
+            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+              <input
+                readOnly
+                value={activationUrl}
+                onFocus={(e) => e.target.select()}
+                className="flex-1 rounded-sm border border-stone-300 bg-ivory-50 px-2.5 py-2 font-mono text-xs"
+              />
+              <button
+                type="button"
+                onClick={handleCopyActivationUrl}
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm border border-stone-300 bg-ivory-50 px-3.5 py-2 text-xs font-semibold text-navy-950 transition-colors hover:border-gold-500 hover:text-gold-600"
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                    <span>Copié</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Copier le lien</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         )}
 
