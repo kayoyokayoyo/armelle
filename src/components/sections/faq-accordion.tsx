@@ -40,8 +40,8 @@ export function FaqAccordion() {
             key={item.question}
             className={`overflow-hidden rounded-xl border bg-white transition-all duration-200 ${
               isOpen
-                ? "border-[#C5A467]/60 shadow-[0_8px_24px_rgba(14,30,56,0.05)]"
-                : "border-[#E3E8F0] shadow-[0_2px_8px_rgba(14,30,56,0.02)] hover:border-[#CDD6E3]"
+                ? "border-[#2E68A6]/60 shadow-[0_8px_24px_rgba(18,33,38,0.05)]"
+                : "border-[#E4EAF1] shadow-[0_2px_8px_rgba(18,33,38,0.02)] hover:border-[#CFD9E4]"
             }`}
           >
             <button
@@ -50,17 +50,17 @@ export function FaqAccordion() {
               aria-expanded={isOpen}
               aria-controls={`faq-panel-${idx}`}
               id={`faq-trigger-${idx}`}
-              className="flex min-h-[64px] w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F6F8FB]/55 sm:px-6"
+              className="flex min-h-[64px] w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F4F7FA]/55 sm:px-6"
             >
-              <span className="font-display text-base font-bold text-[#0E1E38] sm:text-lg">
+              <span className="font-display text-base font-bold text-[#122126] sm:text-lg">
                 {item.question}
               </span>
               <span
                 aria-hidden="true"
                 className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-250 ${
                   isOpen
-                    ? "rotate-45 border-[#0E1E38] bg-[#0E1E38] text-[#C5A467]"
-                    : "border-[#E3E8F0] bg-[#F6F8FB] text-[#112036]"
+                    ? "rotate-45 border-[#122126] bg-[#122126] text-[#2E68A6]"
+                    : "border-[#E4EAF1] bg-[#F4F7FA] text-[#18293A]"
                 }`}
               >
                 <Plus className="h-4 w-4" />
@@ -79,7 +79,7 @@ export function FaqAccordion() {
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="border-t border-[#E3E8F0]/70 px-5 pt-4 pb-5 text-sm leading-relaxed text-[#5B677B] sm:px-6 sm:text-[0.9375rem]">
+                  <div className="border-t border-[#E4EAF1]/70 px-5 pt-4 pb-5 text-sm leading-relaxed text-[#4A5A6B] sm:px-6 sm:text-[0.9375rem]">
                     {item.answer}
                   </div>
                 </motion.div>

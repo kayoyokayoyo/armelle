@@ -33,8 +33,8 @@ const VALUES = [
 
 export default function CabinetPage() {
   return (
-    <div className="bg-[#F6F8FB] pt-[76px]">
-      <section className="relative overflow-hidden bg-[#0E1E38] py-14 text-center text-white md:py-20">
+    <div className="bg-[#F4F7FA] pt-[76px]">
+      <section className="relative overflow-hidden bg-[#122126] py-14 text-center text-white md:py-20">
         <Image
           src={MEDIA_ASSETS.architectureDetail}
           alt="KMA Légal — Conseil, assistance et défense"
@@ -44,7 +44,7 @@ export default function CabinetPage() {
           className="object-cover opacity-25"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-[#0E1E38]/75"
+          className="pointer-events-none absolute inset-0 bg-[#122126]/75"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-[1120px] px-5 md:px-8 lg:px-6">
@@ -57,14 +57,14 @@ export default function CabinetPage() {
           </p>
         </div>
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#204A87]/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#2E68A6]/75 to-transparent"
           aria-hidden="true"
         />
       </section>
 
       <div className="mx-auto max-w-[960px] px-5 py-12 md:px-8 md:py-16">
-        <section className="overflow-hidden rounded-xl border border-[#E3E8F0] bg-white shadow-[0_6px_24px_rgba(15,31,56,0.06)] md:grid md:grid-cols-12">
-          <div className="relative aspect-[4/5] w-full bg-[#F6F8FB] md:col-span-5 md:aspect-auto md:min-h-[380px]">
+        <section className="overflow-hidden rounded-xl border border-[#E4EAF1] bg-white shadow-[0_6px_24px_rgba(18,33,38,0.06)] md:grid md:grid-cols-12">
+          <div className="relative aspect-[4/5] w-full bg-[#F4F7FA] md:col-span-5 md:aspect-auto md:min-h-[380px]">
             <Image
               src={MEDIA_ASSETS.kmaPortrait}
               alt="KMA Légal — Avocat au Barreau du Lualaba"
@@ -75,20 +75,20 @@ export default function CabinetPage() {
             />
           </div>
           <div className="flex flex-col justify-center p-6 md:col-span-7 md:p-10">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#204A87]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2E68A6]">
               Notre mission
             </p>
-            <h2 className="font-display mt-2 text-2xl font-bold text-[#0E1E38] md:text-[1.75rem]">
+            <h2 className="font-display mt-2 text-2xl font-bold text-[#122126] md:text-[1.75rem]">
               {SITE_IDENTITY.name}
             </h2>
-            <p className="mt-1 text-sm font-medium text-[#5B677B]">
+            <p className="mt-1 text-sm font-medium text-[#4A5A6B]">
               {SITE_IDENTITY.barAssociation} · {SITE_IDENTITY.locationLabel}
             </p>
-            <p className="mt-5 text-base leading-relaxed text-[#5B677B]">
+            <p className="mt-5 text-base leading-relaxed text-[#4A5A6B]">
               Vous offrir un accompagnement professionnel pour comprendre votre
               situation et défendre vos droits.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-[#5B677B]">
+            <p className="mt-3 text-base leading-relaxed text-[#4A5A6B]">
               Chaque demande fait l&apos;objet d&apos;un examen attentif, en toute
               confidentialité, avant de préciser les modalités d&apos;échange et
               les honoraires.
@@ -107,7 +107,7 @@ export default function CabinetPage() {
 
         <section className="mt-14">
           <div className="text-center">
-            <h2 className="font-display text-[1.5rem] font-bold text-[#0E1E38] md:text-[1.75rem]">
+            <h2 className="font-display text-[1.5rem] font-bold text-[#122126] md:text-[1.75rem]">
               Nos valeurs
             </h2>
             <div className="section-rule mx-auto mt-2.5" aria-hidden="true" />
@@ -119,15 +119,15 @@ export default function CabinetPage() {
               return (
                 <div
                   key={value.title}
-                  className="rounded-xl border border-[#E3E8F0] bg-white p-6 shadow-[0_1px_6px_rgba(15,31,56,0.03)]"
+                  className="rounded-xl border border-[#E4EAF1] bg-white p-6 shadow-[0_1px_6px_rgba(18,33,38,0.03)]"
                 >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#204A87]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#F4F7FA] text-[#2E68A6]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="font-display mt-4 text-lg font-bold text-[#0E1E38]">
+                  <h3 className="font-display mt-4 text-lg font-bold text-[#122126]">
                     {value.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#5B677B]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#4A5A6B]">
                     {value.description}
                   </p>
                 </div>
@@ -139,7 +139,7 @@ export default function CabinetPage() {
         <div className="mt-12 text-center">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center justify-center text-sm font-semibold text-[#0E1E38] underline underline-offset-4 transition-colors hover:text-[#204A87]"
+            className="inline-flex min-h-[44px] items-center justify-center text-sm font-semibold text-[#122126] underline underline-offset-4 transition-colors hover:text-[#2E68A6]"
           >
             Retour à l&apos;accueil
           </Link>

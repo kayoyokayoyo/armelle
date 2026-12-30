@@ -1,23 +1,24 @@
 import { PRIMITIVE_COLORS } from "./colors";
 
 /**
- * KMA JURIDIQUE — Tokens sémantiques et correspondances d'états métier (v2.0.0).
+ * KMA LÉGAL — Tokens sémantiques et correspondances d'états métier (v3.0).
  */
 export const SEMANTIC_TOKENS = {
-  primary: PRIMITIVE_COLORS.gold[500],
-  primaryHover: PRIMITIVE_COLORS.gold[600],
-  primaryActive: PRIMITIVE_COLORS.navy[900],
-  brandDark: PRIMITIVE_COLORS.navy[950],
-  accent: PRIMITIVE_COLORS.gold[500],
-  accentStrong: PRIMITIVE_COLORS.gold[600],
-  background: PRIMITIVE_COLORS.ivory[50],
-  surface: PRIMITIVE_COLORS.ivory[100],
+  primary: PRIMITIVE_COLORS.action[500],
+  primaryHover: PRIMITIVE_COLORS.action[600],
+  primaryActive: PRIMITIVE_COLORS.action[700],
+  brandDark: PRIMITIVE_COLORS.slateDark[950],
+  accent: PRIMITIVE_COLORS.action[500],
+  accentStrong: PRIMITIVE_COLORS.action[600],
+  background: PRIMITIVE_COLORS.surface.base,
+  surface: PRIMITIVE_COLORS.surface.soft,
+  surfaceTint: PRIMITIVE_COLORS.surface.tint,
   surfaceElevated: PRIMITIVE_COLORS.white,
-  borderSubtle: PRIMITIVE_COLORS.stone[200],
-  borderStrong: PRIMITIVE_COLORS.stone[300],
-  textPrimary: PRIMITIVE_COLORS.navy[950],
-  textSecondary: PRIMITIVE_COLORS.stone[700],
-  textMuted: PRIMITIVE_COLORS.stone[600],
+  borderSubtle: PRIMITIVE_COLORS.surface.border,
+  borderStrong: PRIMITIVE_COLORS.surface.borderStrong,
+  textPrimary: PRIMITIVE_COLORS.slateDark[900],
+  textSecondary: PRIMITIVE_COLORS.stone[600],
+  textMuted: PRIMITIVE_COLORS.stone[500],
 } as const;
 
 export type StatusTone = "neutral" | "info" | "success" | "warning" | "error";

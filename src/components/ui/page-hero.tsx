@@ -19,51 +19,44 @@ export function PageHero({
   tone = "ivory",
   className,
 }: PageHeroProps) {
-  const isNavy = tone === "navy";
+  const isDark = tone === "navy";
 
   return (
     <section
       className={cn(
-        "relative pt-[118px] pb-14 sm:pt-[134px] sm:pb-16 border-b overflow-hidden",
-        isNavy
-          ? "bg-[#0E1E38] text-white border-white/10"
-          : "bg-[#F6F8FB] text-[#0E1E38] border-[#E3E8F0]",
+        "relative pt-[112px] pb-12 sm:pt-[124px] sm:pb-14 border-b overflow-hidden",
+        isDark
+          ? "bg-navy-950 text-white border-white/10"
+          : "bg-surface text-foreground border-border-subtle",
         className
       )}
     >
-      {isNavy && (
-        <div
-          className="pointer-events-none absolute inset-0 bg-legal-grid opacity-45"
-          aria-hidden="true"
-        />
-      )}
-      <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
+      <div className="relative mx-auto max-w-[1140px] px-5 md:px-8 lg:px-6">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumbs
             items={breadcrumbs}
-            variant={isNavy ? "light" : "dark"}
-            className="mb-7"
+            variant={isDark ? "light" : "dark"}
+            className="mb-6"
           />
         )}
         <Reveal>
           <div className="max-w-3xl">
             <p
               className={cn(
-                "eyebrow mb-3",
-                isNavy ? "text-[#C5A467]" : "text-[#9E7F43]"
+                "eyebrow mb-2.5",
+                isDark ? "text-action-200" : "text-action-500"
               )}
             >
               {eyebrow}
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.12] tracking-[-0.02em]">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.14] tracking-[-0.025em]">
               {title}
             </h1>
-            <div className="gold-rule mt-4" aria-hidden="true" />
             {description && (
               <p
                 className={cn(
-                  "mt-5 max-w-2xl text-base sm:text-lg leading-relaxed",
-                  isNavy ? "text-white/80" : "text-[#5B677B]"
+                  "mt-4 max-w-2xl text-base leading-relaxed",
+                  isDark ? "text-white/78" : "text-muted"
                 )}
               >
                 {description}

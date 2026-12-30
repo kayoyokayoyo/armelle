@@ -58,12 +58,12 @@ export async function createNotification(payload: NotificationPayload): Promise<
   const ctaUrl = payload.linkPath ? `${siteUrl}${payload.linkPath}` : `${siteUrl}/connexion`;
   const subject = `[KMA Légal] ${payload.title}`;
   const html = `
-    <div style="font-family:Inter,Arial,sans-serif;color:#0E1E38;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:4px;background:#ffffff;">
-      <p style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#204A87;margin:0 0 8px;font-weight:600;">KMA LÉGAL</p>
-      <h2 style="margin:0 0 12px;font-size:20px;color:#0E1E38;">${payload.title}</h2>
+    <div style="font-family:Inter,Arial,sans-serif;color:#122126;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:4px;background:#ffffff;">
+      <p style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#2E68A6;margin:0 0 8px;font-weight:600;">KMA LÉGAL</p>
+      <h2 style="margin:0 0 12px;font-size:20px;color:#122126;">${payload.title}</h2>
       <p style="font-size:14px;line-height:1.6;color:#334155;margin:0;">${payload.bodySafe}</p>
       <p style="margin-top:22px;">
-        <a href="${ctaUrl}" style="display:inline-block;background:#204A87;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600;">Accéder à l'espace sécurisé</a>
+        <a href="${ctaUrl}" style="display:inline-block;background:#2E68A6;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600;">Accéder à l'espace sécurisé</a>
       </p>
       <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 14px;" />
       <p style="margin:0;font-size:12px;color:#64748b;">Barreau du Lualaba · Kolwezi, Lualaba — RDC</p>

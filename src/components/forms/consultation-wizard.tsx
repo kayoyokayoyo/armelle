@@ -730,7 +730,7 @@ export function ConsultationWizard({ initialDomain }: ConsultationWizardProps) {
         </AnimatePresence>
 
         {/* Step controls */}
-        <div className="mt-10 flex flex-col-reverse gap-3 border-t border-[#E3E8F0] pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col-reverse gap-3 border-t border-[#E4EAF1] pt-6 sm:flex-row sm:items-center sm:justify-between">
           {step > 1 ? (
             <button
               type="button"
@@ -741,7 +741,7 @@ export function ConsultationWizard({ initialDomain }: ConsultationWizardProps) {
               <span>Étape précédente</span>
             </button>
           ) : (
-            <span className="text-xs text-[#5B677B]">
+            <span className="text-xs text-[#4A5A6B]">
               Vos réponses sont conservées localement pendant la saisie.
             </span>
           )}
@@ -753,7 +753,7 @@ export function ConsultationWizard({ initialDomain }: ConsultationWizardProps) {
               className="btn-brand w-full sm:w-auto"
             >
               <span>Continuer</span>
-              <ArrowRight className="h-4 w-4 text-[#C5A467]" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-[#2E68A6]" aria-hidden="true" />
             </button>
           ) : (
             <button

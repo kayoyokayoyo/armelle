@@ -199,7 +199,7 @@ export function TableSkeleton({
         className
       )}
     >
-      <div className="border-b border-slate-100 bg-[#F6F8FB] px-5 py-3.5">
+      <div className="border-b border-slate-100 bg-[#F4F7FA] px-5 py-3.5">
         <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
           {Array.from({ length: columns }).map((_, idx) => (
             <Skeleton key={idx} className="h-3.5 w-20" rounded="sm" />
@@ -313,11 +313,11 @@ export interface LoadingButtonProps
 
 const BUTTON_VARIANTS = {
   primary:
-    "bg-[#204A87] text-white shadow-sm hover:bg-[#193C70] active:bg-[#1e40af] focus-visible:outline-[#204A87]",
+    "bg-[#2E68A6] text-white shadow-sm hover:bg-[#245488] active:bg-[#1e40af] focus-visible:outline-[#2E68A6]",
   secondary:
-    "border border-[#204A87] bg-white text-[#204A87] hover:bg-[#eff6ff]",
-  dark: "border border-[#204A87] bg-[#0E1E38] text-white hover:bg-[#162B4D]",
-  ghost: "text-[#0E1E38] hover:bg-[#eff6ff] hover:text-[#204A87]",
+    "border border-[#2E68A6] bg-white text-[#2E68A6] hover:bg-[#eff6ff]",
+  dark: "border border-[#2E68A6] bg-[#122126] text-white hover:bg-[#18293A]",
+  ghost: "text-[#122126] hover:bg-[#eff6ff] hover:text-[#2E68A6]",
   danger: "bg-[#b42318] text-white hover:bg-[#912018]",
 } as const;
 
@@ -383,7 +383,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#F6F8FB] px-6 py-10 text-center",
+        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#F4F7FA] px-6 py-10 text-center",
         className
       )}
     >
@@ -493,12 +493,12 @@ export function SplashLoader({
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-xl bg-[#0E1E38] px-6 py-12 text-center text-white"
+      className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-xl bg-[#122126] px-6 py-12 text-center text-white"
     >
       <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-white/15">
         <span
           aria-hidden="true"
-          className="absolute inset-[-2px] animate-spin rounded-full border-2 border-transparent border-t-[#204A87]"
+          className="absolute inset-[-2px] animate-spin rounded-full border-2 border-transparent border-t-[#2E68A6]"
         />
         <Scale className="h-8 w-8 text-white" aria-hidden="true" />
       </div>
@@ -527,7 +527,7 @@ export function DotsLoader({
         <span
           key={i}
           aria-hidden="true"
-          className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#204A87]"
+          className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#2E68A6]"
           style={{ animationDelay: `${i * 180}ms` }}
         />
       ))}
@@ -548,9 +548,9 @@ export function ProgressBar({
   const clamped = Math.max(0, Math.min(100, value));
   return (
     <div className={cn("space-y-2", className)}>
-      <div className="flex items-center justify-between text-sm text-[#5B677B]">
+      <div className="flex items-center justify-between text-sm text-[#4A5A6B]">
         <span>{label}</span>
-        <span className="font-semibold text-[#0E1E38]">{clamped}%</span>
+        <span className="font-semibold text-[#122126]">{clamped}%</span>
       </div>
       <div
         role="progressbar"
@@ -561,7 +561,7 @@ export function ProgressBar({
         className="h-2 w-full overflow-hidden rounded-full bg-[#eff6ff]"
       >
         <div
-          className="h-full rounded-full bg-[#204A87] transition-all duration-300"
+          className="h-full rounded-full bg-[#2E68A6] transition-all duration-300"
           style={{ width: `${clamped}%` }}
         />
       </div>
@@ -573,7 +573,7 @@ export function SiteCardSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-[#E3E8F0] bg-white p-4",
+        "overflow-hidden rounded-xl border border-[#E4EAF1] bg-white p-4",
         className
       )}
     >
@@ -592,7 +592,7 @@ export function ChartSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "rounded-xl border border-[#E3E8F0] bg-white p-5",
+        "rounded-xl border border-[#E4EAF1] bg-white p-5",
         className
       )}
       role="status"
@@ -623,7 +623,7 @@ export function CaseListSkeleton({
   return (
     <div
       className={cn(
-        "divide-y divide-[#E3E8F0] rounded-xl border border-[#E3E8F0] bg-white px-5",
+        "divide-y divide-[#E4EAF1] rounded-xl border border-[#E4EAF1] bg-white px-5",
         className
       )}
     >
@@ -647,7 +647,7 @@ export function ProfileSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-4 rounded-xl border border-[#E3E8F0] bg-white p-5",
+        "flex items-center gap-4 rounded-xl border border-[#E4EAF1] bg-white p-5",
         className
       )}
     >
@@ -671,7 +671,7 @@ export function ClientTimelineSkeleton({
   return (
     <div
       className={cn(
-        "space-y-4 rounded-xl border border-[#E3E8F0] bg-white p-5",
+        "space-y-4 rounded-xl border border-[#E4EAF1] bg-white p-5",
         className
       )}
     >
@@ -698,7 +698,7 @@ export function ClientDocumentsSkeleton({
   return (
     <div
       className={cn(
-        "space-y-3 rounded-xl border border-[#E3E8F0] bg-white p-5",
+        "space-y-3 rounded-xl border border-[#E4EAF1] bg-white p-5",
         className
       )}
     >
@@ -722,7 +722,7 @@ export function MessagesSkeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "space-y-3 rounded-xl border border-[#E3E8F0] bg-white p-5",
+        "space-y-3 rounded-xl border border-[#E4EAF1] bg-white p-5",
         className
       )}
     >
@@ -745,11 +745,11 @@ export function LoadMoreIndicator({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex items-center justify-center gap-2.5 py-4 text-sm text-[#5B677B]",
+        "flex items-center justify-center gap-2.5 py-4 text-sm text-[#4A5A6B]",
         className
       )}
     >
-      <Spinner size="sm" className="text-[#204A87]" />
+      <Spinner size="sm" className="text-[#2E68A6]" />
       <span>{label}</span>
     </div>
   );
@@ -773,8 +773,8 @@ export function OfflineState({
       <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#fef3c7] text-[#92400e]">
         <ArrowUpDown className="h-5 w-5" aria-hidden="true" />
       </div>
-      <p className="text-base font-bold text-[#0E1E38]">Vous êtes hors ligne</p>
-      <p className="mt-1.5 max-w-sm text-sm text-[#5B677B]">
+      <p className="text-base font-bold text-[#122126]">Vous êtes hors ligne</p>
+      <p className="mt-1.5 max-w-sm text-sm text-[#4A5A6B]">
         La page se mettra à jour au retour du réseau.
       </p>
       {onRetry && (
@@ -810,9 +810,9 @@ export function SuccessState({
       <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#d1fadf] text-[#067647]">
         <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
       </div>
-      <p className="text-base font-bold text-[#0E1E38]">{title}</p>
+      <p className="text-base font-bold text-[#122126]">{title}</p>
       {(description || trackingCode) && (
-        <p className="mt-1.5 max-w-md text-sm text-[#5B677B]">
+        <p className="mt-1.5 max-w-md text-sm text-[#4A5A6B]">
           {description ??
             (trackingCode
               ? `Votre numéro de suivi est ${trackingCode}. Conservez-le.`
@@ -835,15 +835,15 @@ export function SessionExpiredState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-[#E3E8F0] bg-white px-6 py-10 text-center",
+        "flex flex-col items-center justify-center rounded-xl border border-[#E4EAF1] bg-white px-6 py-10 text-center",
         className
       )}
     >
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#eff6ff] text-[#204A87]">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#eff6ff] text-[#2E68A6]">
         <Lock className="h-5 w-5" aria-hidden="true" />
       </div>
-      <p className="text-base font-bold text-[#0E1E38]">Votre session a expiré</p>
-      <p className="mt-1.5 max-w-sm text-sm text-[#5B677B]">
+      <p className="text-base font-bold text-[#122126]">Votre session a expiré</p>
+      <p className="mt-1.5 max-w-sm text-sm text-[#4A5A6B]">
         Reconnectez-vous pour continuer.
       </p>
       {onReconnect && (
@@ -867,11 +867,11 @@ export function ToastBanner({
       role="status"
       aria-live="polite"
       className={cn(
-        "inline-flex items-center gap-2.5 rounded-lg border border-[#204A87]/40 bg-[#0E1E38] px-4 py-3 text-sm font-medium text-white shadow-lg",
+        "inline-flex items-center gap-2.5 rounded-lg border border-[#2E68A6]/40 bg-[#122126] px-4 py-3 text-sm font-medium text-white shadow-lg",
         className
       )}
     >
-      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#204A87]" aria-hidden="true" />
+      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2E68A6]" aria-hidden="true" />
       <span>{message}</span>
     </div>
   );
@@ -882,15 +882,15 @@ export function MaintenanceState({ className }: { className?: string }) {
     <div
       role="status"
       className={cn(
-        "flex flex-col items-center justify-center rounded-xl border border-[#E3E8F0] bg-white px-6 py-10 text-center",
+        "flex flex-col items-center justify-center rounded-xl border border-[#E4EAF1] bg-white px-6 py-10 text-center",
         className
       )}
     >
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#eff6ff] text-[#204A87]">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#eff6ff] text-[#2E68A6]">
         <Settings className="h-5 w-5" aria-hidden="true" />
       </div>
-      <p className="text-base font-bold text-[#0E1E38]">Maintenance en cours</p>
-      <p className="mt-1.5 max-w-sm text-sm text-[#5B677B]">
+      <p className="text-base font-bold text-[#122126]">Maintenance en cours</p>
+      <p className="mt-1.5 max-w-sm text-sm text-[#4A5A6B]">
         Le service sera bientôt de retour.
       </p>
     </div>

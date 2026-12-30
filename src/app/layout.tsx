@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { PublicChrome } from "@/components/layout/public-chrome";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
@@ -14,15 +14,15 @@ const inter = Inter({
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-playfair",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0E1E38",
+  themeColor: "#122126",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,11 +77,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-screen bg-white text-[#112036] flex flex-col">
+    <html lang="fr" className={`${inter.variable} ${plusJakarta.variable}`}>
+      <body className="min-h-screen bg-background text-foreground flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#0E1E38] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:border focus:border-[#C5A467]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-navy-950 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:border focus:border-action-500"
         >
           Aller au contenu principal
         </a>

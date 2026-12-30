@@ -60,7 +60,7 @@ export interface WordEditorProps {
 type EditorMode = "edit" | "preview" | "html";
 
 const TEXT_COLORS = [
-  { label: "Noir / Marine", value: "#0E1E38" },
+  { label: "Noir / Marine", value: "#122126" },
   { label: "Bleu institutionnel", value: "#1d5ca0" },
   { label: "Ardoise", value: "#475569" },
   { label: "Vert", value: "#1b6b4b" },
@@ -285,12 +285,12 @@ export function WordEditor({
 
       <div
         className={cn(
-          "flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-[0_4px_20px_rgba(15,31,51,0.05)] focus-within:border-gold-500 focus-within:ring-2 focus-within:ring-gold-500/15",
+          "flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-[0_4px_20px_rgba(18,33,38,0.05)] focus-within:border-gold-500 focus-within:ring-2 focus-within:ring-gold-500/15",
           isFullscreen && "h-full"
         )}
       >
         {/* Barre supérieure façon ruban Word */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#f8fafc] px-3 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#F4F7FA] px-3 py-2">
           <div className="flex flex-wrap items-center gap-0.5">
             {/* Historique */}
             <ToolbarButton
@@ -708,7 +708,7 @@ export function WordEditor({
         </div>
 
         {/* Barre d'état inférieure */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-[#f8fafc] px-4 py-2 text-[0.7rem] font-medium text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-[#F4F7FA] px-4 py-2 text-[0.7rem] font-medium text-slate-500">
           <div className="flex items-center gap-4">
             <span>{stats.words} mot{stats.words > 1 ? "s" : ""}</span>
             <span>{stats.chars} caractère{stats.chars > 1 ? "s" : ""}</span>

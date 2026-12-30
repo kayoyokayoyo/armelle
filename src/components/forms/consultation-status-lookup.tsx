@@ -136,7 +136,7 @@ export function ConsultationStatusLookup({
               placeholder="Ex. : CST-2026-AB12"
               autoComplete="off"
               spellCheck={false}
-              className="min-h-[46px] w-full rounded-lg border border-[#E3E8F0] bg-[#F6F8FB] pr-4 pl-10 font-mono text-sm font-semibold tracking-wider text-[#0E1E38] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-[#8E9BAE] focus:border-[#204A87] focus:bg-white focus:outline-none"
+              className="min-h-[46px] w-full rounded-lg border border-[#E4EAF1] bg-[#F4F7FA] pr-4 pl-10 font-mono text-sm font-semibold tracking-wider text-[#122126] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-[#8594A6] focus:border-[#2E68A6] focus:bg-white focus:outline-none"
             />
           </div>
           <button

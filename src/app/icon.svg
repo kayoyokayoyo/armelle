@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0E1E38" />
-  <circle cx="32" cy="14" r="2.75" fill="#C5A467" />
-  <path d="M32 14V49" stroke="#C5A467" stroke-width="2.6" stroke-linecap="round" />
-  <path d="M22 49H42" stroke="#C5A467" stroke-width="2.6" stroke-linecap="round" />
-  <path d="M16 23H48" stroke="#E3CFA3" stroke-width="2.4" stroke-linecap="round" />
-  <path d="M19 23L14.5 35C14.5 37.5 16.5 39.5 19 39.5C21.5 39.5 23.5 37.5 23.5 35L19 23Z" stroke="#C5A467" stroke-width="2.2" stroke-linejoin="round" />
-  <path d="M45 23L40.5 35C40.5 37.5 42.5 39.5 45 39.5C47.5 39.5 49.5 37.5 49.5 35L45 23Z" stroke="#C5A467" stroke-width="2.2" stroke-linejoin="round" />
+  <rect width="64" height="64" rx="14" fill="#122126" />
+  <circle cx="32" cy="14" r="2.75" fill="#2E68A6" />
+  <path d="M32 14V49" stroke="#2E68A6" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M22 49H42" stroke="#2E68A6" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M16 23H48" stroke="#A9C7E6" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M19 23L14.5 35C14.5 37.5 16.5 39.5 19 39.5C21.5 39.5 23.5 37.5 23.5 35L19 23Z" stroke="#2E68A6" stroke-width="2.2" stroke-linejoin="round" />
+  <path d="M45 23L40.5 35C40.5 37.5 42.5 39.5 45 39.5C47.5 39.5 49.5 37.5 49.5 35L45 23Z" stroke="#2E68A6" stroke-width="2.2" stroke-linejoin="round" />
 </svg>

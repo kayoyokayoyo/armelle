@@ -325,7 +325,7 @@ export function ContactForm() {
           ) : (
             <>
               <span>Transmettre le message</span>
-              <Send className="h-4 w-4 text-[#C5A467]" aria-hidden="true" />
+              <Send className="h-4 w-4 text-[#2E68A6]" aria-hidden="true" />
             </>
           )}
         </button>

@@ -37,7 +37,7 @@ const TONE_CLASSES: Record<Tone, string> = {
 
 const TONE_DOT_CLASSES: Record<Tone, string> = {
   neutral: "bg-slate-400",
-  info: "bg-[#204A87]",
+  info: "bg-[#2E68A6]",
   warning: "bg-[#c27820]",
   success: "bg-[#1b6b4b]",
   error: "bg-[#a12626]",
@@ -124,7 +124,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_2px_10px_rgba(15,31,51,0.03)]",
+        "overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_2px_10px_rgba(18,33,38,0.03)]",
         className
       )}
     >
@@ -169,7 +169,7 @@ export function StatCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-[0_2px_10px_rgba(15,31,51,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-400/80 hover:shadow-[0_12px_26px_rgba(15,31,51,0.07)]"
+      className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-[0_2px_10px_rgba(18,33,38,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-400/80 hover:shadow-[0_12px_26px_rgba(18,33,38,0.07)]"
     >
       <div className="flex items-center justify-between">
         <span

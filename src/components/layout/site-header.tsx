@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronRight, Lock, Menu, X } from "lucide-react";
+import { ChevronRight, Lock, Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { PRIMARY_NAV, SITE_IDENTITY } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,7 @@ const HEADER_LINKS = [
   { label: "Accueil", href: "/" },
   { label: "Domaines", href: "/expertises" },
   { label: "À propos", href: "/cabinet" },
-  { label: "Suivi", href: "/suivi" },
+  { label: "Actualités", href: "/actualites" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -60,23 +60,23 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300",
+          "fixed inset-x-0 top-0 z-50 border-b transition-all duration-200",
           scrolled || mobileOpen
-            ? "border-[#E3E8F0] bg-white/95 shadow-[0_8px_28px_rgba(14,30,56,0.06)] backdrop-blur-md"
-            : "border-[#E3E8F0]/80 bg-white"
+            ? "border-border-subtle bg-white/95 shadow-[0_4px_20px_rgba(18,33,38,0.06)] backdrop-blur-md"
+            : "border-border-subtle/80 bg-white"
         )}
       >
-        <div className="mx-auto flex h-[76px] max-w-[1180px] items-center justify-between gap-6 px-5 md:px-8 lg:px-6">
-          {/* Brand Logo */}
+        <div className="mx-auto flex h-[72px] max-w-[1140px] items-center justify-between gap-6 px-5 md:px-8 lg:px-6">
+          {/* Logo */}
           <Link
             href="/"
             aria-label={`Accueil — ${SITE_IDENTITY.name}`}
-            className="inline-flex min-h-[44px] shrink-0 items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#204A87]"
+            className="inline-flex min-h-[44px] shrink-0 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-500"
           >
             <BrandMark variant="dark" />
           </Link>
 
-          {/* Desktop Navigation — Centered & balanced */}
+          {/* Navigation principale centrée */}
           <nav
             aria-label="Navigation principale"
             className="hidden flex-1 items-center justify-center gap-1 lg:flex"
@@ -89,18 +89,18 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative inline-flex min-h-[42px] items-center px-3.5 text-[0.9rem] tracking-[0.005em] whitespace-nowrap transition-colors duration-200",
+                    "relative inline-flex min-h-[40px] items-center px-3.5 text-[0.875rem] whitespace-nowrap transition-colors duration-150",
                     active
-                      ? "font-semibold text-[#0E1E38]"
-                      : "font-medium text-[#5B677B] hover:text-[#0E1E38]"
+                      ? "font-semibold text-action-500"
+                      : "font-medium text-muted hover:text-foreground"
                   )}
                 >
                   <span>{item.label}</span>
                   {active && (
                     <motion.span
                       layoutId="header-active-indicator"
-                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-x-3.5 bottom-1 h-[2px] rounded-full bg-[#C5A467]"
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-x-3.5 bottom-0.5 h-[2px] rounded-full bg-action-500"
                       aria-hidden="true"
                     />
                   )}
@@ -109,35 +109,31 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Desktop Right Action */}
+          {/* Actions droites */}
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             {SITE_IDENTITY.clientPortalUrl && (
               <Link
                 href={SITE_IDENTITY.clientPortalUrl}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-2.5 text-[0.85rem] font-medium text-[#5B677B] transition-colors hover:text-[#0E1E38]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-2.5 text-[0.85rem] font-medium text-muted transition-colors hover:text-foreground whitespace-nowrap"
                 title="Espace client"
               >
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Espace client</span>
               </Link>
             )}
-            <Link
-              href="/consultation"
-              className="btn-brand whitespace-nowrap"
-            >
-              <span>Consultation</span>
-              <ArrowRight className="h-4 w-4 text-[#C5A467]" aria-hidden="true" />
+            <Link href="/consultation" className="btn-primary whitespace-nowrap">
+              Consultation
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Bouton mobile */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E3E8F0] bg-white text-[#0E1E38] transition-colors hover:border-[#CDD6E3] hover:bg-[#F6F8FB] active:bg-[#E3E8F0]/50 lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-white text-foreground transition-colors hover:bg-surface lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5 stroke-[1.8]" />
@@ -157,9 +153,9 @@ export function SiteHeader() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
+              transition={{ duration: 0.16 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 top-[76px] z-40 bg-[#0E1E38]/30 backdrop-blur-[2px] lg:hidden"
+              className="fixed inset-0 top-[72px] z-40 bg-navy-950/30 backdrop-blur-[2px] lg:hidden"
             />
             <motion.nav
               id="mobile-navigation"
@@ -167,12 +163,16 @@ export function SiteHeader() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 top-[76px] z-50 max-h-[calc(100dvh-76px)] overflow-y-auto border-b border-[#E3E8F0] bg-white shadow-[0_20px_44px_rgba(14,30,56,0.12)] lg:hidden"
+              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-x-0 top-[72px] z-50 max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-border-subtle bg-white shadow-[0_20px_44px_rgba(18,33,38,0.12)] lg:hidden"
             >
               <div className="mx-auto flex max-w-[600px] flex-col px-5 py-5 md:px-8">
-                <div className="divide-y divide-[#E3E8F0]/70">
-                  {PRIMARY_NAV.map((item) => {
+                <div className="divide-y divide-border-subtle/70">
+                  {[
+                    ...PRIMARY_NAV,
+                    { label: "Actualités", href: "/actualites" },
+                    { label: "Suivre ma demande", href: "/suivi" },
+                  ].map((item) => {
                     const active = isNavItemActive(item.href);
                     return (
                       <Link
@@ -181,63 +181,32 @@ export function SiteHeader() {
                         onClick={() => setMobileOpen(false)}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex min-h-[50px] items-center justify-between px-1 text-[0.95rem] transition-colors",
+                          "flex min-h-[48px] items-center justify-between px-1 text-[0.95rem] transition-colors",
                           active
-                            ? "font-semibold text-[#0E1E38]"
-                            : "font-medium text-[#5B677B] hover:text-[#0E1E38]"
+                            ? "font-semibold text-action-500"
+                            : "font-medium text-muted hover:text-foreground"
                         )}
                       >
-                        <span className="inline-flex items-center gap-2.5">
-                          {active && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#C5A467]" aria-hidden="true" />
-                          )}
-                          {item.label}
-                        </span>
+                        <span>{item.label}</span>
                         <ChevronRight
                           className={cn(
                             "h-4 w-4 shrink-0",
-                            active ? "text-[#C5A467]" : "text-[#8E9BAE]"
+                            active ? "text-action-500" : "text-stone-400"
                           )}
                           aria-hidden="true"
                         />
                       </Link>
                     );
                   })}
-                  <Link
-                    href="/suivi"
-                    onClick={() => setMobileOpen(false)}
-                    aria-current={isNavItemActive("/suivi") ? "page" : undefined}
-                    className={cn(
-                      "flex min-h-[50px] items-center justify-between px-1 text-[0.95rem] transition-colors",
-                      isNavItemActive("/suivi")
-                        ? "font-semibold text-[#0E1E38]"
-                        : "font-medium text-[#5B677B] hover:text-[#0E1E38]"
-                    )}
-                  >
-                    <span className="inline-flex items-center gap-2.5">
-                      {isNavItemActive("/suivi") && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#C5A467]" aria-hidden="true" />
-                      )}
-                      Suivre ma demande
-                    </span>
-                    <ChevronRight
-                      className={cn(
-                        "h-4 w-4 shrink-0",
-                        isNavItemActive("/suivi") ? "text-[#C5A467]" : "text-[#8E9BAE]"
-                      )}
-                      aria-hidden="true"
-                    />
-                  </Link>
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-[#E3E8F0] pt-5">
+                <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-border-subtle pt-5">
                   <Link
                     href="/consultation"
                     onClick={() => setMobileOpen(false)}
-                    className="btn-brand w-full"
+                    className="btn-primary w-full"
                   >
-                    <span>Demander une consultation</span>
-                    <ArrowRight className="h-4 w-4 text-[#C5A467]" aria-hidden="true" />
+                    Demander une consultation
                   </Link>
                   {SITE_IDENTITY.clientPortalUrl && (
                     <Link
@@ -245,7 +214,7 @@ export function SiteHeader() {
                       onClick={() => setMobileOpen(false)}
                       className="btn-secondary w-full"
                     >
-                      <Lock className="h-4 w-4 text-[#5B677B]" aria-hidden="true" />
+                      <Lock className="h-4 w-4" aria-hidden="true" />
                       <span>Espace client</span>
                     </Link>
                   )}
