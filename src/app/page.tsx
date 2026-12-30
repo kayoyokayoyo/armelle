@@ -115,18 +115,18 @@ export default async function HomePage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center opacity-[0.2]"
+          className="object-cover object-center opacity-55"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-legal-grid opacity-50"
+          className="pointer-events-none absolute inset-0 bg-legal-grid opacity-25"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#122126]/80 via-[#122126]/75 to-[#122126]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#122126]/75 via-[#122126]/52 to-[#122126]/88"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_center,rgba(46,104,166,0.32),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(18,33,38,0.45)_0%,rgba(18,33,38,0.1)_65%,transparent_100%)]"
           aria-hidden="true"
         />
 

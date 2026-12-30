@@ -104,7 +104,7 @@ export function HomeTrackingBox() {
             autoComplete="off"
             aria-invalid={Boolean(error)}
             aria-describedby={error ? "home-tracking-error" : undefined}
-            className={`h-[42px] flex-1 rounded-md border bg-surface px-4 text-sm text-foreground placeholder:text-stone-400 transition-colors focus:border-action-500 focus:bg-white focus:outline-none ${
+            className={`h-[42px] min-h-[42px] w-full shrink-0 sm:flex-1 rounded-md border bg-surface px-4 text-sm text-foreground placeholder:text-stone-400 transition-colors focus:border-action-500 focus:bg-white focus:outline-none ${
               error ? "border-error" : "border-border-strong"
             }`}
           />

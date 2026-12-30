@@ -63,7 +63,7 @@ export default async function ExpertiseDetailPage({
   );
 
   return (
-    <div className="bg-[#F4F7FA] pt-[76px]">
+    <div className="bg-[#F4F7FA] pt-[72px]">
       <section className="relative overflow-hidden bg-[#122126] py-16 text-white md:py-24">
         <Image
           src={expertise.image.src}
@@ -71,10 +71,14 @@ export default async function ExpertiseDetailPage({
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-[0.28]"
+          className="object-cover object-center opacity-55"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#122126] via-[#122126]/72 to-[#122126]/55"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#122126]/90 via-[#122126]/65 to-[#122126]/30"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#122126]/80 via-transparent to-[#122126]/35"
           aria-hidden="true"
         />
         <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
