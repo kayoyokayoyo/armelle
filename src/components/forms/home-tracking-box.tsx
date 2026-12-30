@@ -65,7 +65,7 @@ export function HomeTrackingBox() {
   };
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-white p-6 shadow-[0_12px_36px_rgba(18,33,38,0.06)] sm:p-7 lg:px-9 lg:py-7">
+    <div className="rounded-2xl border border-border-subtle bg-white p-6 shadow-[0_14px_40px_rgba(18,33,38,0.07)] sm:p-7 lg:px-9 lg:py-7">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
         <div className="flex items-start gap-4">
           <span

@@ -182,7 +182,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1140px] px-5 md:px-8 lg:px-6">
           <Reveal className="mx-auto max-w-2xl text-center" y={14}>
             <p className="eyebrow text-[#2E68A6]">Domaines d&apos;intervention</p>
-            <h2 className="font-display mt-2.5 text-[1.95rem] font-bold text-[#122126] md:text-[2.4rem]">
+            <h2 className="font-display text-balance mt-2.5 text-[1.95rem] font-bold text-[#122126] md:text-[2.4rem]">
               Nos domaines de droit
             </h2>
             <div className="section-rule mx-auto mt-4" aria-hidden="true" />
@@ -399,11 +399,15 @@ export default async function HomePage() {
                   href={`/actualites/${article.slug}`}
                   className="group flex flex-col overflow-hidden rounded-xl border border-[#E4EAF1] bg-white shadow-[0_2px_12px_rgba(18,33,38,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#2E68A6]/40 hover:shadow-[0_16px_34px_rgba(18,33,38,0.08)]"
                 >
-                  <div className="relative aspect-[16/10] bg-[#F4F7FA]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F4F7FA]">
                     <Image
                       src={article.coverImage?.src || MEDIA_ASSETS.editorialDesk}
                       alt={article.coverImage?.alt || article.title}
                       fill
+                      unoptimized={Boolean(
+                        article.coverImage?.src?.startsWith("/api/") ||
+                          article.coverImage?.src?.startsWith("http")
+                      )}
                       sizes="(max-width: 767px) 100vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />

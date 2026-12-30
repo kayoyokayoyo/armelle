@@ -18,17 +18,19 @@ export function BrandMark({
   const isLight = variant === "light";
 
   return (
-    <span className={cn("inline-flex items-center gap-2.5 select-none min-w-0", className)}>
+    <span className={cn("inline-flex items-center gap-3 select-none min-w-0", className)}>
       <span
         aria-hidden="true"
         className={cn(
-          "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-          isLight ? "bg-white/12 text-white" : "bg-action-500 text-white"
+          "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors",
+          isLight
+            ? "bg-white/12 text-white ring-1 ring-white/15"
+            : "bg-action-500 text-white shadow-[0_2px_8px_rgba(46,104,166,0.25)]"
         )}
       >
         <svg
-          width="20"
-          height="20"
+          width="21"
+          height="21"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -55,10 +57,10 @@ export function BrandMark({
         </svg>
       </span>
 
-      <span className="flex flex-col leading-none min-w-0">
+      <span className="flex flex-col justify-center leading-tight min-w-0">
         <span
           className={cn(
-            "font-display text-[1.08rem] sm:text-[1.15rem] font-extrabold tracking-[-0.02em] whitespace-nowrap",
+            "font-display text-[1.1rem] sm:text-[1.16rem] font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap",
             isLight ? "text-white" : "text-foreground"
           )}
         >
@@ -67,8 +69,8 @@ export function BrandMark({
         {showSubtitle && (
           <span
             className={cn(
-              "mt-0.5 text-[0.6rem] font-medium tracking-[0.06em] uppercase whitespace-nowrap",
-              isLight ? "text-white/60" : "text-muted-soft"
+              "mt-1 text-[0.58rem] sm:text-[0.61rem] font-semibold leading-none tracking-[0.09em] uppercase whitespace-nowrap",
+              isLight ? "text-white/65" : "text-muted-soft"
             )}
           >
             Conseil • Assistance • Défense
