@@ -40,13 +40,13 @@ export default async function ConsultationPage({
   const { domaine } = await searchParams;
 
   return (
-    <div className="bg-[#F4F7FA] pt-[76px]">
+    <div className="bg-[#F4F7FA] pt-[72px]">
       <section className="relative overflow-hidden bg-[#122126] py-14 text-white md:py-20">
         <div
           className="pointer-events-none absolute inset-0 bg-legal-grid opacity-40"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
+        <div className="relative mx-auto max-w-[1140px] px-5 md:px-8 lg:px-6">
           <p className="eyebrow text-[#A9C7E6]">Consultation</p>
           <h1 className="font-display mt-2.5 text-[2.15rem] leading-[1.12] font-bold text-white md:text-[2.8rem]">
             Demande de consultation
@@ -59,7 +59,7 @@ export default async function ConsultationPage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
+      <section className="mx-auto max-w-[1140px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
             <div className="rounded-2xl border border-[#E4EAF1] bg-white p-6 shadow-[0_6px_24px_rgba(18,33,38,0.04)] sm:p-8 lg:p-10">

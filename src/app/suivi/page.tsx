@@ -18,13 +18,13 @@ export default async function SuiviPage({ searchParams }: SuiviPageProps) {
   const { ref } = await searchParams;
 
   return (
-    <div className="bg-[#F4F7FA] pt-[76px]">
+    <div className="bg-[#F4F7FA] pt-[72px]">
       <section className="relative overflow-hidden bg-[#122126] py-14 text-white md:py-20">
         <div
           className="pointer-events-none absolute inset-0 bg-legal-grid opacity-40"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
+        <div className="relative mx-auto max-w-[1140px] px-5 md:px-8 lg:px-6">
           <p className="eyebrow text-[#A9C7E6]">Suivi confidentiel</p>
           <h1 className="font-display mt-2.5 text-[2.15rem] leading-[1.12] font-bold text-white md:text-[2.8rem]">
             Suivre ma demande

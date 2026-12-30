@@ -81,7 +81,7 @@ export default async function ExpertiseDetailPage({
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#122126]/80 via-transparent to-[#122126]/35"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
+        <div className="relative mx-auto max-w-[1140px] px-5 md:px-8 lg:px-6">
           <Link
             href="/expertises"
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#A9C7E6] transition-colors hover:text-white"
@@ -100,7 +100,7 @@ export default async function ExpertiseDetailPage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
+      <section className="mx-auto max-w-[1140px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-8 lg:col-span-8">
             <div className="rounded-2xl border border-[#E4EAF1] bg-white p-6 shadow-[0_6px_24px_rgba(18,33,38,0.04)] sm:p-8 lg:p-10">

@@ -424,6 +424,17 @@ export default async function HomePage() {
                     <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#4A5A6B]">
                       {article.excerpt}
                     </p>
+                    <p className="mt-4 flex items-center gap-2 border-t border-[#E4EAF1]/80 pt-3 text-xs text-[#64748B]">
+                      <span>
+                        {new Intl.DateTimeFormat("fr-FR", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        }).format(new Date(article.publishedAt))}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{article.readingTimeMinutes} min de lecture</span>
+                    </p>
                   </div>
                 </Link>
               ))}

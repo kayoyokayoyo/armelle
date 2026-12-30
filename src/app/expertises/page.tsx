@@ -34,7 +34,7 @@ export default function ExpertisesPage() {
   const expertises = getAllExpertises();
 
   return (
-    <div className="bg-[#F4F7FA] pt-[76px]">
+    <div className="bg-[#F4F7FA] pt-[72px]">
       <section className="relative bg-[#122126] py-14 text-center text-white md:py-20">
         <div className="mx-auto max-w-[1120px] px-5 md:px-8 lg:px-6">
           <div className="gold-rule mx-auto mb-4" aria-hidden="true" />

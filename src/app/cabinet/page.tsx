@@ -33,7 +33,7 @@ const VALUES = [
 
 export default function CabinetPage() {
   return (
-    <div className="bg-[#F4F7FA] pt-[76px]">
+    <div className="bg-[#F4F7FA] pt-[72px]">
       <section className="relative overflow-hidden bg-[#122126] py-14 text-center text-white md:py-20">
         <Image
           src={MEDIA_ASSETS.architectureDetail}

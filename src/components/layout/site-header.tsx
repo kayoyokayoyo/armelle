@@ -181,10 +181,10 @@ export function SiteHeader() {
                         onClick={() => setMobileOpen(false)}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex min-h-[48px] items-center justify-between px-1 text-[0.95rem] transition-colors",
+                          "flex min-h-[48px] items-center justify-between rounded-lg px-2.5 text-[0.95rem] transition-colors",
                           active
-                            ? "font-semibold text-action-500"
-                            : "font-medium text-muted hover:text-foreground"
+                            ? "bg-action-100 font-semibold text-action-500"
+                            : "font-medium text-muted hover:bg-surface hover:text-foreground"
                         )}
                       >
                         <span>{item.label}</span>

@@ -22,13 +22,13 @@ export default function ContactPage() {
     : null;
 
   return (
-    <div className="bg-[#F4F7FA] pt-[76px]">
+    <div className="bg-[#F4F7FA] pt-[72px]">
       <section className="relative overflow-hidden bg-[#122126] py-14 text-white md:py-20">
         <div
           className="pointer-events-none absolute inset-0 bg-legal-grid opacity-40"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
+        <div className="relative mx-auto max-w-[1140px] px-5 md:px-8 lg:px-6">
           <p className="eyebrow text-[#A9C7E6]">Contact</p>
           <h1 className="font-display mt-2.5 text-[2.15rem] leading-[1.12] font-bold text-white md:text-[2.8rem]">
             Contactez-nous
@@ -41,7 +41,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
+      <section className="mx-auto max-w-[1140px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           <aside className="space-y-6 lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#E4EAF1] bg-white shadow-[0_6px_24px_rgba(18,33,38,0.04)]">

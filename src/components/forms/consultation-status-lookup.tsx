@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
   Clock,
+  Copy,
   Loader2,
   Search,
 } from "lucide-react";
@@ -70,6 +72,17 @@ export function ConsultationStatusLookup({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<LookupResult | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopyReference(refCode: string) {
+    try {
+      await navigator.clipboard.writeText(refCode);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  }
 
   async function lookup(code: string) {
     const cleaned = code.trim().toUpperCase();
@@ -169,21 +182,41 @@ export function ConsultationStatusLookup({
       {result && (
         <div
           role="status"
-          className="rounded border border-stone-200 bg-ivory-50"
+          className="rounded-xl border border-border-subtle bg-white shadow-[0_2px_12px_rgba(18,33,38,0.04)] overflow-hidden"
         >
           {/* En-tête */}
-          <div className="flex flex-col gap-3 border-b border-stone-200 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-border-subtle px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-stone-500">
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted-soft">
                 Référence
               </p>
-              <p className="mt-0.5 font-mono text-xl sm:text-2xl font-bold tracking-[0.08em] text-navy-950">
-                {result.referenceId}
-              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-2.5">
+                <p className="font-mono text-xl sm:text-2xl font-bold tracking-[0.06em] text-foreground">
+                  {result.referenceId}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyReference(result.referenceId)}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2.5 text-xs font-semibold text-muted transition-colors hover:border-action-200 hover:bg-action-100 hover:text-action-500 cursor-pointer"
+                  aria-label="Copier le numéro de référence"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                      <span className="text-success">Copié</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copier</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
             <span
               className={cn(
-                "inline-flex w-fit items-center gap-1.5 rounded-sm border px-3 py-1 text-xs font-semibold",
+                "inline-flex w-fit items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold",
                 TONE_STYLES[result.tone]
               )}
             >

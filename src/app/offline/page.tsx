@@ -10,7 +10,7 @@ export const metadata = buildPageMetadata({
 
 export default function OfflinePage() {
   return (
-    <div className="flex min-h-[75vh] items-center justify-center bg-[#F4F7FA] px-5 pt-[76px] py-16">
+    <div className="flex min-h-[75vh] items-center justify-center bg-[#F4F7FA] px-5 pt-[72px] py-16">
       <div className="w-full max-w-md rounded-2xl border border-[#E4EAF1] bg-white p-8 text-center shadow-[0_8px_28px_rgba(18,33,38,0.05)] sm:p-10">
         <span
           aria-hidden="true"
