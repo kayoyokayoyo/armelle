@@ -1,27 +1,25 @@
 import type { ConfirmableField } from "@/types/content";
 
 /**
- * Profil officiel de Me KABILA MUTEKE ARMEL.
- * Seules les informations confirmées (nom, profession, barreau du Lualaba,
+ * Présentation institutionnelle du cabinet KMA Légal.
+ * Seules les informations confirmées (dénomination, barreau du Lualaba,
  * localisation Kolwezi / Lualaba / RDC et email) sont marquées `confirmed: true`.
- * Aucun diplôme, parcours, distinction ou numéro de téléphone non vérifié n'est inventé.
  */
 export const LAWYER_PROFILE = {
-  fullName: "Me KABILA MUTEKE ARMEL",
-  roleTitle: "Avocat au Barreau du Lualaba",
+  fullName: "KMA Légal",
+  roleTitle: "Cabinet d'avocats — Barreau du Lualaba",
   location: "Kolwezi, Lualaba — RDC",
   email: "kabilaarmel@gmail.com",
   portrait: {
-    /** Renseigner le chemin (ex. /images/portrait-kabila.jpg) une fois le portrait officiel validé */
-    src: null as string | null,
-    alt: "Portrait officiel de Me KABILA MUTEKE ARMEL — à fournir",
+    src: "/images/cabinet-interior.jpg" as string | null,
+    alt: "Cabinet KMA Légal — espace d'accueil et de conseil juridique",
   },
   introduction:
-    "Inscrit au Barreau du Lualaba et établi à Kolwezi en République démocratique du Congo, Me KABILA MUTEKE ARMEL exerce la profession d'avocat avec rigueur, écoute et discrétion.",
+    "Établi à Kolwezi en République démocratique du Congo et inscrit au Barreau du Lualaba, le cabinet KMA Légal accompagne les particuliers et les entreprises avec rigueur, écoute et discrétion.",
   philosophy:
-    "La défense de vos droits exige une maîtrise attentive du contexte factuel, une analyse juridique claire et un accompagnement loyal. Chaque situation soumise à l'avocat est étudiée de manière individuelle avant toute orientation.",
+    "Vous offrir un accompagnement professionnel pour comprendre votre situation et défendre vos droits. Chaque dossier soumis au cabinet fait l'objet d'une analyse individuelle avant toute orientation.",
   commitment:
-    "Dans le respect strict de la déontologie de la profession d'avocat, chaque relation professionnelle repose sur la confidentialité des échanges, la transparence sur les modalités d'intervention et l'absence de toute promesse de résultat garanti.",
+    "Dans le respect strict de la déontologie de la profession d'avocat, chaque relation repose sur la confidentialité des échanges, la transparence sur les modalités d'intervention et l'absence de toute promesse de résultat garanti.",
   confirmableFields: {
     barRegistration: {
       value: "Barreau du Lualaba",
@@ -41,17 +39,17 @@ export const LAWYER_PROFILE = {
     oathAndNumber: {
       value: null,
       confirmed: false,
-      placeholderLabel: "Date de prestation de serment et numéro d'ordre à confirmer",
+      placeholderLabel: "Numéro d'inscription au tableau de l'Ordre à confirmer",
     },
     education: {
       value: null,
       confirmed: false,
-      placeholderLabel: "Diplômes et formations académiques vérifiés à compléter",
+      placeholderLabel: "Informations complémentaires à confirmer",
     },
     experience: {
       value: null,
       confirmed: false,
-      placeholderLabel: "Parcours et expériences professionnelles à documenter",
+      placeholderLabel: "Parcours du cabinet à compléter",
     },
     languages: {
       value: "Français",
@@ -66,19 +64,19 @@ export const LAWYER_PROFILE = {
   } satisfies Record<string, ConfirmableField>,
   keyPillars: [
     {
-      title: "Écoute & discernement",
+      title: "Confidentialité",
       description:
-        "Une attention réelle portée aux faits, au contexte humain ou professionnel et aux priorités de chaque interlocuteur.",
+        "Ce que vous nous confiez est traité avec discrétion et dans le respect strict du secret professionnel.",
     },
     {
-      title: "Clarté d'analyse",
+      title: "Écoute",
       description:
-        "Des explications structurées et accessibles permettant d'apprécier les enjeux juridiques et les options envisageables.",
+        "Nous prenons le temps de comprendre votre besoin, le contexte factuel et les enjeux de votre situation.",
     },
     {
-      title: "Exigence déontologique",
+      title: "Rigueur",
       description:
-        "Un attachement constant au secret professionnel, à l'indépendance et à la loyauté dans la défense des droits.",
+        "Chaque dossier est analysé avec méthode afin de vous exposer clairement les options envisageables.",
     },
   ],
 };

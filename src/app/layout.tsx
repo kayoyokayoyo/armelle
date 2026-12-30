@@ -1,30 +1,69 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
 import { PublicChrome } from "@/components/layout/public-chrome";
+import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
+import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 import { SITE_IDENTITY } from "@/content/site";
 import { getSiteUrl } from "@/lib/utils";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#0E1E38",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
+  applicationName: SITE_IDENTITY.name,
   title: {
-    default: `${SITE_IDENTITY.displayName} — Avocat | ${SITE_IDENTITY.barAssociation}`,
-    template: `%s | ${SITE_IDENTITY.displayName} — Avocat`,
+    default: `${SITE_IDENTITY.name} — ${SITE_IDENTITY.barAssociation}`,
+    template: `%s | ${SITE_IDENTITY.name}`,
   },
   description: SITE_IDENTITY.shortDescription,
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: SITE_IDENTITY.name,
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: SITE_IDENTITY.locale,
     siteName: SITE_IDENTITY.name,
-    title: `${SITE_IDENTITY.displayName} — Avocat | ${SITE_IDENTITY.barAssociation}`,
+    title: `${SITE_IDENTITY.name} — ${SITE_IDENTITY.barAssociation}`,
     description: SITE_IDENTITY.shortDescription,
+    images: [
+      {
+        url: "/images/hero-architecture.jpg",
+        width: 1200,
+        height: 630,
+        alt: "KMA Légal — Conseil, assistance et défense",
+      },
+    ],
   },
   robots: {
     index: true,
@@ -38,15 +77,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={inter.variable}>
-      <body className="min-h-screen bg-white text-slate-900 flex flex-col">
+    <html lang="fr" className={`${inter.variable} ${playfair.variable}`}>
+      <body className="min-h-screen bg-white text-[#112036] flex flex-col">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-navy-950 focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[#0E1E38] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:border focus:border-[#C5A467]"
         >
           Aller au contenu principal
         </a>
         <PublicChrome>{children}</PublicChrome>
+        <WhatsAppFloat />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

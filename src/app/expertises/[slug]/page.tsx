@@ -1,18 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  FileText,
-  Scale,
-  ShieldCheck,
-} from "lucide-react";
-import { CtaBanner } from "@/components/sections/cta-banner";
-import { DomainIcon } from "@/components/ui/domain-icon";
-import { PageHero } from "@/components/ui/page-hero";
-import { Reveal } from "@/components/ui/reveal";
+import { ArrowLeft, ArrowRight, Check, Lock } from "lucide-react";
 import { getAllExpertises, getExpertiseBySlug } from "@/content/expertises";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -41,6 +30,24 @@ export async function generateMetadata({ params }: ExpertiseDetailPageProps) {
   });
 }
 
+const DOMAIN_STEPS = [
+  {
+    number: "01",
+    title: "Présentation de votre situation",
+    text: "Vous transmettez une synthèse claire de votre besoin via le formulaire de demande.",
+  },
+  {
+    number: "02",
+    title: "Examen préalable",
+    text: "Votre demande est analysée de manière confidentielle afin d'apprécier les suites envisageables.",
+  },
+  {
+    number: "03",
+    title: "Modalités et honoraires",
+    text: "Les conditions d'échange et d'intervention vous sont communiquées avant tout engagement.",
+  },
+] as const;
+
 export default async function ExpertiseDetailPage({
   params,
 }: ExpertiseDetailPageProps) {
@@ -56,260 +63,141 @@ export default async function ExpertiseDetailPage({
   );
 
   return (
-    <>
-      <PageHero
-        eyebrow={`Domaine ${expertise.code}`}
-        title={expertise.title}
-        description={expertise.excerpt}
-        breadcrumbs={[
-          { label: "Accueil", href: "/" },
-          { label: "Domaines d'intervention", href: "/expertises" },
-          { label: expertise.shortTitle },
-        ]}
-      />
+    <div className="bg-[#F6F8FB] pt-[76px]">
+      <section className="relative overflow-hidden bg-[#0E1E38] py-16 text-white md:py-24">
+        <Image
+          src={expertise.image.src}
+          alt={expertise.image.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-[0.28]"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1E38] via-[#0E1E38]/72 to-[#0E1E38]/55"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
+          <Link
+            href="/expertises"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#E3CFA3] transition-colors hover:text-white"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Tous les domaines</span>
+          </Link>
 
-      <section className="bg-ivory-50 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Contenu principal */}
-            <div className="space-y-10 lg:col-span-8">
-              {/* Visuel principal du domaine */}
-              <Reveal>
-                <div className="overflow-hidden rounded border border-stone-200 bg-ivory-50 shadow-[0_12px_32px_rgba(15,31,51,0.06)]">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-ivory-100">
-                    <Image
-                      src={expertise.image.src}
-                      alt={expertise.image.alt}
-                      fill
-                      priority
-                      sizes="(max-width: 1024px) 100vw, 66vw"
-                      className="object-cover"
-                    />
-                    <div
-                      className="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-navy-950/15 to-transparent"
-                      aria-hidden="true"
-                    />
-                    <div className="absolute bottom-5 left-5 right-5 flex items-center gap-4 sm:bottom-6 sm:left-6">
-                      <DomainIcon
-                        slug={expertise.slug}
-                        size="lg"
-                        className="border-ivory-50/40 bg-ivory-50/95 text-gold-600 shadow-lg"
-                      />
-                      <div>
-                        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gold-300">
-                          Matière juridique · {expertise.code}
-                        </p>
-                        <p className="font-display text-xl sm:text-2xl font-bold text-ivory-50">
-                          {expertise.title}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* Présentation */}
-              <Reveal>
-                <p className="eyebrow mb-3 text-gold-600">
-                  Présentation de la matière
-                </p>
-                <p className="font-display text-2xl sm:text-3xl font-semibold leading-[1.3] text-navy-950">
-                  {expertise.introduction}
-                </p>
-                <p className="mt-4 text-base leading-relaxed text-stone-600">
-                  {expertise.description}
-                </p>
-              </Reveal>
-
-              {/* Sous-domaines */}
-              <Reveal>
-                <div className="editorial-rule mb-8" />
-                <div className="mb-5 flex items-center gap-2.5">
-                  <Scale className="h-4 w-4 text-gold-600" aria-hidden="true" />
-                  <h2 className="eyebrow text-gold-600">
-                    Sous-domaines concernés
-                  </h2>
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {expertise.subdomains.map((sub) => (
-                    <div
-                      key={sub}
-                      className="flex items-start gap-3 rounded border border-stone-200 bg-ivory-100/60 px-4 py-3 text-sm font-medium text-navy-950"
-                    >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-gold-600"
-                        aria-hidden="true"
-                      />
-                      <span>{sub}</span>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-
-              {/* Problématiques */}
-              <Reveal>
-                <div className="editorial-rule mb-8" />
-                <div className="mb-5 flex items-center gap-2.5">
-                  <FileText className="h-4 w-4 text-gold-600" aria-hidden="true" />
-                  <h2 className="eyebrow text-gold-600">
-                    Principales problématiques juridiques
-                  </h2>
-                </div>
-                <ul className="divide-y divide-stone-200 rounded border border-stone-200 bg-ivory-50">
-                  {expertise.issues.map((issue) => (
-                    <li
-                      key={issue}
-                      className="flex items-start gap-3.5 px-5 py-4 text-sm sm:text-base leading-relaxed text-stone-700"
-                    >
-                      <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"
-                        aria-hidden="true"
-                      />
-                      <span>{issue}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-
-              {/* Exemples de situations */}
-              <Reveal>
-                <h2 className="eyebrow mb-5 text-gold-600">
-                  Exemples de situations rencontrées
-                </h2>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {expertise.situations.map((situation) => (
-                    <div
-                      key={situation}
-                      className="rounded border border-stone-200 bg-ivory-100/70 p-5 text-sm leading-relaxed text-stone-700"
-                    >
-                      {situation}
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-
-              {/* Accompagnement */}
-              <Reveal>
-                <div className="editorial-rule mb-8" />
-                <h2 className="eyebrow mb-5 text-gold-600">
-                  Formes d&apos;accompagnement proposées
-                </h2>
-                <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  {expertise.assistance.map((step, index) => (
-                    <li
-                      key={step}
-                      className="rounded border border-stone-200 bg-ivory-100/60 p-5 text-sm leading-relaxed text-stone-700"
-                    >
-                      <span className="mb-3 inline-flex h-7 w-7 items-center justify-center rounded-sm bg-navy-950 text-xs font-bold text-ivory-50">
-                        0{index + 1}
-                      </span>
-                      <p>{step}</p>
-                    </li>
-                  ))}
-                </ol>
-              </Reveal>
-
-              {/* FAQ */}
-              {expertise.faqs.length > 0 && (
-                <Reveal>
-                  <div className="editorial-rule mb-8" />
-                  <h2 className="eyebrow mb-5 text-gold-600">
-                    Questions fréquentes
-                  </h2>
-                  <div className="divide-y divide-stone-200 overflow-hidden rounded border border-stone-200 bg-ivory-50">
-                    {expertise.faqs.map((faq) => (
-                      <details key={faq.question} className="group px-6 py-4">
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base sm:text-lg font-bold text-navy-950">
-                          <span>{faq.question}</span>
-                          <span
-                            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-ivory-100 text-base text-gold-600 transition-transform group-open:rotate-45"
-                            aria-hidden="true"
-                          >
-                            +
-                          </span>
-                        </summary>
-                        <p className="mt-3 text-sm sm:text-base leading-relaxed text-stone-600">
-                          {faq.answer}
-                        </p>
-                      </details>
-                    ))}
-                  </div>
-                </Reveal>
-              )}
-
-              <div className="pt-2">
-                <Link
-                  href="/expertises"
-                  className="inline-flex items-center gap-2 rounded-sm border border-stone-300 bg-ivory-50 px-4 py-2.5 text-sm font-semibold text-navy-950 transition-colors hover:border-gold-500 hover:text-gold-600"
-                >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  <span>Retour aux domaines</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Barre latérale */}
-            <aside className="space-y-5 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-              <div className="rounded bg-navy-950 p-6 text-ivory-50 shadow-[0_12px_32px_rgba(15,31,51,0.12)]">
-                <p className="eyebrow text-gold-300">Examen préalable</p>
-                <h2 className="mt-2 font-display text-xl font-bold text-ivory-50">
-                  Parler de votre dossier
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-stone-300">
-                  Présentez brièvement votre situation en{" "}
-                  {expertise.title.toLowerCase()}.
-                </p>
-                <Link
-                  href={`/consultation?domaine=${encodeURIComponent(expertise.title)}`}
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-gold-500 px-4 py-2.5 text-sm font-semibold text-ivory-50 transition-colors hover:bg-gold-400"
-                >
-                  <span>Demander une consultation</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="rounded border border-stone-200 bg-ivory-100/60 p-5">
-                <div className="flex items-center gap-2 text-navy-950">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-                  <h2 className="eyebrow text-gold-600">Modalités</h2>
-                </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
-                  Consultation en présentiel, par téléphone ou par WhatsApp
-                  selon accord. Honoraires communiqués après examen préalable.
-                </p>
-              </div>
-
-              <div className="rounded border border-stone-200 bg-ivory-50 p-5">
-                <p className="eyebrow mb-3 text-stone-500">Autres domaines</p>
-                <ul className="space-y-1">
-                  {otherExpertises.map((item) => (
-                    <li key={item.slug}>
-                      <Link
-                        href={`/expertises/${item.slug}`}
-                        className="group flex items-center justify-between gap-3 rounded-sm px-2.5 py-2 text-sm font-medium text-navy-950 transition-colors hover:bg-ivory-100 hover:text-gold-600"
-                      >
-                        <span className="flex min-w-0 items-center gap-2.5">
-                          <DomainIcon slug={item.slug} size="sm" />
-                          <span className="truncate">{item.title}</span>
-                        </span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 shrink-0 text-stone-400 transition-colors group-hover:text-gold-600"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
-          </div>
+          <h1 className="font-display mt-5 max-w-3xl text-[2.2rem] leading-[1.12] font-bold text-white md:text-[3rem]">
+            {expertise.title}
+          </h1>
+          <div className="gold-rule mt-4" aria-hidden="true" />
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">
+            {expertise.excerpt}
+          </p>
         </div>
       </section>
 
-      <CtaBanner
-        secondaryLabel="Suivre une demande"
-        secondaryHref="/suivi"
-      />
-    </>
+      <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="space-y-8 lg:col-span-8">
+            <div className="rounded-2xl border border-[#E3E8F0] bg-white p-6 shadow-[0_6px_24px_rgba(14,30,56,0.04)] sm:p-8 lg:p-10">
+              <p className="eyebrow text-[#9E7F43]">Périmètre d&apos;intervention</p>
+              <h2 className="font-display mt-2 text-2xl font-bold text-[#0E1E38] sm:text-[1.85rem]">
+                Nous vous accompagnons pour
+              </h2>
+
+              <ul className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                {expertise.subdomains.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 rounded-xl border border-[#E3E8F0] bg-[#F6F8FB]/70 px-4 py-3.5 text-sm font-medium text-[#0E1E38]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[#C5A467] border border-[#E3E8F0]"
+                    >
+                      <Check className="h-3 w-3 stroke-[2.5]" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-[#E3E8F0] bg-white p-6 shadow-[0_6px_24px_rgba(14,30,56,0.04)] sm:p-8 lg:p-10">
+              <p className="eyebrow text-[#9E7F43]">Méthodologie</p>
+              <h2 className="font-display mt-2 text-2xl font-bold text-[#0E1E38] sm:text-[1.85rem]">
+                Comment nous procédons
+              </h2>
+
+              <div className="mt-6 divide-y divide-[#E3E8F0]">
+                {DOMAIN_STEPS.map((step) => (
+                  <div
+                    key={step.number}
+                    className="flex items-start gap-4 py-5 first:pt-0 last:pb-0"
+                  >
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A467]/50 bg-[#0E1E38] font-display text-sm font-bold text-[#E3CFA3]">
+                      {step.number}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-[#0E1E38]">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#5B677B]">
+                        {step.text}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <aside className="space-y-6 lg:col-span-4">
+            <div className="rounded-2xl bg-[#0E1E38] p-7 text-white shadow-[0_12px_32px_rgba(14,30,56,0.14)] lg:sticky lg:top-[100px]">
+              <p className="eyebrow text-[#C5A467]">Consultation</p>
+              <h3 className="font-display mt-2 text-2xl font-bold leading-snug text-white">
+                Une question en {expertise.title.toLowerCase()} ?
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/78">
+                Exposez brièvement votre situation en toute confidentialité pour
+                bénéficier d&apos;un examen préalable.
+              </p>
+
+              <Link
+                href={`/consultation?domaine=${encodeURIComponent(expertise.title)}`}
+                className="btn-primary mt-6 w-full"
+              >
+                <span>Demander une consultation</span>
+                <ArrowRight className="h-4 w-4 text-[#E3CFA3]" aria-hidden="true" />
+              </Link>
+
+              <div className="mt-5 flex items-center gap-2 border-t border-white/10 pt-4 text-xs text-white/65">
+                <Lock className="h-3.5 w-3.5 shrink-0 text-[#C5A467]" aria-hidden="true" />
+                <span>Secret professionnel garanti</span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-[#E3E8F0] bg-white p-6 shadow-[0_4px_16px_rgba(14,30,56,0.03)]">
+              <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#9E7F43]">
+                Autres domaines
+              </h3>
+              <ul className="mt-4 divide-y divide-[#E3E8F0]/70">
+                {otherExpertises.map((item) => (
+                  <li key={item.slug}>
+                    <Link
+                      href={`/expertises/${item.slug}`}
+                      className="flex min-h-[44px] items-center justify-between text-sm font-medium text-[#0E1E38] transition-colors hover:text-[#204A87]"
+                    >
+                      <span>{item.title}</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#C5A467]" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -1,30 +1,18 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Clock,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, Clock, Lock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
-import { PageHero } from "@/components/ui/page-hero";
 import { INSTITUTIONAL_DETAILS, SITE_IDENTITY } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Contact",
-  description: `Contacter ${SITE_IDENTITY.leadLawyer}, Avocat au ${SITE_IDENTITY.barAssociation}, établi à ${SITE_IDENTITY.locationLabel}.`,
+  description: `Contacter ${SITE_IDENTITY.name} (${SITE_IDENTITY.barAssociation}) — ${SITE_IDENTITY.locationLabel}.`,
   path: "/contact",
 });
 
 export default function ContactPage() {
   const confirmedPhone = INSTITUTIONAL_DETAILS.phone.confirmed
     ? INSTITUTIONAL_DETAILS.phone.value
-    : null;
-  const confirmedWhatsapp = INSTITUTIONAL_DETAILS.whatsapp.confirmed
-    ? INSTITUTIONAL_DETAILS.whatsapp.value
     : null;
   const confirmedAddress = INSTITUTIONAL_DETAILS.address.confirmed
     ? INSTITUTIONAL_DETAILS.address.value
@@ -34,175 +22,161 @@ export default function ContactPage() {
     : null;
 
   return (
-    <>
-      <PageHero
-        eyebrow="Prise de contact"
-        title="Contacter l'avocat"
-        description={`Adressez un message synthétique à ${SITE_IDENTITY.leadLawyer} (${SITE_IDENTITY.barAssociation}) — ${SITE_IDENTITY.locationLabel}.`}
-        breadcrumbs={[
-          { label: "Accueil", href: "/" },
-          { label: "Contact" },
-        ]}
-      />
+    <div className="bg-[#F6F8FB] pt-[76px]">
+      <section className="relative overflow-hidden bg-[#0E1E38] py-14 text-white md:py-20">
+        <div
+          className="pointer-events-none absolute inset-0 bg-legal-grid opacity-40"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
+          <p className="eyebrow text-[#C5A467]">Contact</p>
+          <h1 className="font-display mt-2.5 text-[2.15rem] leading-[1.12] font-bold text-white md:text-[2.8rem]">
+            Contactez-nous
+          </h1>
+          <div className="gold-rule mt-4" aria-hidden="true" />
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80">
+            Adressez votre message en toute confidentialité. Pour une étude approfondie
+            de votre situation, privilégiez la demande de consultation.
+          </p>
+        </div>
+      </section>
 
-      <section className="bg-ivory-50 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Coordonnées */}
-            <div className="space-y-6 lg:col-span-5">
-              <div>
-                <p className="eyebrow mb-4 text-gold-600">
-                  Coordonnées de référence
-                </p>
-                <div className="divide-y divide-stone-200 rounded border border-stone-200 bg-ivory-100/60">
-                  <div className="flex items-start gap-4 p-5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
-                      <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+      <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <aside className="space-y-6 lg:col-span-5">
+            <div className="overflow-hidden rounded-2xl border border-[#E3E8F0] bg-white shadow-[0_6px_24px_rgba(14,30,56,0.04)]">
+              <div className="border-b border-[#E3E8F0] px-6 py-5 sm:px-7">
+                <p className="eyebrow text-[#9E7F43]">Coordonnées</p>
+                <h2 className="font-display mt-1 text-xl font-bold text-[#0E1E38]">
+                  {SITE_IDENTITY.name}
+                </h2>
+              </div>
+
+              <div className="divide-y divide-[#E3E8F0]">
+                <div className="flex items-start gap-4 px-6 py-5 sm:px-7">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#204A87]">
+                    <ShieldCheck className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5B677B]">
+                      Barreau
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-[#0E1E38]">
+                      {SITE_IDENTITY.barAssociation}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 px-6 py-5 sm:px-7">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#204A87]">
+                    <MapPin className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5B677B]">
+                      Localisation
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-[#0E1E38]">
+                      {confirmedAddress
+                        ? `${confirmedAddress}, ${SITE_IDENTITY.locationLabel}`
+                        : SITE_IDENTITY.locationLabel}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 px-6 py-5 sm:px-7">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#204A87]">
+                    <Mail className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5B677B]">
+                      E-mail officiel
+                    </p>
+                    <a
+                      href={`mailto:${SITE_IDENTITY.email}`}
+                      className="mt-1 block break-all text-sm font-semibold text-[#0E1E38] transition-colors hover:text-[#204A87]"
+                    >
+                      {SITE_IDENTITY.email}
+                    </a>
+                  </div>
+                </div>
+
+                {confirmedPhone && (
+                  <div className="flex items-start gap-4 px-6 py-5 sm:px-7">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#204A87]">
+                      <Phone className="h-[18px] w-[18px]" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                        Avocat & Barreau
-                      </p>
-                      <p className="mt-1 text-sm font-bold text-navy-950">
-                        {SITE_IDENTITY.leadLawyer}
-                      </p>
-                      <p className="text-xs text-stone-600">
-                        {SITE_IDENTITY.barAssociation}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4 p-5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
-                      <MapPin className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                        Localisation
-                      </p>
-                      <p className="mt-1 text-sm font-bold text-navy-950">
-                        {SITE_IDENTITY.locationLabel}
-                      </p>
-                      <p className="text-xs text-stone-600">
-                        {SITE_IDENTITY.city}, province du {SITE_IDENTITY.province},{" "}
-                        {SITE_IDENTITY.country}
-                      </p>
-                      {confirmedAddress && (
-                        <p className="mt-1 text-xs font-medium text-stone-700">
-                          {confirmedAddress}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4 p-5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
-                      <Mail className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                        Adresse électronique
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5B677B]">
+                        Téléphone
                       </p>
                       <a
-                        href={`mailto:${SITE_IDENTITY.email}`}
-                        className="mt-1 block break-all text-sm font-bold text-gold-600 hover:underline"
+                        href={`tel:${confirmedPhone}`}
+                        className="mt-1 inline-flex items-center text-sm font-semibold text-[#0E1E38] transition-colors hover:text-[#204A87]"
                       >
-                        {SITE_IDENTITY.email}
+                        {confirmedPhone}
                       </a>
                     </div>
                   </div>
+                )}
 
-                  {confirmedPhone && (
-                    <div className="flex items-start gap-4 p-5">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
-                        <Phone className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                          Téléphone
-                        </p>
-                        <a
-                          href={`tel:${confirmedPhone}`}
-                          className="mt-1 block text-sm font-bold text-navy-950 hover:text-gold-600"
-                        >
-                          {confirmedPhone}
-                        </a>
-                      </div>
-                    </div>
-                  )}
-
-                  {confirmedWhatsapp && (
-                    <div className="flex items-start gap-4 p-5">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
-                        <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                          WhatsApp
-                        </p>
-                        <a
-                          href={`https://wa.me/${confirmedWhatsapp.replace(/\D/g, "")}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-gold-600 hover:underline"
-                        >
-                          Échanger sur WhatsApp
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </a>
-                      </div>
-                    </div>
-                  )}
-
-                  {confirmedHours && (
-                    <div className="flex items-start gap-4 p-5">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
-                        <Clock className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                          Horaires
-                        </p>
-                        <p className="mt-1 text-sm font-medium text-navy-950">
-                          {confirmedHours}
-                        </p>
-                      </div>
-                    </div>
-                  )}
+                <div className="flex items-start gap-4 px-6 py-5 sm:px-7">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#204A87]">
+                    <Clock className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5B677B]">
+                      Accueil & échanges
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-[#0E1E38]">
+                      {confirmedHours || "Sur accord préalable"}
+                    </p>
+                  </div>
                 </div>
               </div>
-
-              <div className="rounded bg-navy-950 p-6 text-ivory-50">
-                <p className="eyebrow text-gold-300">Demande de consultation</p>
-                <p className="mt-2.5 text-sm leading-relaxed text-stone-300">
-                  Vous souhaitez exposer votre besoin juridique afin qu&apos;il
-                  soit examiné préalablement par l&apos;avocat ?
-                </p>
-                <Link
-                  href="/consultation"
-                  className="mt-5 inline-flex items-center gap-2 rounded-sm bg-gold-500 px-5 py-2.5 text-sm font-semibold text-ivory-50 transition-colors hover:bg-gold-400"
-                >
-                  <span>Demander une consultation</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
             </div>
 
-            {/* Formulaire */}
-            <div className="lg:col-span-7">
-              <div className="rounded border border-stone-200 bg-ivory-50 p-6 shadow-[0_12px_32px_rgba(15,31,51,0.06)] sm:p-10">
-                <p className="eyebrow text-gold-600">Formulaire de contact</p>
-                <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-navy-950">
-                  Écrire à {SITE_IDENTITY.leadLawyer}
+            <div className="rounded-2xl bg-[#0E1E38] p-6 text-white sm:p-7">
+              <p className="eyebrow text-[#C5A467]">Orientation</p>
+              <h3 className="font-display mt-2 text-xl font-bold text-white">
+                Besoin d&apos;une consultation ?
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/75">
+                Décrivez votre dossier étape par étape afin d&apos;obtenir un numéro de
+                suivi et un examen préalable confidentiel.
+              </p>
+              <Link href="/consultation" className="btn-primary mt-5 w-full">
+                <span>Demander une consultation</span>
+                <ArrowRight className="h-4 w-4 text-[#E3CFA3]" aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
+
+          <div className="lg:col-span-7">
+            <section className="rounded-2xl border border-[#E3E8F0] bg-white p-6 shadow-[0_6px_24px_rgba(14,30,56,0.04)] sm:p-8 lg:p-10">
+              <div className="border-b border-[#E3E8F0] pb-6">
+                <p className="eyebrow text-[#9E7F43]">Formulaire</p>
+                <h2 className="font-display mt-1.5 text-2xl font-bold text-[#0E1E38]">
+                  Envoyer un message
                 </h2>
-                <p className="mt-2 mb-8 text-sm text-stone-600">
+                <p className="mt-1.5 text-sm text-[#5B677B]">
                   Les champs marqués d&apos;un astérisque (*) sont obligatoires.
                 </p>
+              </div>
+
+              <div className="mt-7">
                 <ContactForm />
               </div>
-            </div>
+
+              <div className="mt-7 flex items-center gap-2 border-t border-[#E3E8F0] pt-5 text-xs text-[#5B677B]">
+                <Lock className="h-3.5 w-3.5 shrink-0 text-[#C5A467]" aria-hidden="true" />
+                <span>
+                  Vos échanges sont traités avec discrétion et dans le respect du secret professionnel.
+                </span>
+              </div>
+            </section>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

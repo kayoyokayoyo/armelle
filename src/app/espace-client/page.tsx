@@ -84,7 +84,7 @@ export default async function ClientDashboardPage() {
       <PageHeader
         eyebrow="Espace Client"
         title={`Bienvenue, ${session.fullName}`}
-        description="Suivez vos dossiers, consultez vos documents partagés et échangez en toute confidentialité avec Me KABILA MUTEKE ARMEL."
+        description="Suivez vos dossiers, consultez vos documents partagés et échangez en toute confidentialité avec KMA Légal."
         actions={
           <Link
             href="/espace-client/messagerie"

@@ -8,7 +8,7 @@ const STATUS_META: Record<
   new: {
     label: "Demande reçue",
     description:
-      "Votre demande a bien été enregistrée et est en attente d'examen préalable par Me KABILA MUTEKE ARMEL.",
+      "Votre demande a bien été enregistrée et est en attente d'examen préalable par KMA Légal.",
     tone: "info",
   },
   in_review: {

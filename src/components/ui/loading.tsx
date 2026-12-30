@@ -1,7 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { AlertCircle, Inbox, Loader2, RefreshCw } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowUpDown,
+  CheckCircle2,
+  Inbox,
+  Loader2,
+  Lock,
+  RefreshCw,
+  Scale,
+  Settings,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------------------- */
@@ -64,7 +74,7 @@ export function Skeleton({
     <div
       aria-hidden="true"
       className={cn(
-        "animate-pulse bg-slate-200/80",
+        "skeleton-shimmer",
         ROUNDED_MAP[rounded],
         className
       )}
@@ -189,7 +199,7 @@ export function TableSkeleton({
         className
       )}
     >
-      <div className="border-b border-slate-100 bg-[#f8fafc] px-5 py-3.5">
+      <div className="border-b border-slate-100 bg-[#F6F8FB] px-5 py-3.5">
         <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
           {Array.from({ length: columns }).map((_, idx) => (
             <Skeleton key={idx} className="h-3.5 w-20" rounded="sm" />
@@ -303,18 +313,18 @@ export interface LoadingButtonProps
 
 const BUTTON_VARIANTS = {
   primary:
-    "bg-gold-500 text-white shadow-sm hover:bg-gold-600 focus-visible:outline-gold-500",
+    "bg-[#204A87] text-white shadow-sm hover:bg-[#193C70] active:bg-[#1e40af] focus-visible:outline-[#204A87]",
   secondary:
-    "border border-slate-300 bg-white text-navy-950 hover:border-slate-400 hover:bg-slate-50",
-  dark: "bg-navy-950 text-white hover:bg-navy-800",
-  ghost: "text-slate-700 hover:bg-slate-100 hover:text-navy-950",
-  danger: "bg-[#a12626] text-white hover:bg-[#891e1e]",
+    "border border-[#204A87] bg-white text-[#204A87] hover:bg-[#eff6ff]",
+  dark: "border border-[#204A87] bg-[#0E1E38] text-white hover:bg-[#162B4D]",
+  ghost: "text-[#0E1E38] hover:bg-[#eff6ff] hover:text-[#204A87]",
+  danger: "bg-[#b42318] text-white hover:bg-[#912018]",
 } as const;
 
 const BUTTON_SIZES = {
-  sm: "px-3.5 py-2 text-xs rounded-lg gap-1.5",
-  md: "px-4 py-2.5 text-sm rounded-xl gap-2",
-  lg: "px-6 py-3 text-sm rounded-xl gap-2",
+  sm: "min-h-[40px] px-3.5 py-2 text-xs rounded-lg gap-1.5",
+  md: "min-h-[44px] px-5 py-2.5 text-sm rounded-lg gap-2",
+  lg: "min-h-[48px] px-6 py-3 text-[0.9375rem] rounded-lg gap-2",
 } as const;
 
 export const LoadingButton = React.forwardRef<
@@ -373,7 +383,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#f8fafc] px-6 py-10 text-center",
+        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#F6F8FB] px-6 py-10 text-center",
         className
       )}
     >
@@ -468,4 +478,421 @@ export function AsyncState({
     );
   }
   return <>{children}</>;
+}
+
+/* -------------------------------------------------------------------------- */
+/*              KMA Légal — Composants de chargement & d'état                 */
+/* -------------------------------------------------------------------------- */
+
+export function SplashLoader({
+  label = "Chargement en cours...",
+}: {
+  label?: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-xl bg-[#0E1E38] px-6 py-12 text-center text-white"
+    >
+      <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-white/15">
+        <span
+          aria-hidden="true"
+          className="absolute inset-[-2px] animate-spin rounded-full border-2 border-transparent border-t-[#204A87]"
+        />
+        <Scale className="h-8 w-8 text-white" aria-hidden="true" />
+      </div>
+      <p className="font-display mt-5 text-lg font-bold tracking-[0.06em] uppercase text-white">
+        KMA Légal
+      </p>
+      <p className="mt-1.5 text-sm text-white/75">{label}</p>
+    </div>
+  );
+}
+
+export function DotsLoader({
+  label = "Chargement...",
+  className,
+}: {
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <span
+      role="status"
+      aria-live="polite"
+      className={cn("inline-flex items-center gap-1.5", className)}
+    >
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#204A87]"
+          style={{ animationDelay: `${i * 180}ms` }}
+        />
+      ))}
+      <span className="sr-only">{label}</span>
+    </span>
+  );
+}
+
+export function ProgressBar({
+  label = "Téléversement du document...",
+  value = 60,
+  className,
+}: {
+  label?: string;
+  value?: number;
+  className?: string;
+}) {
+  const clamped = Math.max(0, Math.min(100, value));
+  return (
+    <div className={cn("space-y-2", className)}>
+      <div className="flex items-center justify-between text-sm text-[#5B677B]">
+        <span>{label}</span>
+        <span className="font-semibold text-[#0E1E38]">{clamped}%</span>
+      </div>
+      <div
+        role="progressbar"
+        aria-valuenow={clamped}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={label}
+        className="h-2 w-full overflow-hidden rounded-full bg-[#eff6ff]"
+      >
+        <div
+          className="h-full rounded-full bg-[#204A87] transition-all duration-300"
+          style={{ width: `${clamped}%` }}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function SiteCardSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "overflow-hidden rounded-xl border border-[#E3E8F0] bg-white p-4",
+        className
+      )}
+    >
+      <Skeleton className="aspect-[16/10] w-full" rounded="lg" />
+      <div className="mt-4 space-y-2.5">
+        <Skeleton className="h-4 w-2/3" rounded="sm" />
+        <Skeleton className="h-3.5 w-full" rounded="sm" />
+        <Skeleton className="h-3.5 w-4/5" rounded="sm" />
+      </div>
+    </div>
+  );
+}
+
+export function ChartSkeleton({ className }: { className?: string }) {
+  const heights = ["38%", "64%", "48%", "86%", "58%", "76%"];
+  return (
+    <div
+      className={cn(
+        "rounded-xl border border-[#E3E8F0] bg-white p-5",
+        className
+      )}
+      role="status"
+      aria-label="Chargement du graphique"
+    >
+      <Skeleton className="mb-5 h-4 w-40" rounded="sm" />
+      <div className="flex h-36 items-end gap-3">
+        {heights.map((h, idx) => (
+          <Skeleton
+            key={idx}
+            className="flex-1"
+            rounded="md"
+            style={{ height: h }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function CaseListSkeleton({
+  rows = 4,
+  className,
+}: {
+  rows?: number;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "divide-y divide-[#E3E8F0] rounded-xl border border-[#E3E8F0] bg-white px-5",
+        className
+      )}
+    >
+      {Array.from({ length: rows }).map((_, idx) => (
+        <div key={idx} className="flex items-center justify-between gap-4 py-4">
+          <div className="flex items-center gap-3.5">
+            <Skeleton className="h-10 w-10 shrink-0" rounded="full" />
+            <div className="space-y-2">
+              <Skeleton className="h-3.5 w-40" rounded="sm" />
+              <Skeleton className="h-3 w-24" rounded="sm" />
+            </div>
+          </div>
+          <Skeleton className="h-6 w-20 shrink-0" rounded="full" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ProfileSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-4 rounded-xl border border-[#E3E8F0] bg-white p-5",
+        className
+      )}
+    >
+      <Skeleton className="h-14 w-14 shrink-0" rounded="full" />
+      <div className="flex-1 space-y-2">
+        <Skeleton className="h-4 w-44" rounded="sm" />
+        <Skeleton className="h-3 w-56 max-w-full" rounded="sm" />
+        <Skeleton className="h-3 w-32" rounded="sm" />
+      </div>
+    </div>
+  );
+}
+
+export function ClientTimelineSkeleton({
+  steps = 3,
+  className,
+}: {
+  steps?: number;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "space-y-4 rounded-xl border border-[#E3E8F0] bg-white p-5",
+        className
+      )}
+    >
+      {Array.from({ length: steps }).map((_, idx) => (
+        <div key={idx} className="flex items-start gap-3.5">
+          <Skeleton className="mt-0.5 h-6 w-6 shrink-0" rounded="full" />
+          <div className="flex-1 space-y-2">
+            <Skeleton className="h-3.5 w-48" rounded="sm" />
+            <Skeleton className="h-3 w-32" rounded="sm" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ClientDocumentsSkeleton({
+  rows = 3,
+  className,
+}: {
+  rows?: number;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "space-y-3 rounded-xl border border-[#E3E8F0] bg-white p-5",
+        className
+      )}
+    >
+      {Array.from({ length: rows }).map((_, idx) => (
+        <div key={idx} className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-10 w-10 shrink-0" rounded="lg" />
+            <div className="space-y-1.5">
+              <Skeleton className="h-3.5 w-44" rounded="sm" />
+              <Skeleton className="h-3 w-24" rounded="sm" />
+            </div>
+          </div>
+          <Skeleton className="h-8 w-8 shrink-0" rounded="lg" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function MessagesSkeleton({ className }: { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "space-y-3 rounded-xl border border-[#E3E8F0] bg-white p-5",
+        className
+      )}
+    >
+      <Skeleton className="h-11 w-3/4" rounded="xl" />
+      <Skeleton className="ml-auto h-11 w-2/3" rounded="xl" />
+      <Skeleton className="h-11 w-4/5" rounded="xl" />
+    </div>
+  );
+}
+
+export function LoadMoreIndicator({
+  label = "Chargement des éléments suivants...",
+  className,
+}: {
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className={cn(
+        "flex items-center justify-center gap-2.5 py-4 text-sm text-[#5B677B]",
+        className
+      )}
+    >
+      <Spinner size="sm" className="text-[#204A87]" />
+      <span>{label}</span>
+    </div>
+  );
+}
+
+export function OfflineState({
+  onRetry,
+  className,
+}: {
+  onRetry?: () => void;
+  className?: string;
+}) {
+  return (
+    <div
+      role="status"
+      className={cn(
+        "flex flex-col items-center justify-center rounded-xl border border-[#fde68a] bg-[#fffbeb] px-6 py-10 text-center",
+        className
+      )}
+    >
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#fef3c7] text-[#92400e]">
+        <ArrowUpDown className="h-5 w-5" aria-hidden="true" />
+      </div>
+      <p className="text-base font-bold text-[#0E1E38]">Vous êtes hors ligne</p>
+      <p className="mt-1.5 max-w-sm text-sm text-[#5B677B]">
+        La page se mettra à jour au retour du réseau.
+      </p>
+      {onRetry && (
+        <button type="button" onClick={onRetry} className="btn-primary mt-5">
+          Réessayer
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function SuccessState({
+  title = "Demande enregistrée",
+  description,
+  trackingCode,
+  action,
+  className,
+}: {
+  title?: string;
+  description?: string;
+  trackingCode?: string;
+  action?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      role="status"
+      className={cn(
+        "flex flex-col items-center justify-center rounded-xl border border-[#abefc6] bg-[#ecfdf3] px-6 py-10 text-center",
+        className
+      )}
+    >
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#d1fadf] text-[#067647]">
+        <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+      </div>
+      <p className="text-base font-bold text-[#0E1E38]">{title}</p>
+      {(description || trackingCode) && (
+        <p className="mt-1.5 max-w-md text-sm text-[#5B677B]">
+          {description ??
+            (trackingCode
+              ? `Votre numéro de suivi est ${trackingCode}. Conservez-le.`
+              : null)}
+        </p>
+      )}
+      {action && <div className="mt-5">{action}</div>}
+    </div>
+  );
+}
+
+export function SessionExpiredState({
+  onReconnect,
+  className,
+}: {
+  onReconnect?: () => void;
+  className?: string;
+}) {
+  return (
+    <div
+      role="alert"
+      className={cn(
+        "flex flex-col items-center justify-center rounded-xl border border-[#E3E8F0] bg-white px-6 py-10 text-center",
+        className
+      )}
+    >
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#eff6ff] text-[#204A87]">
+        <Lock className="h-5 w-5" aria-hidden="true" />
+      </div>
+      <p className="text-base font-bold text-[#0E1E38]">Votre session a expiré</p>
+      <p className="mt-1.5 max-w-sm text-sm text-[#5B677B]">
+        Reconnectez-vous pour continuer.
+      </p>
+      {onReconnect && (
+        <button type="button" onClick={onReconnect} className="btn-primary mt-5">
+          Se reconnecter
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function ToastBanner({
+  message,
+  className,
+}: {
+  message: string;
+  className?: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className={cn(
+        "inline-flex items-center gap-2.5 rounded-lg border border-[#204A87]/40 bg-[#0E1E38] px-4 py-3 text-sm font-medium text-white shadow-lg",
+        className
+      )}
+    >
+      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#204A87]" aria-hidden="true" />
+      <span>{message}</span>
+    </div>
+  );
+}
+
+export function MaintenanceState({ className }: { className?: string }) {
+  return (
+    <div
+      role="status"
+      className={cn(
+        "flex flex-col items-center justify-center rounded-xl border border-[#E3E8F0] bg-white px-6 py-10 text-center",
+        className
+      )}
+    >
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#eff6ff] text-[#204A87]">
+        <Settings className="h-5 w-5" aria-hidden="true" />
+      </div>
+      <p className="text-base font-bold text-[#0E1E38]">Maintenance en cours</p>
+      <p className="mt-1.5 max-w-sm text-sm text-[#5B677B]">
+        Le service sera bientôt de retour.
+      </p>
+    </div>
+  );
 }

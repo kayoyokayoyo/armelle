@@ -102,7 +102,7 @@ export async function toggleDocumentShareAction(
         recipientEmail: client.email,
         kind: "document_shared",
         title: "Nouveau document partagé",
-        bodySafe: "Me KABILA MUTEKE ARMEL a partagé un document dans votre espace sécurisé.",
+        bodySafe: "KMA Légal a partagé un document dans votre espace sécurisé.",
         linkPath: "/espace-client/documents",
         entityType: "document",
         entityId: documentId,

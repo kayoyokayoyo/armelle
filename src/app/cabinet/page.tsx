@@ -1,230 +1,150 @@
 import Image from "next/image";
-import { CtaBanner } from "@/components/sections/cta-banner";
-import { PageHero } from "@/components/ui/page-hero";
-import { Reveal } from "@/components/ui/reveal";
-import {
-  APPROACH_STEPS,
-  CORE_VALUES,
-  INSTITUTIONAL_DETAILS,
-  MEDIA_ASSETS,
-  PUBLIC_AUDIENCES,
-  SITE_IDENTITY,
-} from "@/content/site";
+import Link from "next/link";
+import { ArrowRight, HeartHandshake, Lock, Scale } from "lucide-react";
+import { MEDIA_ASSETS, SITE_IDENTITY } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Le Cabinet",
-  description: `Identité, valeurs et approche professionnelle de ${SITE_IDENTITY.leadLawyer}, Avocat au ${SITE_IDENTITY.barAssociation} à ${SITE_IDENTITY.locationLabel}.`,
+  title: "À propos",
+  description: `Présentation de ${SITE_IDENTITY.name}, ses valeurs et son approche professionnelle.`,
   path: "/cabinet",
 });
 
+const VALUES = [
+  {
+    icon: Lock,
+    title: "Confidentialité",
+    description:
+      "Ce que vous nous confiez est traité avec discrétion et dans le respect strict du secret professionnel.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Écoute",
+    description:
+      "Nous prenons le temps de comprendre votre besoin et les enjeux de votre situation.",
+  },
+  {
+    icon: Scale,
+    title: "Rigueur",
+    description:
+      "Chaque dossier est analysé avec méthode pour vous exposer clairement les options envisageables.",
+  },
+] as const;
+
 export default function CabinetPage() {
-  const confirmedAddress = INSTITUTIONAL_DETAILS.address.confirmed
-    ? INSTITUTIONAL_DETAILS.address.value
-    : null;
-
   return (
-    <>
-      <PageHero
-        eyebrow={SITE_IDENTITY.barAssociation}
-        title={SITE_IDENTITY.displayName}
-        description={`Avocat au ${SITE_IDENTITY.barAssociation} — ${SITE_IDENTITY.locationLabel}. ${SITE_IDENTITY.slogan}`}
-        breadcrumbs={[
-          { label: "Accueil", href: "/" },
-          { label: "Le Cabinet" },
-        ]}
-      />
-
-      <section className="bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            <Reveal className="lg:col-span-6">
-              <p className="eyebrow mb-3 text-gold-600">Présentation générale</p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.12] text-navy-950">
-                La rigueur au service d&apos;une relation de confiance.
-              </h2>
-              <p className="mt-5 text-base leading-relaxed text-slate-700">
-                {SITE_IDENTITY.leadLawyer} exerce la profession d&apos;avocat au{" "}
-                {SITE_IDENTITY.barAssociation}, à {SITE_IDENTITY.locationLabel},
-                avec une exigence constante de méthode, d&apos;écoute et de
-                discrétion.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                L&apos;accompagnement s&apos;adresse aux{" "}
-                {PUBLIC_AUDIENCES.map((item) => item.toLowerCase()).join(", ")}{" "}
-                souhaitant bénéficier d&apos;un échange confidentiel et d&apos;une
-                analyse claire de leurs questionnements juridiques.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.08} className="lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-[0_18px_44px_rgba(15,31,51,0.1)]">
-                <Image
-                  src={MEDIA_ASSETS.cabinetInterior}
-                  alt="Salon de consultation sobre et lumineux"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
-          </div>
+    <div className="bg-[#F6F8FB] pt-[76px]">
+      <section className="relative overflow-hidden bg-[#0E1E38] py-14 text-center text-white md:py-20">
+        <Image
+          src={MEDIA_ASSETS.architectureDetail}
+          alt="KMA Légal — Conseil, assistance et défense"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-25"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 bg-[#0E1E38]/75"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-[1120px] px-5 md:px-8 lg:px-6">
+          <div className="gold-rule mx-auto mb-4" aria-hidden="true" />
+          <h1 className="font-display text-[2rem] leading-[1.15] font-bold text-white md:text-[2.5rem] lg:text-[3rem]">
+            À propos de {SITE_IDENTITY.name}
+          </h1>
+          <p className="mx-auto mt-3 max-w-xl text-base text-white/90">
+            Conseil, assistance et défense — {SITE_IDENTITY.barAssociation}.
+          </p>
         </div>
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#204A87]/75 to-transparent"
+          aria-hidden="true"
+        />
       </section>
 
-      <section className="border-y border-slate-200 bg-[#f4f7fa] py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <Reveal className="lg:col-span-4">
-              <p className="eyebrow mb-3 text-gold-600">Vision & philosophie</p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.12] text-navy-950">
-                Une pratique sobre, lisible et engagée.
-              </h2>
-            </Reveal>
-            <Reveal delay={0.06} className="lg:col-span-7 lg:col-start-6">
-              <blockquote className="rounded-r-2xl border-l-4 border-gold-500 bg-white p-6 sm:p-8 shadow-sm font-display text-xl sm:text-2xl font-semibold leading-[1.4] text-navy-950">
-                « Comprendre avec justesse, analyser avec méthode et accompagner
-                avec discrétion. »
-              </blockquote>
-              <p className="mt-6 text-base leading-relaxed text-slate-700">
-                Nous privilégions la clarté de l&apos;analyse à la complexité
-                artificielle. Un accompagnement utile permet à chaque client de
-                mesurer les enjeux de sa situation, d&apos;envisager les options
-                possibles et d&apos;avancer en toute connaissance de cause.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Le cabinet refuse toute promesse systématique de résultat : la
-                valeur de son intervention réside dans la qualité de sa
-                préparation, la précision de son raisonnement et la loyauté de
-                son suivi.
-              </p>
-            </Reveal>
+      <div className="mx-auto max-w-[960px] px-5 py-12 md:px-8 md:py-16">
+        <section className="overflow-hidden rounded-xl border border-[#E3E8F0] bg-white shadow-[0_6px_24px_rgba(15,31,56,0.06)] md:grid md:grid-cols-12">
+          <div className="relative aspect-[4/5] w-full bg-[#F6F8FB] md:col-span-5 md:aspect-auto md:min-h-[380px]">
+            <Image
+              src={MEDIA_ASSETS.kmaPortrait}
+              alt="KMA Légal — Avocat au Barreau du Lualaba"
+              fill
+              priority
+              sizes="(max-width: 767px) 100vw, 42vw"
+              className="object-cover object-top"
+            />
           </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <Reveal>
-            <p className="eyebrow mb-3 text-gold-600">Valeurs fondamentales</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-950">
-              Les principes qui guident chaque dossier.
+          <div className="flex flex-col justify-center p-6 md:col-span-7 md:p-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#204A87]">
+              Notre mission
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-bold text-[#0E1E38] md:text-[1.75rem]">
+              {SITE_IDENTITY.name}
             </h2>
-          </Reveal>
+            <p className="mt-1 text-sm font-medium text-[#5B677B]">
+              {SITE_IDENTITY.barAssociation} · {SITE_IDENTITY.locationLabel}
+            </p>
+            <p className="mt-5 text-base leading-relaxed text-[#5B677B]">
+              Vous offrir un accompagnement professionnel pour comprendre votre
+              situation et défendre vos droits.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-[#5B677B]">
+              Chaque demande fait l&apos;objet d&apos;un examen attentif, en toute
+              confidentialité, avant de préciser les modalités d&apos;échange et
+              les honoraires.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Link href="/consultation" className="btn-primary w-full sm:w-auto">
+                <span>Demander une consultation</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link href="/expertises" className="btn-secondary w-full sm:w-auto">
+                Voir les domaines
+              </Link>
+            </div>
+          </div>
+        </section>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {CORE_VALUES.map((value, idx) => (
-              <Reveal key={value.number} delay={idx * 0.04} className="h-full">
-                <div className="flex h-full flex-col rounded-2xl border border-slate-200 bg-[#f8fafc] p-7">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-xs font-bold text-gold-600">
-                    {value.number}
+        <section className="mt-14">
+          <div className="text-center">
+            <h2 className="font-display text-[1.5rem] font-bold text-[#0E1E38] md:text-[1.75rem]">
+              Nos valeurs
+            </h2>
+            <div className="section-rule mx-auto mt-2.5" aria-hidden="true" />
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {VALUES.map((value) => {
+              const Icon = value.icon;
+              return (
+                <div
+                  key={value.title}
+                  className="rounded-xl border border-[#E3E8F0] bg-white p-6 shadow-[0_1px_6px_rgba(15,31,56,0.03)]"
+                >
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#204A87]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 font-display text-xl font-bold text-navy-950">
+                  <h3 className="font-display mt-4 text-lg font-bold text-[#0E1E38]">
                     {value.title}
                   </h3>
-                  <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600">
+                  <p className="mt-2 text-sm leading-relaxed text-[#5B677B]">
                     {value.description}
                   </p>
                 </div>
-              </Reveal>
-            ))}
+              );
+            })}
           </div>
+        </section>
+
+        <div className="mt-12 text-center">
+          <Link
+            href="/"
+            className="inline-flex min-h-[44px] items-center justify-center text-sm font-semibold text-[#0E1E38] underline underline-offset-4 transition-colors hover:text-[#204A87]"
+          >
+            Retour à l&apos;accueil
+          </Link>
         </div>
-      </section>
-
-      <section className="bg-navy-950 py-16 sm:py-24 text-white">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <Reveal className="max-w-2xl">
-            <p className="eyebrow mb-3 text-gold-300">Approche professionnelle</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold">
-              Comment le cabinet vous accompagne
-            </h2>
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {APPROACH_STEPS.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 0.05} className="h-full">
-                <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-6">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold-500 text-xs font-bold text-white">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-white">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
-                    {step.detail}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            <Reveal className="lg:col-span-5">
-              <p className="eyebrow mb-3 text-gold-600">Organisation</p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-950">
-                Direction du cabinet
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Le cabinet est dirigé par{" "}
-                <strong className="font-semibold text-navy-950">
-                  {SITE_IDENTITY.leadLawyer}
-                </strong>
-                , inscrit au {SITE_IDENTITY.barAssociation}.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.06} className="lg:col-span-6 lg:col-start-7">
-              <dl className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-[#f8fafc] text-sm">
-                <div className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:justify-between">
-                  <dt className="text-slate-500">Dénomination</dt>
-                  <dd className="font-semibold text-navy-950">
-                    {SITE_IDENTITY.displayName}
-                  </dd>
-                </div>
-                <div className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:justify-between">
-                  <dt className="text-slate-500">Nature</dt>
-                  <dd className="font-semibold text-navy-950">
-                    {SITE_IDENTITY.nature}
-                  </dd>
-                </div>
-                <div className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:justify-between">
-                  <dt className="text-slate-500">Responsable</dt>
-                  <dd className="font-semibold text-navy-950">
-                    {SITE_IDENTITY.leadLawyer}
-                  </dd>
-                </div>
-                <div className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:justify-between">
-                  <dt className="text-slate-500">Barreau</dt>
-                  <dd className="font-semibold text-navy-950">
-                    {SITE_IDENTITY.barAssociation}
-                  </dd>
-                </div>
-                <div className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:justify-between">
-                  <dt className="text-slate-500">Localisation</dt>
-                  <dd className="font-semibold text-navy-950">
-                    {SITE_IDENTITY.locationLabel}
-                  </dd>
-                </div>
-                {confirmedAddress && (
-                  <div className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:justify-between">
-                    <dt className="text-slate-500">Adresse physique</dt>
-                    <dd className="font-semibold text-navy-950">
-                      {confirmedAddress}
-                    </dd>
-                  </div>
-                )}
-              </dl>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <CtaBanner />
-    </>
+      </div>
+    </div>
   );
 }

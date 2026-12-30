@@ -22,5 +22,5 @@ export function getSiteUrl(): string {
   if (raw && raw.startsWith("http")) {
     return raw.replace(/\/+$/, "");
   }
-  return "https://www.kabilamutekearmel.example";
+  return "https://www.kmalegal.example";
 }

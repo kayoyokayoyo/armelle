@@ -730,18 +730,18 @@ export function ConsultationWizard({ initialDomain }: ConsultationWizardProps) {
         </AnimatePresence>
 
         {/* Step controls */}
-        <div className="mt-10 flex flex-col-reverse gap-4 border-t border-navy-950/12 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col-reverse gap-3 border-t border-[#E3E8F0] pt-6 sm:flex-row sm:items-center sm:justify-between">
           {step > 1 ? (
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex items-center justify-center gap-2 border border-navy-950/20 px-6 py-3.5 text-xs uppercase tracking-[0.16em] text-navy-950 transition-colors hover:border-navy-950"
+              className="btn-secondary w-full sm:w-auto"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Étape précédente
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Étape précédente</span>
             </button>
           ) : (
-            <span className="text-xs text-stone-500">
+            <span className="text-xs text-[#5B677B]">
               Vos réponses sont conservées localement pendant la saisie.
             </span>
           )}
@@ -750,24 +750,24 @@ export function ConsultationWizard({ initialDomain }: ConsultationWizardProps) {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center justify-center gap-2.5 bg-navy-950 px-8 py-3.5 text-xs uppercase tracking-[0.18em] text-ivory-50 transition-colors hover:bg-navy-800"
+              className="btn-brand w-full sm:w-auto"
             >
-              Continuer
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Continuer</span>
+              <ArrowRight className="h-4 w-4 text-[#C5A467]" aria-hidden="true" />
             </button>
           ) : (
             <button
               type="submit"
               disabled={submitState.kind === "submitting"}
-              className="inline-flex items-center justify-center gap-2.5 bg-navy-950 px-8 py-4 text-xs uppercase tracking-[0.18em] text-ivory-50 transition-colors hover:bg-navy-800 disabled:opacity-60"
+              className="btn-brand w-full sm:w-auto"
             >
               {submitState.kind === "submitting" ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Vérification…
+                  <span>Vérification…</span>
                 </>
               ) : (
-                "Soumettre la demande"
+                <span>Soumettre la demande</span>
               )}
             </button>
           )}

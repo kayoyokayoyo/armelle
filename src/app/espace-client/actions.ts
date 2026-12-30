@@ -71,5 +71,5 @@ export async function requestAppointmentChangeAction(
   if (error) return { ok: false, message: error.message };
   revalidatePath("/espace-client/rendez-vous");
   revalidatePath("/espace-avocat/agenda");
-  return { ok: true, message: "Votre demande de modification a été transmise à Me KABILA MUTEKE ARMEL." };
+  return { ok: true, message: "Votre demande de modification a été transmise à KMA Légal." };
 }

@@ -37,7 +37,7 @@ const TONE_CLASSES: Record<Tone, string> = {
 
 const TONE_DOT_CLASSES: Record<Tone, string> = {
   neutral: "bg-slate-400",
-  info: "bg-[#2b6cb0]",
+  info: "bg-[#204A87]",
   warning: "bg-[#c27820]",
   success: "bg-[#1b6b4b]",
   error: "bg-[#a12626]",

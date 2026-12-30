@@ -136,13 +136,13 @@ export function ConsultationStatusLookup({
               placeholder="Ex. : CST-2026-AB12"
               autoComplete="off"
               spellCheck={false}
-              className="h-11 w-full rounded-sm border border-stone-300 bg-ivory-50 pr-4 pl-10 font-mono text-sm font-semibold tracking-wider text-navy-950 placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-stone-400 focus:border-gold-500 focus:outline-none"
+              className="min-h-[46px] w-full rounded-lg border border-[#E3E8F0] bg-[#F6F8FB] pr-4 pl-10 font-mono text-sm font-semibold tracking-wider text-[#0E1E38] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-[#8E9BAE] focus:border-[#204A87] focus:bg-white focus:outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-sm bg-gold-500 px-6 text-sm font-semibold text-ivory-50 transition-colors hover:bg-gold-600 disabled:opacity-60"
+            className="btn-brand w-full shrink-0 sm:w-auto"
           >
             {loading ? (
               <>

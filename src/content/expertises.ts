@@ -9,7 +9,7 @@ import type { ExpertiseItem } from "@/types/content";
  * Droit de la famille) dans un français juridique sobre et prudent.
  * Elle ne constitue pas une déclaration de certification ni de spécialité
  * officielle : chaque périmètre reste marqué `confirmed: false` jusqu'à
- * validation expresse par Me KABILA MUTEKE ARMEL.
+ * validation expresse par KMA Légal.
  */
 export const EXPERTISES: ExpertiseItem[] = [
   {
@@ -67,7 +67,7 @@ export const EXPERTISES: ExpertiseItem[] = [
       },
     ],
     validationNote:
-      "Sous-domaines et juridictions d'intervention à confirmer expressément par Me KABILA MUTEKE ARMEL avant publication définitive.",
+      "Sous-domaines et juridictions d'intervention à confirmer expressément par KMA Légal avant publication définitive.",
   },
   {
     slug: "droit-civil",
@@ -124,7 +124,7 @@ export const EXPERTISES: ExpertiseItem[] = [
       },
     ],
     validationNote:
-      "Contenu indicatif à vérifier par Me KABILA MUTEKE ARMEL afin de confirmer les matières civiles ouvertes à l'accompagnement.",
+      "Contenu indicatif à vérifier par KMA Légal afin de confirmer les matières civiles ouvertes à l'accompagnement.",
   },
   {
     slug: "droit-du-travail",
@@ -182,7 +182,7 @@ export const EXPERTISES: ExpertiseItem[] = [
       },
     ],
     validationNote:
-      "Périmètre exact d'intervention en droit du travail (travailleurs et/ou employeurs) à valider par Me KABILA MUTEKE ARMEL.",
+      "Périmètre exact d'intervention en droit du travail (travailleurs et/ou employeurs) à valider par KMA Légal.",
   },
   {
     slug: "droit-minier",
@@ -240,7 +240,7 @@ export const EXPERTISES: ExpertiseItem[] = [
       },
     ],
     validationNote:
-      "Matières minières précises et typologie d'acteurs accompagnés à confirmer par Me KABILA MUTEKE ARMEL avant présentation comme pratique confirmée.",
+      "Matières minières précises et typologie d'acteurs accompagnés à confirmer par KMA Légal avant présentation comme pratique confirmée.",
   },
   {
     slug: "droit-des-affaires",
@@ -298,7 +298,7 @@ export const EXPERTISES: ExpertiseItem[] = [
       },
     ],
     validationNote:
-      "Détail des actes et prestations commerciales ou sociétaires effectivement proposés à confirmer par Me KABILA MUTEKE ARMEL.",
+      "Détail des actes et prestations commerciales ou sociétaires effectivement proposés à confirmer par KMA Légal.",
   },
   {
     slug: "droit-de-la-famille",
@@ -356,7 +356,7 @@ export const EXPERTISES: ExpertiseItem[] = [
       },
     ],
     validationNote:
-      "Sous-domaines familiaux et successoraux à confirmer expressément par Me KABILA MUTEKE ARMEL avant publication finale.",
+      "Sous-domaines familiaux et successoraux à confirmer expressément par KMA Légal avant publication finale.",
   },
 ];
 

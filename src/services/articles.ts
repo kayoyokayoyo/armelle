@@ -35,7 +35,7 @@ async function getPublicArticles(): Promise<Article[]> {
               alt: row.cover_image_alt || row.title,
             },
             author: {
-              name: row.author_name || "Me KABILA MUTEKE ARMEL",
+              name: row.author_name || "KMA Légal",
               role: row.author_role || "Avocat — Barreau du Lualaba",
             },
             status: "published",

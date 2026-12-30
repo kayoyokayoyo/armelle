@@ -161,7 +161,7 @@ export function WorkspaceShell({
 
   function renderSidebar(isCollapsed: boolean, isMobile = false) {
     return (
-      <div className="flex h-full flex-col border-r border-white/10 bg-[#0f1f33] text-white">
+      <div className="flex h-full flex-col border-r border-white/10 bg-[#0E1E38] text-white">
         {/* En-tête */}
         <div
           className={cn(
@@ -303,7 +303,7 @@ export function WorkspaceShell({
             <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-500 text-[0.7rem] font-bold text-white">
               {initials}
               <span
-                className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0f1f33] bg-emerald-400"
+                className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0E1E38] bg-emerald-400"
                 aria-hidden="true"
               />
             </div>

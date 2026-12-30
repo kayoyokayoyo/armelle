@@ -315,17 +315,17 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status.kind === "submitting"}
-          className="inline-flex items-center justify-center gap-2.5 bg-navy-950 px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-ivory-50 transition-colors hover:bg-navy-800 disabled:opacity-60"
+          className="btn-brand w-full sm:w-auto"
         >
           {status.kind === "submitting" ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              Vérification et envoi…
+              <span>Vérification et envoi…</span>
             </>
           ) : (
             <>
-              Transmettre le message
-              <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Transmettre le message</span>
+              <Send className="h-4 w-4 text-[#C5A467]" aria-hidden="true" />
             </>
           )}
         </button>

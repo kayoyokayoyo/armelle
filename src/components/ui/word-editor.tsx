@@ -60,7 +60,7 @@ export interface WordEditorProps {
 type EditorMode = "edit" | "preview" | "html";
 
 const TEXT_COLORS = [
-  { label: "Noir / Marine", value: "#0f1f33" },
+  { label: "Noir / Marine", value: "#0E1E38" },
   { label: "Bleu institutionnel", value: "#1d5ca0" },
   { label: "Ardoise", value: "#475569" },
   { label: "Vert", value: "#1b6b4b" },

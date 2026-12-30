@@ -173,7 +173,7 @@ export async function dispatchContactSubmission(
   if (webhookResult) return webhookResult;
 
   const text = [
-    `Nouveau message de contact — Me KABILA MUTEKE ARMEL — Avocat`,
+    `Nouveau message de contact — KMA Légal`,
     `Référence : ${referenceId}`,
     `Nom : ${input.fullName}`,
     `Email : ${input.email}`,
@@ -185,7 +185,7 @@ export async function dispatchContactSubmission(
 
   const html = `
     <div style="font-family:Georgia,serif;color:#111d32;line-height:1.6;">
-      <h2 style="margin-bottom:8px;">Nouveau message de contact — Me KABILA MUTEKE ARMEL</h2>
+      <h2 style="margin-bottom:8px;">Nouveau message de contact — KMA Légal</h2>
       <p style="font-family:sans-serif;font-size:13px;color:#5f5b53;">Référence : <strong>${escapeHtml(referenceId)}</strong></p>
       <hr style="border:none;border-top:1px solid #ddd7cc;margin:16px 0;" />
       <p style="font-family:sans-serif;font-size:14px;">
@@ -236,7 +236,7 @@ export async function dispatchConsultationSubmission(
   if (webhookResult) return webhookResult;
 
   const text = [
-    `Nouvelle demande de consultation — Me KABILA MUTEKE ARMEL — Avocat`,
+    `Nouvelle demande de consultation — KMA Légal`,
     `Référence : ${referenceId}`,
     `Nom : ${input.fullName}`,
     `Email : ${input.email}`,
@@ -252,7 +252,7 @@ export async function dispatchConsultationSubmission(
 
   const html = `
     <div style="font-family:Georgia,serif;color:#111d32;line-height:1.6;">
-      <h2 style="margin-bottom:8px;">Demande de consultation — Me KABILA MUTEKE ARMEL</h2>
+      <h2 style="margin-bottom:8px;">Demande de consultation — KMA Légal</h2>
       <p style="font-family:sans-serif;font-size:13px;color:#5f5b53;">Référence : <strong>${escapeHtml(referenceId)}</strong></p>
       <hr style="border:none;border-top:1px solid #ddd7cc;margin:16px 0;" />
       <p style="font-family:sans-serif;font-size:14px;">

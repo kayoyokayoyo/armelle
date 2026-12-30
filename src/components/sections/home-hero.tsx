@@ -74,7 +74,7 @@ export function HomeHero() {
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-ivory-100">
                 <Image
                   src={MEDIA_ASSETS.heroArchitecture}
-                  alt="Architecture institutionnelle — Me KABILA MUTEKE ARMEL"
+                  alt="Architecture institutionnelle — KMA Légal"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"

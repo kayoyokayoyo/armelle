@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: {
-    default: "Espace Client — KMA Juridique",
-    template: "%s | Espace Client — KMA Juridique",
+    default: "Espace Client — KMA Légal",
+    template: "%s | Espace Client — KMA Légal",
   },
   robots: { index: false, follow: false },
 };

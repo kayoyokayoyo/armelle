@@ -6,27 +6,27 @@ import type {
 } from "@/types/content";
 
 export const SITE_IDENTITY = {
-  name: "KABILA MUTEKE ARMEL — AVOCAT",
-  displayName: "KABILA MUTEKE ARMEL",
-  professionalTitle: "Avocat — Barreau du Lualaba",
-  shortName: "KABILA MUTEKE ARMEL",
-  nature: "Cabinet d'avocat",
-  leadLawyer: "Me KABILA MUTEKE ARMEL",
+  name: "KMA Légal",
+  displayName: "KMA LÉGAL",
+  professionalTitle: "Conseil • Assistance • Défense",
+  shortName: "KMA Légal",
+  nature: "Avocat au Barreau du Lualaba",
+  leadLawyer: "KMA Légal",
   barAssociation: "Barreau du Lualaba",
   locationLabel: "Kolwezi, Lualaba — RDC",
   city: "Kolwezi",
   province: "Lualaba",
   country: "République démocratique du Congo",
   email: "kabilaarmel@gmail.com",
-  slogan: "La défense de vos droits, notre engagement.",
-  tagline: "La défense de vos droits, notre engagement.",
+  slogan: "Justice. Droit. Confiance.",
+  tagline: "Conseil • Assistance • Défense",
   shortDescription:
-    "Avocat au Barreau du Lualaba, établi à Kolwezi en République démocratique du Congo. Accompagnement juridique rigoureux, confidentiel et attentif.",
+    "KMA Légal — Barreau du Lualaba, établi à Kolwezi en République démocratique du Congo. Conseil, assistance et défense avec rigueur, écoute et confidentialité.",
   heroIntro:
-    "Avocat au Barreau du Lualaba à Kolwezi. Un accompagnement juridique fondé sur l'écoute, la rigueur et la défense attentive de vos droits.",
+    "Un accompagnement professionnel et confidentiel pour comprendre votre situation et défendre vos droits.",
   locale: "fr_FR",
   language: "fr",
-  clientPortalUrl: process.env.NEXT_PUBLIC_CLIENT_PORTAL_URL?.trim() || null,
+  clientPortalUrl: process.env.NEXT_PUBLIC_CLIENT_PORTAL_URL?.trim() || "/connexion",
   /**
    * Téléphone et WhatsApp : ne jamais renseigner de faux numéro.
    * Configurer via les variables d'environnement NEXT_PUBLIC_PHONE_NUMBER /
@@ -86,10 +86,8 @@ export const INSTITUTIONAL_DETAILS: Record<string, ConfirmableField> = {
 
 export const PRIMARY_NAV: SiteNavigationItem[] = [
   { label: "Accueil", href: "/" },
-  { label: "Le cabinet", href: "/cabinet" },
-  { label: "Domaines d'intervention", href: "/expertises" },
-  { label: "Actualités", href: "/actualites" },
-  { label: "Suivre ma demande", href: "/suivi" },
+  { label: "À propos", href: "/cabinet" },
+  { label: "Domaines", href: "/expertises" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -167,6 +165,7 @@ export const PUBLIC_AUDIENCES = [
 
 export const MEDIA_ASSETS = {
   heroArchitecture: "/images/hero-architecture.jpg",
+  kmaPortrait: "/images/kma-portrait.jpg",
   cabinetInterior: "/images/cabinet-interior.jpg",
   architectureDetail: "/images/architecture-detail.jpg",
   editorialDesk: "/images/editorial-desk.jpg",

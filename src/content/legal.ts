@@ -14,7 +14,7 @@ export interface LegalDocument {
 }
 
 const VALIDATION_NOTICE =
-  "Document préparatoire soumis à validation : les mentions complémentaires (adresse physique exacte, numéro d'inscription à l'Ordre, numéro de téléphone, coordonnées de l'hébergeur définitif et durées de conservation des données) doivent être confirmées par Me KABILA MUTEKE ARMEL avant mise en production officielle.";
+  "Document préparatoire soumis à validation : les mentions complémentaires (adresse physique exacte, numéro d'inscription à l'Ordre, numéro de téléphone, coordonnées de l'hébergeur définitif et durées de conservation des données) doivent être confirmées par KMA Légal avant mise en production officielle.";
 
 export const LEGAL_DOCUMENTS: Record<
   "mentions-legales" | "politique-de-confidentialite" | "conditions-utilisation" | "accessibilite",
@@ -24,7 +24,7 @@ export const LEGAL_DOCUMENTS: Record<
     title: "Mentions légales",
     eyebrow: "Informations institutionnelles",
     intro:
-      "La présente page regroupe les informations d'identification relatives au site public de Me KABILA MUTEKE ARMEL — Avocat au Barreau du Lualaba.",
+      "La présente page regroupe les informations d'identification relatives au site public de KMA Légal — Avocat au Barreau du Lualaba.",
     notice: VALIDATION_NOTICE,
     sections: [
       {
@@ -32,7 +32,7 @@ export const LEGAL_DOCUMENTS: Record<
         heading: "1. Éditeur du site",
         validationRequired: true,
         paragraphs: [
-          "Le présent site est édité par Me KABILA MUTEKE ARMEL, Avocat inscrit au Barreau du Lualaba, établi à Kolwezi, province du Lualaba, République démocratique du Congo.",
+          "Le présent site est édité par KMA Légal, Avocat inscrit au Barreau du Lualaba, établi à Kolwezi, province du Lualaba, République démocratique du Congo.",
           "Adresse électronique de référence : kabilaarmel@gmail.com.",
           "À compléter avant publication définitive : adresse physique précise du cabinet, numéro de téléphone professionnel et numéro d'inscription au tableau de l'Ordre.",
         ],
@@ -41,7 +41,7 @@ export const LEGAL_DOCUMENTS: Record<
         id: "directeur-publication",
         heading: "2. Direction de la publication",
         paragraphs: [
-          "Responsable de la publication : Me KABILA MUTEKE ARMEL (kabilaarmel@gmail.com).",
+          "Responsable de la publication : KMA Légal (kabilaarmel@gmail.com).",
         ],
       },
       {
@@ -56,7 +56,7 @@ export const LEGAL_DOCUMENTS: Record<
         id: "propriete-intellectuelle",
         heading: "4. Propriété intellectuelle",
         paragraphs: [
-          "L'architecture générale, les textes, éléments graphiques et compositions visuelles présentés sur ce site sont la propriété de Me KABILA MUTEKE ARMEL ou font l'objet d'une autorisation d'utilisation.",
+          "L'architecture générale, les textes, éléments graphiques et compositions visuelles présentés sur ce site sont la propriété de KMA Légal ou font l'objet d'une autorisation d'utilisation.",
           "Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable, est interdite.",
         ],
       },
@@ -73,14 +73,14 @@ export const LEGAL_DOCUMENTS: Record<
     title: "Politique de confidentialité",
     eyebrow: "Protection des données personnelles",
     intro:
-      "Me KABILA MUTEKE ARMEL attache une importance particulière à la confidentialité des échanges et à la protection des données transmises via le site public.",
+      "KMA Légal attache une importance particulière à la confidentialité des échanges et à la protection des données transmises via le site public.",
     notice: VALIDATION_NOTICE,
     sections: [
       {
         id: "responsable-traitement",
         heading: "1. Responsable du traitement",
         paragraphs: [
-          "Le responsable du traitement des données collectées via ce site est Me KABILA MUTEKE ARMEL — Avocat au Barreau du Lualaba (Kolwezi, Lualaba — RDC).",
+          "Le responsable du traitement des données collectées via ce site est KMA Légal — Avocat au Barreau du Lualaba (Kolwezi, Lualaba — RDC).",
           "Contact : kabilaarmel@gmail.com.",
         ],
       },
@@ -129,14 +129,14 @@ export const LEGAL_DOCUMENTS: Record<
     title: "Conditions d'utilisation",
     eyebrow: "Cadre d'accès au site",
     intro:
-      "L'accès et la navigation sur le site public de Me KABILA MUTEKE ARMEL impliquent la prise de connaissance des présentes conditions d'utilisation.",
+      "L'accès et la navigation sur le site public de KMA Légal impliquent la prise de connaissance des présentes conditions d'utilisation.",
     notice: VALIDATION_NOTICE,
     sections: [
       {
         id: "objet",
         heading: "1. Objet du site",
         paragraphs: [
-          "Le site présente l'activité professionnelle de Me KABILA MUTEKE ARMEL, Avocat au Barreau du Lualaba à Kolwezi (RDC), ainsi que les modalités de prise de contact et de demande de consultation.",
+          "Le site présente l'activité professionnelle de KMA Légal, Avocat au Barreau du Lualaba à Kolwezi (RDC), ainsi que les modalités de prise de contact et de demande de consultation.",
         ],
       },
       {
@@ -159,7 +159,7 @@ export const LEGAL_DOCUMENTS: Record<
         heading: "4. Droit applicable",
         validationRequired: true,
         paragraphs: [
-          "Le site relève de l'activité exercée à Kolwezi, province du Lualaba, en République démocratique du Congo. La formulation juridique définitive de la clause de droit applicable et de juridiction reste soumise à la validation de Me KABILA MUTEKE ARMEL.",
+          "Le site relève de l'activité exercée à Kolwezi, province du Lualaba, en République démocratique du Congo. La formulation juridique définitive de la clause de droit applicable et de juridiction reste soumise à la validation de KMA Légal.",
         ],
       },
     ],

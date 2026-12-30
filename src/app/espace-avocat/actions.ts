@@ -202,21 +202,21 @@ export async function inviteClientAction(
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
   const activationUrl = `${siteUrl}/activation/${rawToken}`;
 
-  const subject = "Invitation à votre espace client — Me KABILA MUTEKE ARMEL";
+  const subject = "Invitation à votre espace client — KMA Légal";
   const html = `
-    <div style="font-family:Inter,Arial,sans-serif;color:#0f1f33;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:4px;background:#ffffff;">
-      <p style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#2b6cb0;margin:0 0 8px;font-weight:600;">KABILA MUTEKE ARMEL — AVOCAT</p>
-      <h2 style="margin:0 0 12px;font-size:20px;color:#0f1f33;">Invitation à votre espace client sécurisé</h2>
-      <p style="font-size:14px;line-height:1.6;color:#334155;margin:0;">Me KABILA MUTEKE ARMEL vous invite à activer votre accès personnel au portail client KMA Juridique. Ce lien individuel est valable 7 jours.</p>
+    <div style="font-family:Inter,Arial,sans-serif;color:#0E1E38;max-width:560px;margin:0 auto;padding:24px;border:1px solid #e2e8f0;border-radius:4px;background:#ffffff;">
+      <p style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#204A87;margin:0 0 8px;font-weight:600;">KMA LÉGAL</p>
+      <h2 style="margin:0 0 12px;font-size:20px;color:#0E1E38;">Invitation à votre espace client sécurisé</h2>
+      <p style="font-size:14px;line-height:1.6;color:#334155;margin:0;">KMA Légal vous invite à activer votre accès personnel au portail client KMA Légal. Ce lien individuel est valable 7 jours.</p>
       <p style="margin-top:22px;">
-        <a href="${activationUrl}" style="display:inline-block;background:#2b6cb0;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600;">Activer mon espace client</a>
+        <a href="${activationUrl}" style="display:inline-block;background:#204A87;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:4px;font-size:14px;font-weight:600;">Activer mon espace client</a>
       </p>
-      <p style="margin-top:16px;font-size:12px;color:#64748b;word-break:break-all;">Lien direct : <a href="${activationUrl}" style="color:#2b6cb0;">${activationUrl}</a></p>
+      <p style="margin-top:16px;font-size:12px;color:#64748b;word-break:break-all;">Lien direct : <a href="${activationUrl}" style="color:#204A87;">${activationUrl}</a></p>
       <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0 14px;" />
       <p style="margin:0;font-size:12px;color:#64748b;">Barreau du Lualaba · Kolwezi, Lualaba — RDC<br/>Si vous n'attendiez pas cette invitation, ignorez simplement ce message.</p>
     </div>
   `;
-  const text = `KABILA MUTEKE ARMEL — AVOCAT\n\nMe KABILA MUTEKE ARMEL vous invite à activer votre accès personnel au portail client KMA Juridique (lien valable 7 jours) :\n\n${activationUrl}\n\nSi vous n'attendiez pas cette invitation, ignorez ce message.`;
+  const text = `KMA LÉGAL\n\nKMA Légal vous invite à activer votre accès personnel au portail client KMA Légal (lien valable 7 jours) :\n\n${activationUrl}\n\nSi vous n'attendiez pas cette invitation, ignorez ce message.`;
 
   let emailSent = false;
   if (isSmtpConfigured()) {

@@ -1,62 +1,62 @@
 /**
- * KMA JURIDIQUE — Palettes primitives officielles (v2.0.0).
- * Direction : Modern Institutional White & Deep Slate Blue.
+ * KMA LÉGAL — Palettes primitives officielles (v2.1).
+ * Direction : Modern Legal Prestige.
  * Source de vérité synchronisée avec `src/app/globals.css`.
  */
 export const PRIMITIVE_COLORS = {
   navy: {
-    950: "#0f1f33",
-    900: "#162b45",
-    800: "#1f3c5f",
-    700: "#2b5482",
-    600: "#386ca6",
+    950: "#0E1E38",
+    900: "#162B4D",
+    800: "#1E3A63",
+    700: "#204A87",
+    600: "#2D5EA3",
   },
-  /** Surfaces neutres claires (alias historique `ivory` conservé pour compatibilité) */
+  /** Surfaces neutres claires */
   ivory: {
-    50: "#ffffff",
-    100: "#f4f7fa",
-    200: "#e8eef5",
-    300: "#d5dfea",
+    50: "#FFFFFF",
+    100: "#F6F8FB",
+    200: "#E3E8F0",
+    300: "#CDD6E3",
   },
-  /** Neutres froids modernes (slate) */
+  /** Neutres typographiques */
   stone: {
-    900: "#0f172a",
+    900: "#112036",
     700: "#334155",
-    600: "#475569",
-    500: "#64748b",
-    400: "#94a3b8",
-    300: "#cbd5e1",
-    200: "#e2e8f0",
+    600: "#5B677B",
+    500: "#5B677B",
+    400: "#8E9BAE",
+    300: "#CDD6E3",
+    200: "#E3E8F0",
   },
-  /** Accent bleu institutionnel (alias historique `gold` conservé pour compatibilité) */
+  /** Or champagne (détails subtils) */
   gold: {
-    600: "#1d5ca0",
-    500: "#2b6cb0",
-    400: "#4a86c8",
-    300: "#90b8e5",
-    200: "#dbe9f8",
+    600: "#9E7F43",
+    500: "#C5A467",
+    400: "#D6B982",
+    300: "#E3CFA3",
+    200: "#F3E9D4",
   },
   status: {
     success: {
-      text: "#1b6b4b",
-      bg: "#eef7f3",
-      border: "#b7dccb",
+      text: "#067647",
+      bg: "#ECFDF3",
+      border: "#ABEFC6",
     },
     warning: {
-      text: "#9a5b13",
-      bg: "#fdf5ea",
-      border: "#ebd0ab",
+      text: "#92400E",
+      bg: "#FEF3C7",
+      border: "#FDE68A",
     },
     error: {
-      text: "#a12626",
-      bg: "#fdf0f0",
-      border: "#ecc1c1",
+      text: "#B42318",
+      bg: "#FEE4E2",
+      border: "#FECDCA",
     },
     info: {
-      text: "#1d5ca0",
-      bg: "#eff5fc",
-      border: "#c1d8f2",
+      text: "#204A87",
+      bg: "#EDF3FA",
+      border: "#CCD9EC",
     },
   },
-  white: "#ffffff",
+  white: "#FFFFFF",
 } as const;

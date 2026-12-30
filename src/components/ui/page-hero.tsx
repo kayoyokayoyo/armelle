@@ -24,14 +24,20 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "relative pt-[118px] pb-14 sm:pt-[134px] sm:pb-16 border-b",
+        "relative pt-[118px] pb-14 sm:pt-[134px] sm:pb-16 border-b overflow-hidden",
         isNavy
-          ? "bg-navy-950 text-white border-white/10"
-          : "bg-[#f4f7fa] text-navy-950 border-slate-200",
+          ? "bg-[#0E1E38] text-white border-white/10"
+          : "bg-[#F6F8FB] text-[#0E1E38] border-[#E3E8F0]",
         className
       )}
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      {isNavy && (
+        <div
+          className="pointer-events-none absolute inset-0 bg-legal-grid opacity-45"
+          aria-hidden="true"
+        />
+      )}
+      <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumbs
             items={breadcrumbs}
@@ -44,19 +50,20 @@ export function PageHero({
             <p
               className={cn(
                 "eyebrow mb-3",
-                isNavy ? "text-gold-300" : "text-gold-600"
+                isNavy ? "text-[#C5A467]" : "text-[#9E7F43]"
               )}
             >
               {eyebrow}
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.12] tracking-[-0.025em]">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.12] tracking-[-0.02em]">
               {title}
             </h1>
+            <div className="gold-rule mt-4" aria-hidden="true" />
             {description && (
               <p
                 className={cn(
-                  "mt-4 max-w-2xl text-base sm:text-lg leading-relaxed",
-                  isNavy ? "text-slate-300" : "text-slate-600"
+                  "mt-5 max-w-2xl text-base sm:text-lg leading-relaxed",
+                  isNavy ? "text-white/80" : "text-[#5B677B]"
                 )}
               >
                 {description}

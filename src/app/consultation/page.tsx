@@ -1,14 +1,32 @@
-import { CheckCircle2, Lock, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, FileSearch, Lock, MessageSquareText, ShieldCheck } from "lucide-react";
 import { ConsultationWizard } from "@/components/forms/consultation-wizard";
-import { PageHero } from "@/components/ui/page-hero";
 import { SITE_IDENTITY } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Demander une consultation",
-  description: `Soumettez une demande de consultation préalable à ${SITE_IDENTITY.leadLawyer} — Avocat au ${SITE_IDENTITY.barAssociation}.`,
+  title: "Demande de consultation",
+  description: `Soumettez une demande de consultation préalable auprès de ${SITE_IDENTITY.name} — ${SITE_IDENTITY.barAssociation}.`,
   path: "/consultation",
 });
+
+const CONSULTATION_INFO = [
+  {
+    icon: FileSearch,
+    title: "Examen préalable",
+    text: "Votre situation est étudiée de manière confidentielle avant toute prise de contact.",
+  },
+  {
+    icon: MessageSquareText,
+    title: "Modalités claires",
+    text: "Les modalités d'échange et les honoraires vous sont précisés avant tout engagement.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Suivi sécurisé",
+    text: "Un numéro de référence vous est remis pour suivre l'avancement de votre demande.",
+  },
+] as const;
 
 interface ConsultationPageProps {
   searchParams: Promise<{
@@ -22,76 +40,85 @@ export default async function ConsultationPage({
   const { domaine } = await searchParams;
 
   return (
-    <>
-      <PageHero
-        eyebrow="Examen préalable"
-        title="Demander une consultation"
-        description="Présentez brièvement votre situation. Chaque demande est examinée par l'avocat avant toute confirmation d'échange."
-        breadcrumbs={[
-          { label: "Accueil", href: "/" },
-          { label: "Demander une consultation" },
-        ]}
-      />
+    <div className="bg-[#F6F8FB] pt-[76px]">
+      <section className="relative overflow-hidden bg-[#0E1E38] py-14 text-white md:py-20">
+        <div
+          className="pointer-events-none absolute inset-0 bg-legal-grid opacity-40"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-[1180px] px-5 md:px-8 lg:px-6">
+          <p className="eyebrow text-[#C5A467]">Consultation</p>
+          <h1 className="font-display mt-2.5 text-[2.15rem] leading-[1.12] font-bold text-white md:text-[2.8rem]">
+            Demande de consultation
+          </h1>
+          <div className="gold-rule mt-4" aria-hidden="true" />
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80">
+            Décrivez brièvement votre situation. Les modalités d&apos;échange et les
+            honoraires vous sont communiqués après examen préalable.
+          </p>
+        </div>
+      </section>
 
-      <section className="bg-ivory-50 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <div className="rounded border border-stone-200 bg-ivory-50 p-6 shadow-[0_12px_32px_rgba(15,31,51,0.06)] sm:p-10">
-                <ConsultationWizard initialDomain={domaine} />
+      <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-8">
+            <div className="rounded-2xl border border-[#E3E8F0] bg-white p-6 shadow-[0_6px_24px_rgba(14,30,56,0.04)] sm:p-8 lg:p-10">
+              <ConsultationWizard initialDomain={domaine} />
+            </div>
+          </div>
+
+          <aside className="space-y-6 lg:col-span-4">
+            <div className="rounded-2xl border border-[#E3E8F0] bg-white p-6 shadow-[0_6px_24px_rgba(14,30,56,0.04)] sm:p-7">
+              <p className="eyebrow text-[#9E7F43]">Déroulement</p>
+              <h2 className="font-display mt-1.5 text-xl font-bold text-[#0E1E38]">
+                Comment cela fonctionne ?
+              </h2>
+
+              <div className="mt-6 space-y-5">
+                {CONSULTATION_INFO.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="flex items-start gap-3.5">
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F6F8FB] text-[#204A87]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="font-sans text-sm font-semibold text-[#0E1E38]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-[#5B677B]">
+                          {item.text}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-6 flex items-center gap-2 border-t border-[#E3E8F0] pt-5 text-xs text-[#5B677B]">
+                <Lock className="h-3.5 w-3.5 shrink-0 text-[#C5A467]" aria-hidden="true" />
+                <span>Toutes les informations transmises restent confidentielles.</span>
               </div>
             </div>
 
-            <aside className="space-y-5 lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-              <div className="rounded border border-stone-200 bg-ivory-100/70 p-6">
-                <div className="flex items-center gap-2.5 text-navy-950">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <h2 className="eyebrow text-gold-600">À savoir</h2>
-                </div>
-                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-stone-600">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-                    <span>
-                      Examen préalable par{" "}
-                      <strong className="font-semibold text-navy-950">
-                        {SITE_IDENTITY.leadLawyer}
-                      </strong>
-                      .
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-                    <span>
-                      Consultation en présentiel à {SITE_IDENTITY.city}, par
-                      téléphone ou par WhatsApp selon accord.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-                    <span>
-                      Les honoraires sont communiqués après examen, sans
-                      confirmation automatique.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="rounded border border-gold-200 bg-info-bg p-5">
-                <div className="flex items-center gap-2">
-                  <Lock className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-                  <h2 className="eyebrow text-navy-950">Confidentialité</h2>
-                </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-stone-600">
-                  Ne transmettez pas de pièces confidentielles ou de données
-                  sensibles via ce formulaire public.
-                </p>
-              </div>
-            </aside>
-          </div>
+            <div className="rounded-2xl border border-[#E3E8F0] bg-white p-6 shadow-[0_4px_16px_rgba(14,30,56,0.03)] sm:p-7">
+              <h3 className="font-display text-lg font-bold text-[#0E1E38]">
+                Déjà soumis une demande ?
+              </h3>
+              <p className="mt-1.5 text-sm text-[#5B677B]">
+                Consultez l&apos;avancement de votre dossier à l&apos;aide de votre numéro de référence.
+              </p>
+              <Link
+                href="/suivi"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#204A87] transition-colors hover:text-[#0E1E38]"
+              >
+                <span>Suivre ma demande</span>
+                <ArrowRight className="h-4 w-4 text-[#C5A467]" aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
         </div>
       </section>
-    </>
+    </div>
   );
 }

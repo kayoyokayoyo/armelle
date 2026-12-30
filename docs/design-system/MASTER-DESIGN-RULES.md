@@ -1,32 +1,29 @@
-# MASTER DESIGN RULES — KMA JURIDIQUE (v1.0.0)
+# MASTER DESIGN RULES — KMA LÉGAL (v2.0.0)
 
-**Document maître permanent destiné à tous les agents IA, designers et développeurs intervenant sur la plateforme KABILA MUTEKE ARMEL — AVOCAT.**
+**Document maître permanent destiné à tous les agents IA, designers et développeurs intervenant sur la plateforme KMA Légal.**
 
 ## 1. Principe directeur
 
 **OBSERVER → COMPRENDRE → RÉUTILISER → PROPOSER → VALIDER SI NÉCESSAIRE → DÉVELOPPER → CONTRÔLER.**
 
-Aucune nouvelle tâche ne constitue une autorisation de redessiner librement l'application.
-
 ## 2. Règles obligatoires
 
-1. **Observer avant de modifier** : consulter `src/app/globals.css`, `src/design-system/tokens/`, `src/design-system/components/` et la page interne `/design-system`.
-2. **Réutiliser en priorité** : avant de créer un composant, vérifier qu'aucun composant existant ne répond déjà au besoin.
-3. **Interdiction de modifier sans validation** :
-   - Palette officielle (`navy`, `ivory`, `stone`, `gold`, statuts désaturés)
-   - Duo typographique (`Cormorant Garamond` + `Inter`)
-   - Tokens fondamentaux, rayons (`0px`, `2px`, `4px`), élévations et espacements (base 4 px)
-   - Navigation générale, `SiteHeader`, `SiteFooter`, `ApplicationLayoutShell`
-4. **Gestion des écarts** : documenter l'incohérence, son impact et les fichiers concernés. Les corrections locales conformes au système peuvent être faites directement ; toute modification des fondations requiert une validation préalable.
-5. **Contrôle visuel obligatoire** : vérifier couleurs, typographie, alignements, responsive, états interactifs, contrastes et accessibilité avant de clore une tâche.
-6. **Compte rendu obligatoire** : indiquer les écrans inspectés, composants réutilisés/créés, écarts trouvés et la conformité au Design System.
+1. **Observer avant de modifier** : consulter `src/app/globals.css`, `src/design-system/tokens/`, `src/design-system/components/`.
+2. **Réutiliser en priorité** : privilégier les classes standardisées (`btn-primary`, `btn-secondary`, `btn-brand`, `gold-rule`, `section-rule`, `skeleton-shimmer`) et composants existants.
+3. **Fondations officielles KMA Légal** :
+   - Palette : bleu nuit `#0F1F38`, bleu action `#2B6CB0`, or marque `#C9A24D` (détails discrets sur fond foncé uniquement), bleu clair `#EBF2FA`, fond `#F8FAFC`, gris texte `#475569`, bordure `#DCE4EE`, statuts `#067647` / `#92400E` / `#B42318`.
+   - Duo typographique : **Lora** (titres) + **Inter** (textes, 16 px courant, 14 px minimum).
+   - Espacements : `8, 12, 16, 24, 32, 48 px` ; rayons : `8 px` (boutons/champs), `12 px` (cartes) ; zones tactiles `≥ 44 px`.
+   - Responsive : mobile `< 768 px` (1 col, marges 20 px), tablette `768–1023 px` (2 col, marges 32 px), ordinateur `≥ 1024 px` (3 col, contenu `1120 px` max).
+4. **Contrôle visuel obligatoire** : vérifier couleurs, typographie, alignements, responsive, états interactifs, contrastes et accessibilité avant de clore une tâche.
 
 ## 3. Périmètre métier protégé
 
-- Identité officielle : **KABILA MUTEKE ARMEL — AVOCAT** · **Barreau du Lualaba** · **Kolwezi, Lualaba — RDC** · `kabilaarmel@gmail.com`
-- Slogan : *« La défense de vos droits, notre engagement. »*
-- **Rôles uniquement** : Avocat (propriétaire/administrateur) et Client (aucun rôle secrétaire/assistant/collaborateur).
-- **Exclusions strictes** : aucun module financier, aucune page publique « Rendez-vous », aucune réservation automatique de créneau, aucun paiement en ligne.
+- Identité officielle : **KMA Légal** · *Conseil • Assistance • Défense* · **Barreau du Lualaba** · **Kolwezi, Lualaba — RDC** · `kabilaarmel@gmail.com`
+- Slogan : *« Justice. Droit. Confiance. »*
+- **Présentation exclusivement institutionnelle** : aucun nom de personne dans l'interface publique, les titres, les métadonnées ou les images de partage.
+- **Rôles uniquement** : Avocat (propriétaire/administrateur) et Client.
+- **Exclusions strictes** : aucun module financier, aucune page publique « Rendez-vous », aucune réservation automatique de créneau, aucun paiement en ligne, aucune FAQ sur l'accueil.
 
 ## 4. Documents compagnons
 
