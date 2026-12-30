@@ -33,7 +33,7 @@ if (shouldAutoMigrate) {
   if (dbUrl) {
     run(
       "npx",
-      ["--yes", "supabase", "db", "push", "--db-url", dbUrl, "--include-all"],
+      ["--yes", "supabase", "db", "push", "--db-url", dbUrl, "--include-all", "--yes"],
       "Application automatique des migrations Supabase (db-url)"
     );
   } else if (accessToken && projectRef) {
@@ -44,7 +44,7 @@ if (shouldAutoMigrate) {
     );
     run(
       "npx",
-      ["--yes", "supabase", "db", "push", "--include-all"],
+      ["--yes", "supabase", "db", "push", "--include-all", "--yes"],
       "Application automatique des migrations Supabase"
     );
   } else {
