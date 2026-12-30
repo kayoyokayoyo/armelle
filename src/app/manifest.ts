@@ -3,17 +3,44 @@ import { SITE_IDENTITY } from "@/content/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_IDENTITY.name} — ${SITE_IDENTITY.barAssociation}`,
-    short_name: SITE_IDENTITY.name,
+    id: "/",
+    name: "KMA LEGAL",
+    short_name: "KMA LEGAL",
     description: SITE_IDENTITY.shortDescription,
-    start_url: "/",
+    start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",
+    display_override: ["standalone", "minimal-ui"],
     orientation: "portrait",
-    background_color: "#FFFFFF",
+    background_color: "#122126",
     theme_color: "#122126",
     lang: "fr",
-    categories: ["business", "legal"],
+    dir: "ltr",
+    prefer_related_applications: false,
+    categories: ["business", "productivity"],
+    shortcuts: [
+      {
+        name: "Consultation",
+        short_name: "Consultation",
+        description: "Soumettre une demande de consultation juridique",
+        url: "/consultation",
+        icons: [{ src: "/icons/icon-192x192.png", sizes: "192x192" }],
+      },
+      {
+        name: "Suivre ma demande",
+        short_name: "Suivi",
+        description: "Vérifier l'avancement d'une demande avec sa référence",
+        url: "/suivi",
+        icons: [{ src: "/icons/icon-192x192.png", sizes: "192x192" }],
+      },
+      {
+        name: "Espace client",
+        short_name: "Espace client",
+        description: "Accéder à votre espace client sécurisé",
+        url: "/connexion",
+        icons: [{ src: "/icons/icon-192x192.png", sizes: "192x192" }],
+      },
+    ],
     icons: [
       {
         src: "/icons/icon-192x192.png",

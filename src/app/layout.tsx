@@ -29,7 +29,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  applicationName: SITE_IDENTITY.name,
+  applicationName: "KMA LEGAL",
   title: {
     default: `${SITE_IDENTITY.name} — ${SITE_IDENTITY.barAssociation}`,
     template: `%s | ${SITE_IDENTITY.name}`,
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
-    title: SITE_IDENTITY.name,
+    statusBarStyle: "black-translucent",
+    title: "KMA LEGAL",
   },
   icons: {
     icon: [
