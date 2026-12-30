@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { buildPageMetadata } from "@/lib/seo";
 import { formatFrenchDate, getSiteUrl } from "@/lib/utils";
 import { getArticleBySlug, getRelatedArticles } from "@/services/articles";
+import { sanitizeEditorialHtml } from "@/lib/security/sanitize-editorial-html";
 
 interface ArticleDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -80,9 +81,6 @@ export default async function ArticleDetailPage({
             {article.excerpt}
           </p>
 
-          <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Par {article.author.name} — {article.author.role}
-          </p>
         </header>
 
         <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
@@ -90,6 +88,7 @@ export default async function ArticleDetailPage({
             src={article.coverImage.src}
             alt={article.coverImage.alt}
             fill
+            unoptimized
             priority
             sizes="(max-width: 1024px) 100vw, 896px"
             className="object-cover"
@@ -98,7 +97,23 @@ export default async function ArticleDetailPage({
 
         <div className="prose-editorial mt-12">
           {article.content.map((block, index) => {
+            if (block.type === "html") {
+              return (
+                <div
+                  key={index}
+                  dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(block.html) }}
+                />
+              );
+            }
             if (block.type === "paragraph") {
+              if (/<\/?[a-z][^>]*>/i.test(block.text)) {
+                return (
+                  <div
+                    key={index}
+                    dangerouslySetInnerHTML={{ __html: sanitizeEditorialHtml(block.text) }}
+                  />
+                );
+              }
               return <p key={index}>{block.text}</p>;
             }
             if (block.type === "heading") {

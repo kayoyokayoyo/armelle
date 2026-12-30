@@ -48,6 +48,7 @@ export interface ExpertiseItem {
 }
 
 export type ArticleBlock =
+  | { type: "html"; html: string }
   | { type: "paragraph"; text: string }
   | { type: "heading"; level: 2 | 3; text: string }
   | { type: "quote"; text: string; attribution?: string }

@@ -1312,3 +1312,18 @@ INSERT INTO public.system_settings (key, value, description) VALUES
     "antivirusProvider": "unconfigured"
   }'::jsonb, 'Politique de sÃ©curitÃ© et de conservation documentaire.')
 ON CONFLICT (key) DO NOTHING;
+
+-- Stockage public des images de couverture des actualités.
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES (
+  'blog-covers',
+  'blog-covers',
+  true,
+  8388608,
+  ARRAY['image/jpeg', 'image/png', 'image/webp']
+)
+ON CONFLICT (id) DO UPDATE
+SET
+  public = EXCLUDED.public,
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;

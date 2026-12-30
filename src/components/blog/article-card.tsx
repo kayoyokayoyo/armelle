@@ -30,6 +30,7 @@ export function ArticleCard({ article, featured = false }: ArticleCardProps) {
           src={article.coverImage.src}
           alt={article.coverImage.alt}
           fill
+          unoptimized
           sizes={
             featured
               ? "(max-width: 1024px) 100vw, 58vw"

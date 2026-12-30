@@ -11,7 +11,7 @@ import { getPublishedArticles } from "@/services/articles";
 
 export const metadata = buildPageMetadata({
   title: "Actualités et publications",
-  description: `Notes d'éclairage et publications juridiques de ${SITE_IDENTITY.leadLawyer} — Avocat au ${SITE_IDENTITY.barAssociation}.`,
+  description: `Notes d'éclairage et publications juridiques de KMA Légal — ${SITE_IDENTITY.barAssociation}.`,
   path: "/actualites",
 });
 
@@ -44,7 +44,7 @@ export default async function ActualitesPage({ searchParams }: ActualitesPagePro
       <PageHero
         eyebrow="Publications"
         title="Actualités juridiques"
-        description={`Notes d'éclairage, réflexions et publications de ${SITE_IDENTITY.leadLawyer}.`}
+        description="Notes d'éclairage, réflexions et publications de KMA Légal."
         breadcrumbs={[
           { label: "Accueil", href: "/" },
           { label: "Actualités" },
@@ -123,7 +123,7 @@ export default async function ActualitesPage({ searchParams }: ActualitesPagePro
                 <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600">
                   {hasFilters
                     ? "Essayez de modifier vos mots-clés ou de réinitialiser le filtre de catégorie."
-                    : `Cette rubrique rassemblera les analyses et notes juridiques publiées par ${SITE_IDENTITY.leadLawyer}.`}
+                    : "Cette rubrique rassemblera les analyses et notes juridiques publiées par KMA Légal."}
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-4">

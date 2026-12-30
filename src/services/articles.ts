@@ -14,7 +14,7 @@ async function getPublicArticles(): Promise<Article[]> {
       const { data, error } = await admin
         .from("blog_posts")
         .select(
-          "id, slug, title, excerpt, content_blocks, cover_image_url, cover_image_alt, reading_time_minutes, author_name, author_role, published_at, created_at, blog_categories(name)"
+          "id, slug, title, excerpt, content_blocks, cover_image_url, cover_image_alt, reading_time_minutes, published_at, created_at, blog_categories(name)"
         )
         .eq("status", "published")
         .order("published_at", { ascending: false });
@@ -35,8 +35,8 @@ async function getPublicArticles(): Promise<Article[]> {
               alt: row.cover_image_alt || row.title,
             },
             author: {
-              name: row.author_name || "KMA Légal",
-              role: row.author_role || "Avocat — Barreau du Lualaba",
+              name: "KMA Légal",
+              role: "Barreau du Lualaba",
             },
             status: "published",
             content: (Array.isArray(row.content_blocks) ? row.content_blocks : []) as ArticleBlock[],
