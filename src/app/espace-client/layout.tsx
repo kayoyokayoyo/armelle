@@ -52,6 +52,7 @@ export default async function EspaceClientLayout({
   ];
 
   const bottomNavItems: WorkspaceNavItem[] = [
+    { label: "Accueil", href: "/espace-client", icon: "dashboard" },
     { label: "Rendez-vous", href: "/espace-client/rendez-vous", icon: "agenda" },
     { label: "Consultation", href: "/espace-client/consultations", icon: "consultations" },
     { label: "Mes dossiers", href: "/espace-client/dossiers", icon: "cases" },

@@ -66,10 +66,10 @@ export default async function EspaceAvocatLayout({
   ];
 
   const bottomNavItems: WorkspaceNavItem[] = [
+    { label: "Accueil", href: "/espace-avocat", icon: "dashboard" },
     { label: "Dossiers", href: "/espace-avocat/dossiers", icon: "cases" },
     { label: "Clients", href: "/espace-avocat/clients", icon: "clients" },
     { label: "Consult.", href: "/espace-avocat/consultations", icon: "consultations", badge: pendingConsults },
-    { label: "Rendez-vous", href: "/espace-avocat/agenda", icon: "agenda" },
     { label: "Actualités", href: "/espace-avocat/actualites", icon: "blog" },
   ];
 
