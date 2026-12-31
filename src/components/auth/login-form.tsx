@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import { FeedbackBanner } from "@/components/private/ui";
+import { FeedbackBanner, inputClass } from "@/components/private/ui";
 import { LoadingButton } from "@/components/ui/loading";
 
 const ERROR_MESSAGES: Record<string, string> = {
   compte_suspendu:
-    "Votre accès a été temporairement suspendu ou révoqué. Veuillez contacter Me KABILA MUTEKE ARMEL.",
+    "Votre accès a été temporairement suspendu ou révoqué. Veuillez contacter le cabinet KMA Légal.",
   role_invalide:
     "Votre compte ne dispose d'aucun rôle autorisé sur cette plateforme.",
   supabase_non_configure:
@@ -89,13 +89,13 @@ export function LoginForm() {
       <div>
         <label
           htmlFor="email"
-          className="block text-xs font-semibold uppercase tracking-wider text-navy-950"
+          className="mb-1.5 block text-xs font-semibold text-foreground"
         >
           Adresse email
         </label>
-        <div className="relative mt-1.5">
+        <div className="relative">
           <Mail
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-soft"
             aria-hidden="true"
           />
           <input
@@ -107,29 +107,29 @@ export function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="nom@exemple.com"
-            className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 py-3 text-sm text-navy-950 placeholder:text-slate-400 transition-colors focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
+            className={`${inputClass} pl-10`}
           />
         </div>
       </div>
 
       <div>
-        <div className="flex items-center justify-between gap-2">
+        <div className="mb-1.5 flex items-center justify-between gap-2">
           <label
             htmlFor="password"
-            className="block text-xs font-semibold uppercase tracking-wider text-navy-950"
+            className="block text-xs font-semibold text-foreground"
           >
             Mot de passe
           </label>
           <Link
             href="/mot-de-passe-oublie"
-            className="text-xs font-semibold text-gold-600 transition-colors hover:text-navy-950 hover:underline"
+            className="text-xs font-semibold text-action-600 transition-colors hover:underline"
           >
             Mot de passe oublié ?
           </Link>
         </div>
-        <div className="relative mt-1.5">
+        <div className="relative">
           <Lock
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-soft"
             aria-hidden="true"
           />
           <input
@@ -141,7 +141,7 @@ export function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-11 py-3 text-sm text-navy-950 placeholder:text-slate-400 transition-colors focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
+            className={`${inputClass} pl-10 pr-11`}
           />
           <button
             type="button"
@@ -151,7 +151,7 @@ export function LoginForm() {
                 ? "Masquer le mot de passe"
                 : "Afficher le mot de passe"
             }
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-navy-950"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-soft transition-colors hover:bg-surface hover:text-foreground"
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -164,11 +164,10 @@ export function LoginForm() {
 
       <LoadingButton
         type="submit"
-        size="lg"
         loading={loading}
-        loadingText="Connexion en cours..."
+        loadingText="Connexion…"
         leftIcon={<Lock className="h-4 w-4" aria-hidden="true" />}
-        className="w-full py-3.5 shadow-[0_8px_20px_rgba(43,108,176,0.22)]"
+        className="btn-primary w-full"
       >
         <span className="inline-flex items-center gap-1.5">
           <span>Se connecter</span>

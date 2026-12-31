@@ -12,6 +12,7 @@ import {
   FolderKanban,
   LayoutDashboard,
   LogOut,
+  Menu,
   MessageSquare,
   Newspaper,
   PanelLeftClose,
@@ -20,11 +21,15 @@ import {
   Settings,
   UserCircle,
   Users,
+  X,
 } from "lucide-react";
+import { GlobalSearch } from "@/components/private/global-search";
+import { NavigationProgress } from "@/components/private/navigation-progress";
 import {
   NotificationsBell,
   type NotificationItem,
 } from "@/components/private/notifications-bell";
+import { ThemeToggle } from "@/components/private/theme-toggle";
 import { Spinner } from "@/components/ui/loading";
 import { cn } from "@/lib/utils";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -79,6 +84,7 @@ export function WorkspaceShell({
   const pathname = usePathname();
   const router = useRouter();
   const [collapsed, setCollapsed] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [signingOut, setSigningOut] = React.useState(false);
 
   React.useEffect(() => {
@@ -86,9 +92,13 @@ export function WorkspaceShell({
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "1") setCollapsed(true);
     } catch {
-      // ignore storage errors
+      return;
     }
   }, []);
+
+  React.useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const toggleCollapsed = () => {
     setCollapsed((prev) => {
@@ -96,7 +106,7 @@ export function WorkspaceShell({
       try {
         window.localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
       } catch {
-        // ignore storage errors
+        return next;
       }
       return next;
     });
@@ -142,184 +152,247 @@ export function WorkspaceShell({
       const supabase = createSupabaseBrowserClient();
       await supabase.auth.signOut();
     } catch {
-      // ignore sign-out errors
+      return;
     } finally {
       router.push("/connexion");
       router.refresh();
     }
   }
 
-  return (
-    <div className="flex min-h-screen bg-surface text-foreground">
-      <aside
-        className={cn(
-          "sticky top-0 hidden h-screen shrink-0 transition-[width] duration-200 ease-out lg:block",
-          collapsed ? "w-[72px]" : "w-[248px]"
-        )}
-      >
-        <div className="flex h-full flex-col border-r border-white/10 bg-navy-950 text-white">
-          <div
-            className={cn(
-              "flex h-16 shrink-0 items-center border-b border-white/10",
-              collapsed ? "justify-center px-2" : "justify-between px-4"
-            )}
+  function renderSidebarContent(isCollapsed: boolean, onNavigate?: () => void) {
+    return (
+      <div className="flex h-full flex-col border-r border-white/10 bg-navy-950 text-white">
+        <div
+          className={cn(
+            "flex h-16 shrink-0 items-center border-b border-white/10",
+            isCollapsed ? "justify-center px-2" : "justify-between px-4"
+          )}
+        >
+          <Link
+            href={homeHref}
+            onClick={onNavigate}
+            title={isCollapsed ? `KMA Légal — ${roleBadge}` : undefined}
+            className="flex min-w-0 items-center gap-2.5"
           >
-            <Link
-              href={homeHref}
-              title={collapsed ? `KMA Légal — ${roleBadge}` : undefined}
-              className="flex min-w-0 items-center gap-2.5"
+            <span
+              aria-hidden="true"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-gold-300"
             >
-              <span
-                aria-hidden="true"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-gold-300"
-              >
-                <Scale className="h-4.5 w-4.5" strokeWidth={1.8} />
-              </span>
-              {!collapsed && (
-                <div className="min-w-0">
-                  <p className="truncate font-display text-[0.84rem] font-bold uppercase tracking-[0.06em] text-white">
-                    KMA Légal
-                  </p>
-                  <p className="truncate text-[0.62rem] font-medium uppercase tracking-[0.12em] text-gold-300">
-                    {roleBadge}
-                  </p>
-                </div>
-              )}
-            </Link>
-          </div>
+              <Scale className="h-4.5 w-4.5" strokeWidth={1.8} />
+            </span>
+            {!isCollapsed && (
+              <div className="min-w-0">
+                <p className="truncate font-display text-[0.86rem] font-bold uppercase tracking-[0.06em] text-white">
+                  KMA Légal
+                </p>
+                <p className="truncate text-[0.62rem] font-medium uppercase tracking-[0.12em] text-gold-300">
+                  {roleBadge}
+                </p>
+              </div>
+            )}
+          </Link>
+          {onNavigate && (
+            <button
+              type="button"
+              onClick={onNavigate}
+              aria-label="Fermer le menu"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 hover:text-white lg:hidden"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
 
-          <nav
-            aria-label="Navigation principale"
-            className="scrollbar-hidden flex-1 space-y-4 overflow-y-auto px-2.5 py-3"
-          >
-            {groupedItems.map((group, groupIdx) => (
-              <div key={group.title ?? `group-${groupIdx}`}>
-                {group.title && !collapsed && (
-                  <p className="mb-1.5 px-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-slate-400/80">
-                    {group.title}
-                  </p>
-                )}
-                {group.title && collapsed && groupIdx > 0 && (
-                  <div className="mx-3 mb-2 border-t border-white/10" aria-hidden="true" />
-                )}
-                <div className="space-y-0.5">
-                  {group.items.map((item) => {
-                    const Icon = ICON_MAP[item.icon];
-                    const isActive =
-                      item.href === homeHref
-                        ? pathname === homeHref
-                        : pathname === item.href ||
-                          pathname.startsWith(`${item.href}/`);
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        title={collapsed ? item.label : undefined}
-                        aria-label={collapsed ? item.label : undefined}
-                        aria-current={isActive ? "page" : undefined}
+        <nav
+          aria-label="Navigation principale"
+          className="scrollbar-hidden flex-1 space-y-5 overflow-y-auto px-3 py-4"
+        >
+          {groupedItems.map((group, groupIdx) => (
+            <div key={group.title ?? `group-${groupIdx}`}>
+              {group.title && !isCollapsed && (
+                <p className="mb-1.5 px-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-slate-400/75">
+                  {group.title}
+                </p>
+              )}
+              {group.title && isCollapsed && groupIdx > 0 && (
+                <div
+                  className="mx-2 mb-2.5 border-t border-white/10"
+                  aria-hidden="true"
+                />
+              )}
+              <div className="space-y-0.5">
+                {group.items.map((item) => {
+                  const Icon = ICON_MAP[item.icon];
+                  const isActive =
+                    item.href === homeHref
+                      ? pathname === homeHref
+                      : pathname === item.href ||
+                        pathname.startsWith(`${item.href}/`);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={onNavigate}
+                      title={isCollapsed ? item.label : undefined}
+                      aria-label={isCollapsed ? item.label : undefined}
+                      aria-current={isActive ? "page" : undefined}
+                      className={cn(
+                        "group relative flex items-center rounded-lg transition-colors",
+                        isCollapsed
+                          ? "mx-auto h-10 w-10 justify-center"
+                          : "justify-between gap-2.5 px-2.5 py-2.5 text-[0.84rem]",
+                        isActive
+                          ? "bg-white/12 font-semibold text-white"
+                          : "text-slate-300/90 hover:bg-white/7 hover:text-white"
+                      )}
+                    >
+                      {isActive && !isCollapsed && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-1.5 left-0 top-1.5 w-[3px] rounded-r-full bg-gold-300"
+                        />
+                      )}
+                      <span
                         className={cn(
-                          "group relative flex items-center rounded-xl transition-colors",
-                          collapsed
-                            ? "mx-auto h-10 w-10 justify-center"
-                            : "justify-between gap-2.5 px-2.5 py-2 text-[0.84rem]",
-                          isActive
-                            ? "bg-white/12 font-semibold text-white"
-                            : "text-slate-300/90 hover:bg-white/7 hover:text-white"
+                          "flex min-w-0 items-center",
+                          isCollapsed ? "justify-center" : "gap-2.5 pl-1"
                         )}
                       >
-                        {isActive && !collapsed && (
-                          <span
-                            aria-hidden="true"
-                            className="absolute bottom-1.5 left-0 top-1.5 w-[3px] rounded-r-full bg-gold-400"
-                          />
-                        )}
-                        <span
+                        <Icon
                           className={cn(
-                            "flex min-w-0 items-center",
-                            collapsed ? "justify-center" : "gap-2.5 pl-1"
+                            "h-[18px] w-[18px] shrink-0 transition-colors",
+                            isActive
+                              ? "text-gold-300"
+                              : "text-slate-400 group-hover:text-white"
                           )}
-                        >
-                          <Icon
-                            className={cn(
-                              "h-[18px] w-[18px] shrink-0 transition-colors",
-                              isActive
-                                ? "text-gold-300"
-                                : "text-slate-400 group-hover:text-white"
-                            )}
-                            strokeWidth={1.8}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                        {!isCollapsed && (
+                          <span className="truncate">{item.label}</span>
+                        )}
+                      </span>
+
+                      {typeof item.badge === "number" &&
+                        item.badge > 0 &&
+                        (isCollapsed ? (
+                          <span
+                            className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-action-400"
                             aria-hidden="true"
                           />
-                          {!collapsed && <span className="truncate">{item.label}</span>}
-                        </span>
-
-                        {typeof item.badge === "number" && item.badge > 0 &&
-                          (collapsed ? (
-                            <span
-                              className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-action-400"
-                              aria-hidden="true"
-                            />
-                          ) : (
-                            <span className="inline-flex min-w-[1.2rem] items-center justify-center rounded-full bg-action-500 px-1.5 py-0.5 text-[0.62rem] font-bold text-white">
-                              {item.badge > 99 ? "99+" : item.badge}
-                            </span>
-                          ))}
-                      </Link>
-                    );
-                  })}
-                </div>
+                        ) : (
+                          <span className="inline-flex min-w-[1.25rem] items-center justify-center rounded-full bg-action-500 px-1.5 py-0.5 text-[0.62rem] font-bold text-white">
+                            {item.badge > 99 ? "99+" : item.badge}
+                          </span>
+                        ))}
+                    </Link>
+                  );
+                })}
               </div>
-            ))}
-          </nav>
+            </div>
+          ))}
+        </nav>
 
-          <div className="shrink-0 space-y-2 border-t border-white/10 p-2.5">
-            {collapsed ? (
+        <div className="shrink-0 space-y-2 border-t border-white/10 p-3">
+          {isCollapsed ? (
+            <button
+              type="button"
+              onClick={handleSignOut}
+              disabled={signingOut}
+              title="Se déconnecter"
+              aria-label="Se déconnecter"
+              className="mx-auto flex h-9 w-9 items-center justify-center rounded-lg border border-white/12 text-slate-300 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-200 disabled:opacity-60"
+            >
+              {signingOut ? (
+                <Spinner size="xs" />
+              ) : (
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                href="/"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-2 text-[0.72rem] font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Site public</span>
+              </Link>
               <button
                 type="button"
                 onClick={handleSignOut}
                 disabled={signingOut}
-                title="Se déconnecter"
-                aria-label="Se déconnecter"
-                className="mx-auto flex h-9 w-9 items-center justify-center rounded-xl border border-white/12 text-slate-300 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-200 disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-2 text-[0.72rem] font-semibold text-slate-200 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-200 disabled:opacity-60"
               >
-                {signingOut ? <Spinner size="xs" /> : <LogOut className="h-4 w-4" aria-hidden="true" />}
+                {signingOut ? (
+                  <Spinner size="xs" />
+                ) : (
+                  <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                )}
+                <span>{signingOut ? "Sortie…" : "Quitter"}</span>
               </button>
-            ) : (
-              <div className="grid grid-cols-2 gap-1.5">
-                <Link
-                  href="/"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2 py-2 text-[0.72rem] font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Site public</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  disabled={signingOut}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2 py-2 text-[0.72rem] font-semibold text-slate-200 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-200 disabled:opacity-60"
-                >
-                  {signingOut ? (
-                    <Spinner size="xs" />
-                  ) : (
-                    <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  )}
-                  <span>{signingOut ? "Sortie…" : "Quitter"}</span>
-                </button>
-              </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
+      </div>
+    );
+  }
+
+  const showMobileDrawer = false;
+
+  return (
+    <div className="flex min-h-screen bg-surface text-foreground">
+      <React.Suspense fallback={null}>
+        <NavigationProgress />
+      </React.Suspense>
+      <aside
+        className={cn(
+          "sticky top-0 hidden h-screen shrink-0 transition-[width] duration-200 ease-out lg:block",
+          collapsed ? "w-[74px]" : "w-[252px]"
+        )}
+      >
+        {renderSidebarContent(collapsed)}
       </aside>
+
+      {showMobileDrawer && mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-50 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navigation"
+        >
+          <button
+            type="button"
+            aria-label="Fermer le menu"
+            className="fixed inset-0 bg-navy-950/55 backdrop-blur-xs"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <aside className="relative z-10 h-full w-[264px] max-w-[85vw] shadow-2xl">
+            {renderSidebarContent(false, () => setMobileMenuOpen(false))}
+          </aside>
+        </div>
+      )}
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="safe-top sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border-subtle bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+            {showMobileDrawer && (
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Ouvrir le menu"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground lg:hidden"
+              >
+                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
+              </button>
+            )}
+
             <button
               type="button"
               onClick={toggleCollapsed}
               title={collapsed ? "Ouvrir le menu latéral" : "Réduire le menu latéral"}
               aria-label={collapsed ? "Ouvrir le menu latéral" : "Réduire le menu latéral"}
-              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground lg:inline-flex"
+              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground lg:inline-flex"
             >
               {collapsed ? (
                 <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
@@ -328,25 +401,26 @@ export function WorkspaceShell({
               )}
             </button>
 
-            <Link href={homeHref} className="flex min-w-0 items-center gap-2.5">
+            <GlobalSearch role={role} />
+
+            <Link
+              href={homeHref}
+              className="flex min-w-0 items-center gap-2 md:hidden"
+            >
               <span
                 aria-hidden="true"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-950 text-gold-300 lg:hidden"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-950 text-gold-300"
               >
                 <Scale className="h-4 w-4" strokeWidth={1.8} />
               </span>
-              <div className="min-w-0">
-                <p className="truncate font-display text-xs font-bold tracking-[0.02em] text-foreground">
-                  KMA Légal
-                </p>
-                <p className="hidden truncate text-[0.7rem] text-muted-soft sm:block">
-                  Barreau du Lualaba · Kolwezi, RDC
-                </p>
-              </div>
+              <span className="truncate font-display text-xs font-bold tracking-[0.02em] text-foreground">
+                KMA Légal
+              </span>
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <ThemeToggle />
             <NotificationsBell
               initialNotifications={notifications}
               initialUnreadCount={unreadNotifications}
@@ -358,20 +432,20 @@ export function WorkspaceShell({
               aria-label={`Profil — ${userName}`}
               aria-current={isProfileActive ? "page" : undefined}
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl border px-2 py-1.5 transition-colors sm:pr-3",
+                "inline-flex items-center gap-2.5 rounded-lg border px-2 py-1.5 transition-colors sm:pr-3",
                 isProfileActive
                   ? "border-action-200 bg-action-100 text-action-600"
                   : "border-border-subtle bg-white text-foreground hover:border-border-strong hover:bg-surface"
               )}
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-action-500 text-[0.65rem] font-bold text-white">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-action-500 text-[0.68rem] font-bold text-white">
                 {initials}
               </span>
               <span className="hidden min-w-0 text-left sm:block">
                 <span className="block max-w-[140px] truncate text-xs font-semibold leading-tight">
                   {userName}
                 </span>
-                <span className="block text-[0.62rem] leading-tight text-muted-soft">
+                <span className="block text-[0.65rem] leading-tight text-muted-soft">
                   {roleSubtitle}
                 </span>
               </span>
@@ -380,16 +454,16 @@ export function WorkspaceShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 pb-24 sm:px-6 sm:py-8 lg:px-8 lg:pb-8">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 overflow-x-clip px-3.5 py-5 pb-24 sm:px-6 sm:py-7 lg:px-8 lg:pb-8">
           {children}
         </main>
       </div>
 
       <nav
         aria-label="Navigation mobile"
-        className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-white/95 backdrop-blur-md lg:hidden"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-[#E4EAF1] bg-white/98 shadow-[0_-4px_20px_rgba(18,33,38,0.06)] backdrop-blur-md lg:hidden"
       >
-        <div className="mx-auto grid h-16 max-w-lg grid-flow-col auto-cols-fr items-stretch px-1">
+        <div className="mx-auto grid h-[64px] max-w-xl grid-flow-col auto-cols-fr items-stretch px-1">
           {(bottomNavItems && bottomNavItems.length > 0
             ? bottomNavItems
             : navItems.slice(0, 4)

@@ -28,9 +28,9 @@ export default async function AgendaPage() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
-        eyebrow="Espace Avocat"
+        eyebrow="Organisation"
         title="Rendez-vous & Agenda"
         description="Gérez vos audiences, rendez-vous clients et échéances."
       />

@@ -11,19 +11,22 @@ export default async function ClientProfilePage() {
   const session = await requireClient();
   const supabase = await createSupabaseServerClient();
 
-  let profile: { phone: string | null; timezone: string } = { phone: null, timezone: session.timezone };
+  let profile: { phone: string | null; timezone: string } = {
+    phone: null,
+    timezone: session.timezone,
+  };
   if (supabase) {
-    const { data } = await supabase.from("profiles").select("phone, timezone").eq("id", session.userId).maybeSingle();
+    const { data } = await supabase
+      .from("profiles")
+      .select("phone, timezone")
+      .eq("id", session.userId)
+      .maybeSingle();
     if (data) profile = data;
   }
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        eyebrow="Compte client"
-        title="Mon profil"
-        description="Consultez et mettez à jour vos coordonnées autorisées et votre mot de passe."
-      />
+      <PageHeader eyebrow="Compte" title="Mon profil" />
       <ProfileSettingsForm
         fullName={session.fullName}
         email={session.email}
@@ -33,7 +36,7 @@ export default async function ClientProfilePage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel title="Sécurité & mot de passe">
           <p className="mb-4 text-xs leading-relaxed text-muted">
-            Pour modifier votre mot de passe, utilisez le formulaire dédié sécurisé.
+            Modifiez votre mot de passe via le formulaire sécurisé.
           </p>
           <Link href="/reinitialiser-mot-de-passe" className="btn-secondary">
             Changer mon mot de passe

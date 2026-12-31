@@ -3,7 +3,13 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { updateProfileAction } from "@/app/espace-avocat/ops-actions";
-import { FeedbackBanner, LoadingButton } from "@/components/private/ui";
+import {
+  FeedbackBanner,
+  LoadingButton,
+  Panel,
+  inputClass,
+  selectClass,
+} from "@/components/private/ui";
 
 export function ProfileSettingsForm({
   fullName,
@@ -17,83 +23,113 @@ export function ProfileSettingsForm({
   timezone: string;
 }) {
   const router = useRouter();
-  const [feedback, setFeedback] = React.useState<{ tone: "success" | "error"; message: string } | null>(null);
+  const [feedback, setFeedback] = React.useState<{
+    tone: "success" | "error";
+    message: string;
+  } | null>(null);
   const [busy, setBusy] = React.useState(false);
 
   return (
-    <form
-      onSubmit={async (e) => {
-        e.preventDefault();
-        setBusy(true);
-        const res = await updateProfileAction(new FormData(e.currentTarget));
-        setBusy(false);
-        setFeedback({ tone: res.ok ? "success" : "error", message: res.message });
-        if (res.ok) router.refresh();
-      }}
-      className="space-y-4 rounded-xl border border-border-subtle bg-white p-5 sm:p-6 shadow-[var(--shadow-card)]"
+    <Panel
+      title="Informations du compte"
+      description="Ces informations identifient votre profil dans l'espace privé."
     >
-      {feedback && <FeedbackBanner tone={feedback.tone} message={feedback.message} />}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label htmlFor="profile-full-name" className="block text-xs font-semibold text-foreground">
-            Nom complet
-          </label>
-          <input
-            id="profile-full-name"
-            name="full_name"
-            defaultValue={fullName}
-            required
-            className="mt-1.5 w-full rounded-md border border-border-strong bg-white px-3 py-2 text-sm text-foreground focus:border-action-500 focus:outline-none"
-          />
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setBusy(true);
+          setFeedback(null);
+          const res = await updateProfileAction(new FormData(e.currentTarget));
+          setBusy(false);
+          setFeedback({
+            tone: res.ok ? "success" : "error",
+            message: res.message,
+          });
+          if (res.ok) router.refresh();
+        }}
+        className="space-y-4"
+      >
+        {feedback && (
+          <FeedbackBanner tone={feedback.tone} message={feedback.message} />
+        )}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="profile-full-name"
+              className="mb-1.5 block text-xs font-semibold text-foreground"
+            >
+              Nom complet
+            </label>
+            <input
+              id="profile-full-name"
+              name="full_name"
+              defaultValue={fullName}
+              required
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="profile-email"
+              className="mb-1.5 block text-xs font-semibold text-foreground"
+            >
+              Email (lecture seule)
+            </label>
+            <input
+              id="profile-email"
+              value={email}
+              readOnly
+              className={`${inputClass} bg-surface text-muted`}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="profile-phone"
+              className="mb-1.5 block text-xs font-semibold text-foreground"
+            >
+              Téléphone
+            </label>
+            <input
+              id="profile-phone"
+              name="phone"
+              defaultValue={phone ?? ""}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="profile-timezone"
+              className="mb-1.5 block text-xs font-semibold text-foreground"
+            >
+              Fuseau horaire
+            </label>
+            <select
+              id="profile-timezone"
+              name="timezone"
+              defaultValue={timezone}
+              className={selectClass}
+            >
+              <option value="Africa/Lubumbashi">
+                Africa/Lubumbashi (CAT / UTC+2)
+              </option>
+              <option value="Africa/Kinshasa">
+                Africa/Kinshasa (WAT / UTC+1)
+              </option>
+              <option value="UTC">UTC</option>
+            </select>
+          </div>
         </div>
-        <div>
-          <label htmlFor="profile-email" className="block text-xs font-semibold text-foreground">
-            Email (lecture seule)
-          </label>
-          <input
-            id="profile-email"
-            value={email}
-            readOnly
-            className="mt-1.5 w-full rounded-md border border-border-subtle bg-surface px-3 py-2 text-sm text-muted"
-          />
-        </div>
-        <div>
-          <label htmlFor="profile-phone" className="block text-xs font-semibold text-foreground">
-            Téléphone
-          </label>
-          <input
-            id="profile-phone"
-            name="phone"
-            defaultValue={phone ?? ""}
-            className="mt-1.5 w-full rounded-md border border-border-strong bg-white px-3 py-2 text-sm text-foreground focus:border-action-500 focus:outline-none"
-          />
-        </div>
-        <div>
-          <label htmlFor="profile-timezone" className="block text-xs font-semibold text-foreground">
-            Fuseau horaire
-          </label>
-          <select
-            id="profile-timezone"
-            name="timezone"
-            defaultValue={timezone}
-            className="mt-1.5 w-full rounded-md border border-border-strong bg-white px-3 py-2 text-sm text-foreground focus:border-action-500 focus:outline-none"
+        <div className="flex justify-end border-t border-border-subtle pt-4">
+          <LoadingButton
+            type="submit"
+            loading={busy}
+            loadingText="Enregistrement…"
+            className="btn-primary"
           >
-            <option value="Africa/Lubumbashi">Africa/Lubumbashi (CAT / UTC+2)</option>
-            <option value="Africa/Kinshasa">Africa/Kinshasa (WAT / UTC+1)</option>
-            <option value="UTC">UTC</option>
-          </select>
+            Enregistrer
+          </LoadingButton>
         </div>
-      </div>
-      <div className="pt-1">
-        <LoadingButton
-          type="submit"
-          loading={busy}
-          loadingText="Enregistrement…"
-          className="btn-primary"
-        >
-          Enregistrer
-        </LoadingButton>
-      </div>
-    </form>
+      </form>
+    </Panel>
   );
 }

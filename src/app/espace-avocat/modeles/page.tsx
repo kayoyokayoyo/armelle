@@ -25,10 +25,11 @@ export default async function ModelesPage() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
+        eyebrow="Cabinet"
         title="Modèles et génération de documents"
-        description="Bibliothèque de modèles, génération assistée, relecture et validation finale par l'avocat avec export PDF/DOCX."
+        description="Bibliothèque de modèles, génération assistée, relecture et validation finale par l'avocat avec export PDF."
       />
       <TemplatesManager templates={templates} generations={generations} cases={cases} />
     </div>

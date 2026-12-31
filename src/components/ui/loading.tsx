@@ -485,7 +485,7 @@ export function AsyncState({
 /* -------------------------------------------------------------------------- */
 
 export function SplashLoader({
-  label = "Chargement en cours...",
+  label = "Chargement en cours…",
 }: {
   label?: string;
 }) {
@@ -493,19 +493,45 @@ export function SplashLoader({
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-xl bg-[#122126] px-6 py-12 text-center text-white"
+      className="flex min-h-[260px] w-full flex-col items-center justify-center rounded-2xl bg-white px-6 py-12 text-center"
     >
-      <div className="relative flex h-20 w-20 items-center justify-center rounded-full border-2 border-white/15">
-        <span
+      <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-[#EDF4FB]">
+        <svg
           aria-hidden="true"
-          className="absolute inset-[-2px] animate-spin rounded-full border-2 border-transparent border-t-[#2E68A6]"
+          viewBox="0 0 96 96"
+          className="absolute inset-0 h-full w-full animate-spin"
+        >
+          <circle
+            cx="48"
+            cy="48"
+            r="44"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            className="text-[#CBD5E1] dark:text-[#2E4859]"
+          />
+          <circle
+            cx="48"
+            cy="48"
+            r="44"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeDasharray="72 205"
+            className="text-[#2E68A6] dark:text-[#60A5FA]"
+          />
+        </svg>
+        <Scale
+          className="relative h-8 w-8 text-[#2E68A6]"
+          strokeWidth={1.8}
+          aria-hidden="true"
         />
-        <Scale className="h-8 w-8 text-white" aria-hidden="true" />
       </div>
-      <p className="font-display mt-5 text-lg font-bold tracking-[0.06em] uppercase text-white">
+      <p className="font-display mt-5 text-lg font-bold tracking-[0.06em] uppercase text-[#18293A]">
         KMA Légal
       </p>
-      <p className="mt-1.5 text-sm text-white/75">{label}</p>
+      <p className="mt-1.5 text-sm font-medium text-[#64748B]">{label}</p>
     </div>
   );
 }

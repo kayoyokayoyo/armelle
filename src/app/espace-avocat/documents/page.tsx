@@ -28,9 +28,9 @@ export default async function DocumentsPage() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
-        eyebrow="Espace Avocat"
+        eyebrow="Cabinet"
         title="Documents"
         description="Bibliothèque privée, réception des pièces clients, validation et partage sécurisé."
       />

@@ -17,14 +17,10 @@ export function AuthShell({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#f4f7fa] lg:grid lg:grid-cols-12">
+    <div className="min-h-screen bg-surface lg:grid lg:grid-cols-12">
       <aside className="relative hidden overflow-hidden bg-navy-950 p-10 text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between xl:p-14">
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(43,108,176,0.34),transparent_55%)]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-400/40 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(46,104,166,0.34),transparent_55%)]"
           aria-hidden="true"
         />
 
@@ -39,12 +35,12 @@ export function AuthShell({
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{SITE_IDENTITY.barAssociation}</span>
           </span>
-          <h2 className="mt-6 font-display text-3xl xl:text-4xl font-bold leading-[1.15] text-white">
+          <h2 className="mt-6 font-display text-3xl font-bold leading-[1.15] text-white xl:text-4xl">
             Votre espace juridique sécurisé et confidentiel.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-slate-300">
             {SITE_IDENTITY.slogan} Suivez vos dossiers, consultez vos documents
-            partagés et échangez directement avec {SITE_IDENTITY.leadLawyer}.
+            partagés et échangez directement avec {SITE_IDENTITY.name}.
           </p>
 
           <div className="mt-8 space-y-3 border-t border-white/10 pt-6 text-xs text-slate-300">
@@ -82,13 +78,13 @@ export function AuthShell({
         </div>
 
         <div className="w-full max-w-[440px]">
-          <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-[0_20px_50px_rgba(15,31,51,0.08)] sm:p-9">
+          <div className="rounded-2xl border border-border-subtle bg-white p-7 shadow-[var(--shadow-elevated)] sm:p-9">
             <div className="mb-7">
-              <p className="eyebrow text-gold-600">{eyebrow}</p>
-              <h1 className="mt-2 font-display text-2xl sm:text-[1.75rem] font-bold tracking-tight text-navy-950">
+              <p className="eyebrow">{eyebrow}</p>
+              <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground sm:text-[1.75rem]">
                 {title}
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 {description}
               </p>
             </div>
@@ -96,14 +92,16 @@ export function AuthShell({
             {children}
 
             {footer && (
-              <div className="mt-6 border-t border-slate-100 pt-5">{footer}</div>
+              <div className="mt-6 border-t border-border-subtle pt-5">
+                {footer}
+              </div>
             )}
           </div>
 
           <div className="mt-6 text-center">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition-colors hover:text-navy-950"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Retour au site public</span>

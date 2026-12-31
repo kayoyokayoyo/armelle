@@ -30,9 +30,9 @@ export default async function ConsultationDetailPage({
   const consultation = data as ConsultationDetailRow;
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
-        eyebrow="Espace Avocat"
+        eyebrow="Gestion"
         title={`Consultation ${consultation.reference_id}`}
         description={`Demande de ${consultation.requester_name} · ${consultation.domain_label}.`}
       />

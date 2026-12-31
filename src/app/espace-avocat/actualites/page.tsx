@@ -22,7 +22,7 @@ export default async function BlogAdminPage() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
         eyebrow="Publication"
         title="Actualités"
@@ -30,7 +30,7 @@ export default async function BlogAdminPage() {
         actions={
           <Link href="/espace-avocat/actualites/nouveau" className="btn-primary">
             <Plus className="h-4 w-4" aria-hidden="true" />
-            Rédiger un article
+            <span>Rédiger un article</span>
           </Link>
         }
       />

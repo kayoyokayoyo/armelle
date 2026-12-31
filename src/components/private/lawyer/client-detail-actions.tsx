@@ -2,14 +2,42 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Check, Copy, Mail, Pencil, Phone } from "lucide-react";
+import { Check, CheckCircle2, Copy, Mail, MapPin, Pencil, Phone, ShieldAlert } from "lucide-react";
 import {
   inviteClientAction,
   revokeClientInvitationAction,
   setClientAccessStatusAction,
   updateClientAction,
 } from "@/app/espace-avocat/actions";
-import { FeedbackBanner, StatusBadge, formatDateFr } from "@/components/private/ui";
+import {
+  FeedbackBanner,
+  LoadingButton,
+  Panel,
+  StatusBadge,
+  formatDateFr,
+  inputClass,
+  textareaClass,
+} from "@/components/private/ui";
+
+const PORTAL_STATUS_META: Record<
+  string,
+  { label: string; tone: "success" | "warning" | "error" | "neutral" }
+> = {
+  active: { label: "Actif", tone: "success" },
+  invited: { label: "Invité", tone: "warning" },
+  suspended: { label: "Suspendu", tone: "error" },
+  revoked: { label: "Révoqué", tone: "error" },
+};
+
+const INVITATION_STATUS_META: Record<
+  string,
+  { label: string; tone: "success" | "warning" | "neutral" }
+> = {
+  accepted: { label: "Acceptée", tone: "success" },
+  pending: { label: "En attente", tone: "warning" },
+  expired: { label: "Expirée", tone: "neutral" },
+  revoked: { label: "Révoquée", tone: "neutral" },
+};
 
 export function ClientDetailActions({
   client,
@@ -41,6 +69,17 @@ export function ClientDetailActions({
   const [inviteEmail, setInviteEmail] = React.useState(client.email ?? "");
   const [activationUrl, setActivationUrl] = React.useState<string | null>(null);
   const [copiedLink, setCopiedLink] = React.useState(false);
+  const [feedback, setFeedback] = React.useState<{
+    tone: "success" | "error";
+    message: string;
+  } | null>(null);
+  const [busy, setBusy] = React.useState(false);
+
+  const isActiveAccount = client.portal_status === "active";
+  const portalMeta = PORTAL_STATUS_META[client.portal_status ?? ""] ?? {
+    label: "Sans compte",
+    tone: "neutral" as const,
+  };
 
   async function handleCopyActivationUrl() {
     if (!activationUrl) return;
@@ -75,11 +114,6 @@ export function ClientDetailActions({
       window.setTimeout(() => setCopiedLink(false), 2000);
     }
   }
-  const [feedback, setFeedback] = React.useState<{
-    tone: "success" | "error";
-    message: string;
-  } | null>(null);
-  const [busy, setBusy] = React.useState(false);
 
   async function handleUpdate(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -125,115 +159,134 @@ export function ClientDetailActions({
     if (res.ok) router.refresh();
   }
 
-  const inputClass =
-    "mt-1 w-full rounded-sm border border-stone-300 bg-ivory-50 px-3 py-2 text-sm text-navy-950 focus:border-gold-500 focus:outline-none";
-
   const fullLocation = [client.address, client.city, client.province]
     .filter(Boolean)
     .join(", ");
 
   return (
     <div className="space-y-6">
-      {feedback && <FeedbackBanner tone={feedback.tone} message={feedback.message} />}
+      {feedback && (
+        <FeedbackBanner tone={feedback.tone} message={feedback.message} />
+      )}
 
-      <div className="rounded border border-stone-200 bg-ivory-50">
-        <div className="flex items-center justify-between gap-3 border-b border-stone-200 px-6 py-4">
-          <h2 className="text-sm font-semibold text-navy-950">
-            Informations de la fiche
-          </h2>
-          {!editing && (
+      <Panel
+        title="Informations de la fiche"
+        action={
+          !editing ? (
             <button
               type="button"
               onClick={() => {
                 setFeedback(null);
                 setEditing(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-stone-300 bg-ivory-50 px-3 py-1.5 text-xs font-semibold text-navy-950 transition-colors hover:border-gold-500 hover:text-gold-600"
+              className="btn-secondary"
             >
-              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+              <Pencil className="h-4 w-4" aria-hidden="true" />
               <span>Modifier</span>
             </button>
-          )}
-        </div>
-
+          ) : undefined
+        }
+      >
         {!editing ? (
-          <dl className="divide-y divide-stone-200 px-6">
-            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                Nom / Raison sociale
-              </dt>
-              <dd className="text-sm font-semibold text-navy-950">
-                {client.display_name}
-              </dd>
-            </div>
-            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                Email
-              </dt>
-              <dd className="text-sm text-navy-950">
-                {client.email ? (
-                  <a
-                    href={`mailto:${client.email}`}
-                    className="inline-flex items-center gap-1.5 font-medium text-gold-600 hover:underline"
-                  >
-                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{client.email}</span>
-                  </a>
-                ) : (
-                  <span className="text-stone-400">Non renseigné</span>
-                )}
-              </dd>
-            </div>
-            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                Téléphone
-              </dt>
-              <dd className="text-sm text-navy-950">
-                {client.phone ? (
-                  <a
-                    href={`tel:${client.phone}`}
-                    className="inline-flex items-center gap-1.5 font-medium hover:text-gold-600"
-                  >
-                    <Phone className="h-3.5 w-3.5 text-stone-400" aria-hidden="true" />
-                    <span>{client.phone}</span>
-                  </a>
-                ) : (
-                  <span className="text-stone-400">Non renseigné</span>
-                )}
-              </dd>
-            </div>
-            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                WhatsApp
-              </dt>
-              <dd className="text-sm text-navy-950">
-                {client.whatsapp || <span className="text-stone-400">Non renseigné</span>}
-              </dd>
-            </div>
-            <div className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-              <dt className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                Localisation
-              </dt>
-              <dd className="text-sm text-navy-950">
-                {fullLocation || <span className="text-stone-400">Non renseignée</span>}
-              </dd>
-            </div>
-            {client.internal_notes && (
-              <div className="py-4">
-                <dt className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                  Notes internes (privées)
+          <div className="space-y-5">
+            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5">
+                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
+                  Nom / Raison sociale
                 </dt>
-                <dd className="mt-2 whitespace-pre-line rounded-sm bg-ivory-100/70 p-3 text-sm leading-relaxed text-stone-700">
-                  {client.internal_notes}
+                <dd className="mt-1 text-sm font-semibold text-[#18293A]">
+                  {client.display_name}
                 </dd>
               </div>
+
+              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5">
+                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
+                  Email
+                </dt>
+                <dd className="mt-1 text-sm">
+                  {client.email ? (
+                    <a
+                      href={`mailto:${client.email}`}
+                      className="inline-flex items-center gap-1.5 font-medium text-[#2E68A6] hover:underline"
+                    >
+                      <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{client.email}</span>
+                    </a>
+                  ) : (
+                    <span className="text-[#8594A6]">Non renseigné</span>
+                  )}
+                </dd>
+              </div>
+
+              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5">
+                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
+                  Téléphone
+                </dt>
+                <dd className="mt-1 text-sm">
+                  {client.phone ? (
+                    <a
+                      href={`tel:${client.phone}`}
+                      className="inline-flex items-center gap-1.5 font-medium text-[#18293A] hover:text-[#2E68A6]"
+                    >
+                      <Phone
+                        className="h-3.5 w-3.5 shrink-0 text-[#64748B]"
+                        aria-hidden="true"
+                      />
+                      <span>{client.phone}</span>
+                    </a>
+                  ) : (
+                    <span className="text-[#8594A6]">Non renseigné</span>
+                  )}
+                </dd>
+              </div>
+
+              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5">
+                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
+                  WhatsApp
+                </dt>
+                <dd className="mt-1 text-sm text-[#18293A]">
+                  {client.whatsapp || (
+                    <span className="text-[#8594A6]">Non renseigné</span>
+                  )}
+                </dd>
+              </div>
+
+              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5 sm:col-span-2">
+                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
+                  Localisation
+                </dt>
+                <dd className="mt-1 flex items-center gap-1.5 text-sm text-[#18293A]">
+                  {fullLocation ? (
+                    <>
+                      <MapPin
+                        className="h-3.5 w-3.5 shrink-0 text-[#64748B]"
+                        aria-hidden="true"
+                      />
+                      <span>{fullLocation}</span>
+                    </>
+                  ) : (
+                    <span className="text-[#8594A6]">Non renseignée</span>
+                  )}
+                </dd>
+              </div>
+            </dl>
+
+            {client.internal_notes && (
+              <div className="rounded-xl border border-[#F2D199] bg-[#FEF7EA]/60 p-4">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#9A5B13]">
+                  Notes internes (privées)
+                </p>
+                <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[#4A5A6B]">
+                  {client.internal_notes}
+                </p>
+              </div>
             )}
-          </dl>
+          </div>
         ) : (
-          <form onSubmit={handleUpdate} className="space-y-4 px-6 py-5">
+          <form onSubmit={handleUpdate} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-navy-900">
+                <label className="mb-1.5 block text-xs font-semibold text-[#18293A]">
                   Nom / Raison sociale
                 </label>
                 <input
@@ -244,7 +297,7 @@ export function ClientDetailActions({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-navy-900">
+                <label className="mb-1.5 block text-xs font-semibold text-[#18293A]">
                   Email
                 </label>
                 <input
@@ -255,7 +308,7 @@ export function ClientDetailActions({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-navy-900">
+                <label className="mb-1.5 block text-xs font-semibold text-[#18293A]">
                   Téléphone
                 </label>
                 <input
@@ -265,7 +318,7 @@ export function ClientDetailActions({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-navy-900">
+                <label className="mb-1.5 block text-xs font-semibold text-[#18293A]">
                   WhatsApp
                 </label>
                 <input
@@ -275,7 +328,7 @@ export function ClientDetailActions({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-navy-900">
+                <label className="mb-1.5 block text-xs font-semibold text-[#18293A]">
                   Ville
                 </label>
                 <input
@@ -285,7 +338,7 @@ export function ClientDetailActions({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-navy-900">
+                <label className="mb-1.5 block text-xs font-semibold text-[#18293A]">
                   Province
                 </label>
                 <input
@@ -296,7 +349,7 @@ export function ClientDetailActions({
               </div>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-[#18293A]">
                 Adresse
               </label>
               <input
@@ -306,187 +359,212 @@ export function ClientDetailActions({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-[#18293A]">
                 Notes internes (invisibles pour le client)
               </label>
               <textarea
                 name="internal_notes"
                 rows={3}
                 defaultValue={client.internal_notes ?? ""}
-                className={inputClass}
+                className={textareaClass}
               />
             </div>
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <button
-                type="submit"
-                disabled={busy}
-                className="rounded-sm bg-navy-950 px-4 py-2 text-xs font-semibold text-ivory-50 transition-colors hover:bg-navy-800 disabled:opacity-60"
-              >
-                {busy ? "Enregistrement…" : "Enregistrer"}
-              </button>
+            <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#E4EAF1] pt-4">
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => setEditing(false)}
-                className="rounded-sm border border-stone-300 bg-ivory-50 px-4 py-2 text-xs font-semibold text-navy-950 transition-colors hover:bg-ivory-100"
+                className="btn-secondary"
               >
                 Annuler
               </button>
+              <LoadingButton
+                type="submit"
+                loading={busy}
+                loadingText="Enregistrement…"
+                className="btn-primary"
+              >
+                Enregistrer
+              </LoadingButton>
             </div>
           </form>
         )}
-      </div>
+      </Panel>
 
-      <div className="space-y-4 rounded border border-stone-200 bg-ivory-50 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-navy-950">
-            Compte portail & invitations
-          </h2>
-          <StatusBadge
-            label={client.portal_status ?? "Sans compte"}
-            tone={
-              client.portal_status === "active"
-                ? "success"
-                : client.portal_status === "invited"
-                  ? "warning"
-                  : client.portal_status === "suspended" ||
-                      client.portal_status === "revoked"
-                    ? "error"
-                    : "neutral"
-            }
-          />
-        </div>
-
-        <form onSubmit={handleInvite} className="flex flex-col gap-2 sm:flex-row">
-          <input
-            type="email"
-            required
-            value={inviteEmail}
-            onChange={(e) => setInviteEmail(e.target.value)}
-            placeholder="Email du client pour l'invitation"
-            className="flex-1 rounded-sm border border-stone-300 bg-ivory-50 px-3 py-2 text-sm focus:border-gold-500 focus:outline-none"
-          />
-          <button
-            type="submit"
-            disabled={busy}
-            className="rounded-sm bg-gold-500 px-4 py-2 text-xs font-semibold text-ivory-50 transition-colors hover:bg-gold-600 disabled:opacity-60"
-          >
-            Envoyer / Renvoyer une invitation
-          </button>
-        </form>
-
-        {activationUrl && (
-          <div className="rounded-sm border border-info-border bg-info-bg p-3.5 text-xs text-navy-950">
-            <p className="font-semibold">
-              Lien d&apos;activation individuel (expire dans 7 jours) :
-            </p>
-            <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-              <input
-                readOnly
-                value={activationUrl}
-                onFocus={(e) => e.target.select()}
-                className="flex-1 rounded-sm border border-stone-300 bg-ivory-50 px-2.5 py-2 font-mono text-xs"
+      <Panel
+        title="Compte portail"
+        action={
+          <StatusBadge label={portalMeta.label} tone={portalMeta.tone} />
+        }
+      >
+        <div className="space-y-4">
+          {isActiveAccount ? (
+            <div className="flex items-start gap-3 rounded-xl border border-[#A7E8CB] bg-[#ECFDF5] px-4 py-3 text-xs text-[#0F7652]">
+              <CheckCircle2
+                className="mt-0.5 h-4 w-4 shrink-0"
+                aria-hidden="true"
               />
-              <button
-                type="button"
-                onClick={handleCopyActivationUrl}
-                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm border border-stone-300 bg-ivory-50 px-3.5 py-2 text-xs font-semibold text-navy-950 transition-colors hover:border-gold-500 hover:text-gold-600"
-              >
-                {copiedLink ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
-                    <span>Copié</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Copier le lien</span>
-                  </>
-                )}
-              </button>
+              <div>
+                <p className="font-semibold">
+                  Le compte client est déjà activé.
+                </p>
+                <p className="mt-0.5 text-[#0F7652]/85">
+                  Aucune nouvelle invitation n&apos;est nécessaire.
+                </p>
+              </div>
             </div>
-          </div>
-        )}
+          ) : (
+            <form
+              onSubmit={handleInvite}
+              className="flex flex-col gap-2.5 sm:flex-row"
+            >
+              <input
+                type="email"
+                required
+                value={inviteEmail}
+                onChange={(e) => setInviteEmail(e.target.value)}
+                placeholder="Email du client pour l'invitation"
+                className={inputClass}
+              />
+              <LoadingButton
+                type="submit"
+                loading={busy}
+                loadingText="Envoi…"
+                className="btn-primary"
+              >
+                {client.portal_status === "invited"
+                  ? "Renvoyer l'invitation"
+                  : "Inviter au portail"}
+              </LoadingButton>
+            </form>
+          )}
 
-        {client.user_id && (
-          <div className="flex flex-wrap gap-2 border-t border-stone-200 pt-3">
-            {client.portal_status !== "active" && (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => handleAccess("active")}
-                className="rounded-sm border border-success-border bg-success-bg px-3 py-1.5 text-xs font-semibold text-success"
-              >
-                Réactiver l&apos;accès
-              </button>
-            )}
-            {client.portal_status !== "suspended" && (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => handleAccess("suspended")}
-                className="rounded-sm border border-warning-border bg-warning-bg px-3 py-1.5 text-xs font-semibold text-warning"
-              >
-                Suspendre l&apos;accès
-              </button>
-            )}
-            {client.portal_status !== "revoked" && (
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => handleAccess("revoked")}
-                className="rounded-sm border border-error-border bg-error-bg px-3 py-1.5 text-xs font-semibold text-error"
-              >
-                Révoquer l&apos;accès
-              </button>
-            )}
-          </div>
-        )}
-
-        {invitations.length > 0 && (
-          <div className="border-t border-stone-200 pt-3">
-            <p className="mb-2 text-xs font-semibold text-stone-600">
-              Historique des invitations
-            </p>
-            <div className="divide-y divide-stone-200 rounded-sm border border-stone-200 bg-ivory-100/50">
-              {invitations.map((inv) => (
-                <div
-                  key={inv.id}
-                  className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs"
+          {activationUrl && !isActiveAccount && (
+            <div className="rounded-xl border border-[#B6D4F0] bg-[#EDF4FB] p-4 text-xs text-[#18293A]">
+              <p className="font-semibold">
+                Lien d&apos;activation individuel (expire dans 7 jours) :
+              </p>
+              <div className="mt-2.5 flex flex-col gap-2 sm:flex-row">
+                <input
+                  readOnly
+                  value={activationUrl}
+                  onFocus={(e) => e.target.select()}
+                  className="h-[42px] flex-1 rounded-md border border-[#CFD9E4] bg-white px-3 font-mono text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={handleCopyActivationUrl}
+                  className="btn-secondary"
                 >
-                  <div>
-                    <span className="font-medium text-navy-950">{inv.email}</span>
-                    <span className="ml-2 text-stone-500">
-                      Expire le {formatDateFr(inv.expires_at)}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <StatusBadge
-                      label={inv.status}
-                      tone={
-                        inv.status === "accepted"
-                          ? "success"
-                          : inv.status === "pending"
-                            ? "warning"
-                            : "neutral"
-                      }
-                    />
-                    {inv.status === "pending" && (
-                      <button
-                        type="button"
-                        onClick={() => handleRevoke(inv.id)}
-                        className="text-xs font-semibold text-error hover:underline"
-                      >
-                        Révoquer
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))}
+                  {copiedLink ? (
+                    <>
+                      <Check
+                        className="h-4 w-4 text-[#0F7652]"
+                        aria-hidden="true"
+                      />
+                      <span>Copié</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" aria-hidden="true" />
+                      <span>Copier</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
-          </div>
-        )}
-      </div>
+          )}
+
+          {client.user_id && (
+            <div className="flex flex-wrap items-center gap-2.5 border-t border-[#E4EAF1] pt-4">
+              {client.portal_status !== "active" && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => handleAccess("active")}
+                  className="btn-secondary"
+                >
+                  Réactiver l&apos;accès
+                </button>
+              )}
+              {client.portal_status !== "suspended" && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => handleAccess("suspended")}
+                  className="btn-secondary"
+                >
+                  <ShieldAlert
+                    className="h-4 w-4 text-[#9A5B13]"
+                    aria-hidden="true"
+                  />
+                  <span>Suspendre l&apos;accès</span>
+                </button>
+              )}
+              {client.portal_status !== "revoked" && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => handleAccess("revoked")}
+                  className="btn-secondary"
+                >
+                  <ShieldAlert
+                    className="h-4 w-4 text-[#B42318]"
+                    aria-hidden="true"
+                  />
+                  <span>Révoquer l&apos;accès</span>
+                </button>
+              )}
+            </div>
+          )}
+
+          {invitations.length > 0 && (
+            <div className="border-t border-[#E4EAF1] pt-4">
+              <p className="mb-2.5 text-xs font-semibold text-[#4A5A6B]">
+                Historique des invitations
+              </p>
+              <div className="divide-y divide-[#E4EAF1] overflow-hidden rounded-xl border border-[#E4EAF1] bg-[#F8FAFC]">
+                {invitations.map((inv) => {
+                  const invMeta = INVITATION_STATUS_META[inv.status] ?? {
+                    label: inv.status,
+                    tone: "neutral" as const,
+                  };
+                  return (
+                    <div
+                      key={inv.id}
+                      className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs"
+                    >
+                      <div className="min-w-0">
+                        <span className="font-medium text-[#18293A]">
+                          {inv.email}
+                        </span>
+                        <span className="ml-2 text-[#64748B]">
+                          Expire le {formatDateFr(inv.expires_at)}
+                        </span>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2.5">
+                        <StatusBadge
+                          label={invMeta.label}
+                          tone={invMeta.tone}
+                        />
+                        {inv.status === "pending" && (
+                          <button
+                            type="button"
+                            onClick={() => handleRevoke(inv.id)}
+                            className="text-xs font-semibold text-[#B42318] hover:underline"
+                          >
+                            Révoquer
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </Panel>
     </div>
   );
 }

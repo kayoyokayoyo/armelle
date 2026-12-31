@@ -25,8 +25,9 @@ export default async function TasksPage() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
+        eyebrow="Organisation"
         title="Tâches et échéances"
         description="Suivi opérationnel des diligences et validation des délais juridiques."
       />

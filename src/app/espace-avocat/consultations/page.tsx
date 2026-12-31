@@ -19,9 +19,9 @@ export default async function ConsultationsPage() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
-        eyebrow="Espace Avocat"
+        eyebrow="Gestion"
         title="Consultations"
         description="Examinez les demandes reçues, précisez les modalités et répondez aux clients."
       />

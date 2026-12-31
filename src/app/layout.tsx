@@ -78,7 +78,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${plusJakarta.variable}`}>
+    <html
+      lang="fr"
+      suppressHydrationWarning
+      className={`${inter.variable} ${plusJakarta.variable}`}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{if(localStorage.getItem("kma-theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();',
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-background text-foreground flex flex-col">
         <a
           href="#main-content"

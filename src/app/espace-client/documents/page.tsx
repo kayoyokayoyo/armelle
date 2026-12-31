@@ -16,7 +16,9 @@ export default async function ClientDocumentsPage() {
     const [dRes, cRes] = await Promise.all([
       supabase
         .from("documents")
-        .select("id, title, source, review_status, created_at, legal_cases(reference)")
+        .select(
+          "id, title, source, review_status, created_at, legal_cases(reference)"
+        )
         .order("created_at", { ascending: false }),
       supabase
         .from("legal_cases")
@@ -29,11 +31,8 @@ export default async function ClientDocumentsPage() {
   }
 
   return (
-    <div>
-      <PageHeader
-        title="Mes documents"
-        description="Consultez les documents partagés par votre avocat et transmettez vos pièces de manière sécurisée."
-      />
+    <div className="space-y-6">
+      <PageHeader eyebrow="Échanges" title="Mes documents" />
       <ClientDocumentsPanel documents={documents} cases={cases} />
     </div>
   );

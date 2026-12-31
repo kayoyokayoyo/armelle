@@ -1,42 +1,27 @@
-import Link from "next/link";
-import { Search, Users } from "lucide-react";
 import { requireLawyer } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import {
-  EmptyBlock,
-  PageHeader,
-  Panel,
-  StatusBadge,
-  formatDateFr,
-} from "@/components/private/ui";
+import { PageHeader } from "@/components/private/ui";
 import { CreateClientForm } from "@/components/private/lawyer/create-client-form";
+import {
+  ClientsListManager,
+  type ClientListRow,
+} from "@/components/private/lawyer/clients-list-manager";
 
 export const metadata = { title: "Clients" };
 
 export default async function ClientsListPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; type?: string }>;
+  searchParams: Promise<{ nouveau?: string }>;
 }) {
   await requireLawyer();
   const params = await searchParams;
-  const q = params.q?.trim() || "";
-  const typeFilter = params.type?.trim() || "";
-
+  const openModal = params.nouveau === "1";
   const supabase = await createSupabaseServerClient();
-  let clients: Array<{
-    id: string;
-    client_code: string;
-    client_type: "individual" | "company";
-    display_name: string;
-    email: string | null;
-    phone: string | null;
-    portal_status: string | null;
-    created_at: string;
-  }> = [];
+  let clients: ClientListRow[] = [];
 
   if (supabase) {
-    let query = supabase
+    const { data } = await supabase
       .from("clients")
       .select(
         "id, client_code, client_type, display_name, email, phone, portal_status, created_at"
@@ -44,137 +29,17 @@ export default async function ClientsListPage({
       .eq("is_archived", false)
       .order("created_at", { ascending: false });
 
-    if (q) {
-      query = query.or(
-        `display_name.ilike.%${q}%,email.ilike.%${q}%,client_code.ilike.%${q}%`
-      );
-    }
-    if (typeFilter === "individual" || typeFilter === "company") {
-      query = query.eq("client_type", typeFilter);
-    }
-
-    const { data } = await query;
-    clients = (data ?? []) as typeof clients;
+    clients = (data ?? []) as ClientListRow[];
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
-        eyebrow="Espace Avocat"
+        eyebrow="Gestion"
         title="Clients"
-        description="Gérez les fiches clients (personnes physiques et morales), les invitations et les accès au portail."
-        actions={<CreateClientForm />}
+        actions={<CreateClientForm defaultOpen={openModal} />}
       />
-
-      <Panel>
-        <form className="mb-5 flex flex-col gap-3 sm:flex-row">
-          <div className="relative flex-1">
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-soft"
-              aria-hidden="true"
-            />
-            <input
-              name="q"
-              defaultValue={q}
-              placeholder="Rechercher par nom, code ou email..."
-              className="h-[42px] w-full rounded-md border border-border-strong bg-white pl-10 pr-4 text-sm text-foreground placeholder:text-muted-soft transition-colors focus:border-action-500 focus:outline-none"
-            />
-          </div>
-          <select
-            name="type"
-            defaultValue={typeFilter}
-            className="h-[42px] rounded-md border border-border-strong bg-white px-3.5 text-sm text-foreground transition-colors focus:border-action-500 focus:outline-none"
-          >
-            <option value="">Tous les types</option>
-            <option value="individual">Personnes physiques</option>
-            <option value="company">Personnes morales</option>
-          </select>
-          <button type="submit" className="btn-primary">
-            Filtrer
-          </button>
-        </form>
-
-        {clients.length === 0 ? (
-          <EmptyBlock
-            icon={<Users className="h-5 w-5" aria-hidden="true" />}
-            title="Aucun client trouvé"
-            description="Créez une fiche client pour gérer ses dossiers et, si nécessaire, lui envoyer une invitation sécurisée."
-          />
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="border-b border-border-subtle bg-surface text-[0.7rem] font-semibold uppercase tracking-wider text-muted-soft">
-                <tr>
-                  <th className="py-3 pl-3 pr-4">Code</th>
-                  <th className="py-3 pr-4">Nom / Raison sociale</th>
-                  <th className="py-3 pr-4">Type</th>
-                  <th className="py-3 pr-4">Contact</th>
-                  <th className="py-3 pr-4">Accès portail</th>
-                  <th className="py-3 pr-3">Créé le</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border-subtle">
-                {clients.map((c) => {
-                  const statusTone =
-                    c.portal_status === "active"
-                      ? "success"
-                      : c.portal_status === "invited"
-                      ? "warning"
-                      : c.portal_status === "suspended" ||
-                        c.portal_status === "revoked"
-                      ? "error"
-                      : "neutral";
-                  const statusLabel =
-                    c.portal_status === "active"
-                      ? "Actif"
-                      : c.portal_status === "invited"
-                      ? "Invité"
-                      : c.portal_status === "suspended"
-                      ? "Suspendu"
-                      : c.portal_status === "revoked"
-                      ? "Révoqué"
-                      : "Sans compte";
-                  return (
-                    <tr
-                      key={c.id}
-                      className="transition-colors hover:bg-surface/70"
-                    >
-                      <td className="py-3.5 pl-3 pr-4 text-xs font-bold text-action-600">
-                        {c.client_code}
-                      </td>
-                      <td className="py-3.5 pr-4">
-                        <Link
-                          href={`/espace-avocat/clients/${c.id}`}
-                          className="font-semibold text-foreground transition-colors hover:text-action-600"
-                        >
-                          {c.display_name}
-                        </Link>
-                      </td>
-                      <td className="py-3.5 pr-4 text-xs text-muted">
-                        {c.client_type === "company"
-                          ? "Personne morale"
-                          : "Personne physique"}
-                      </td>
-                      <td className="py-3.5 pr-4 text-xs text-muted">
-                        <div className="font-medium text-foreground">
-                          {c.email || "—"}
-                        </div>
-                        <div className="text-muted-soft">{c.phone || ""}</div>
-                      </td>
-                      <td className="py-3.5 pr-4">
-                        <StatusBadge label={statusLabel} tone={statusTone} />
-                      </td>
-                      <td className="py-3.5 pr-3 text-xs text-muted-soft">
-                        {formatDateFr(c.created_at)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Panel>
+      <ClientsListManager clients={clients} />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowRight, CheckCircle2, Info } from "lucide-react";
+import { AlertCircle, ArrowUpRight, CheckCircle2, Info } from "lucide-react";
 import { EmptyState } from "@/components/ui/loading";
 import { cn } from "@/lib/utils";
 
@@ -27,20 +27,35 @@ export {
 
 export type Tone = "neutral" | "info" | "warning" | "success" | "error";
 
+export const inputClass =
+  "h-[42px] w-full rounded-md border border-border-strong bg-white px-3.5 text-sm text-foreground placeholder:text-muted-soft transition-colors focus:border-action-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-action-500/15 disabled:bg-surface disabled:text-muted";
+
+export const selectClass =
+  "h-[42px] w-full rounded-md border border-border-strong bg-white px-3.5 text-sm text-foreground transition-colors focus:border-action-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-action-500/15 disabled:bg-surface disabled:text-muted";
+
+export const textareaClass =
+  "w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-soft transition-colors focus:border-action-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-action-500/15 disabled:bg-surface disabled:text-muted";
+
+export const tableHeadClass =
+  "border-b border-[#E4EAF1] bg-[#F8FAFC] text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-[#64748B]";
+
+export const tableRowClass =
+  "border-b border-[#EEF2F6] last:border-b-0 bg-white transition-colors hover:bg-[#F8FAFC]";
+
 const TONE_CLASSES: Record<Tone, string> = {
-  neutral: "bg-slate-100 text-slate-700 border-slate-200",
-  info: "bg-[#eff5fc] text-[#1d5ca0] border-[#c1d8f2]",
-  warning: "bg-[#fdf5ea] text-[#9a5b13] border-[#ebd0ab]",
-  success: "bg-[#eef7f3] text-[#1b6b4b] border-[#b7dccb]",
-  error: "bg-[#fdf0f0] text-[#a12626] border-[#ecc1c1]",
+  neutral: "bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]",
+  info: "bg-[#EDF4FB] text-[#1E5693] border-[#B6D4F0]",
+  warning: "bg-[#FEF7EA] text-[#9A5B13] border-[#F2D199]",
+  success: "bg-[#ECFDF5] text-[#0F7652] border-[#A7E8CB]",
+  error: "bg-[#FEF0F0] text-[#B42318] border-[#F2BFC0]",
 };
 
 const TONE_DOT_CLASSES: Record<Tone, string> = {
-  neutral: "bg-slate-400",
+  neutral: "bg-[#64748B]",
   info: "bg-[#2E68A6]",
-  warning: "bg-[#c27820]",
-  success: "bg-[#1b6b4b]",
-  error: "bg-[#a12626]",
+  warning: "bg-[#C27820]",
+  success: "bg-[#0F7652]",
+  error: "bg-[#B42318]",
 };
 
 export function StatusBadge({
@@ -55,13 +70,13 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.7rem] font-semibold whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[0.7rem] font-semibold whitespace-nowrap",
         TONE_CLASSES[tone],
         className
       )}
     >
       <span
-        className={cn("h-1.5 w-1.5 rounded-full", TONE_DOT_CLASSES[tone])}
+        className={cn("h-1.5 w-1.5 shrink-0 rounded-full", TONE_DOT_CLASSES[tone])}
         aria-hidden="true"
       />
       {label}
@@ -81,24 +96,20 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-5 flex flex-col gap-3.5 sm:mb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
       <div className="min-w-0">
-        {eyebrow && (
-          <p className="mb-1 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gold-600">
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="font-display text-2xl sm:text-[1.85rem] font-bold tracking-tight text-navy-950">
+        {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
+        <h1 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-[1.7rem]">
           {title}
         </h1>
         {description && (
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
             {description}
           </p>
         )}
       </div>
       {actions && (
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:gap-2.5">
           {actions}
         </div>
       )}
@@ -113,6 +124,7 @@ export function Panel({
   children,
   className,
   contentClassName,
+  headerClassName,
 }: {
   title?: string;
   description?: string;
@@ -120,25 +132,33 @@ export function Panel({
   children: React.ReactNode;
   className?: string;
   contentClassName?: string;
+  headerClassName?: string;
 }) {
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_2px_10px_rgba(18,33,38,0.03)]",
+        "overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)]",
         className
       )}
     >
-      {(title || action) && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-[#fbfcfe] px-5 py-4 sm:px-6">
+      {(title || description || action) && (
+        <div
+          className={cn(
+            "flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-white px-5 py-4 sm:px-6",
+            headerClassName
+          )}
+        >
           <div className="min-w-0">
             {title && (
-              <h2 className="text-[0.92rem] font-bold text-navy-950">{title}</h2>
+              <h2 className="font-display text-[0.95rem] font-bold text-foreground">
+                {title}
+              </h2>
             )}
             {description && (
-              <p className="mt-0.5 text-xs text-slate-500">{description}</p>
+              <p className="mt-0.5 text-xs text-muted-soft">{description}</p>
             )}
           </div>
-          {action}
+          {action && <div className="shrink-0">{action}</div>}
         </div>
       )}
       <div className={cn("p-5 sm:p-6", contentClassName)}>{children}</div>
@@ -152,46 +172,169 @@ export function StatCard({
   href,
   icon,
   tone = "default",
+  hint,
 }: {
   label: string;
   value: number | string;
   href: string;
   icon: React.ReactNode;
-  tone?: "default" | "warning" | "error";
+  tone?: "default" | "info" | "warning" | "error" | "success";
+  hint?: string;
 }) {
   const iconWrapper =
     tone === "error"
-      ? "bg-[#fdf0f0] text-[#a12626] border-[#ecc1c1]"
+      ? "bg-[#FEF0F0] text-[#B42318] border-[#F2BFC0]"
       : tone === "warning"
-      ? "bg-[#fdf5ea] text-[#9a5b13] border-[#ebd0ab]"
-      : "bg-blue-50 text-gold-600 border-blue-200/80";
+      ? "bg-[#FEF7EA] text-[#9A5B13] border-[#F2D199]"
+      : tone === "success"
+      ? "bg-[#ECFDF5] text-[#0F7652] border-[#A7E8CB]"
+      : "bg-[#EDF4FB] text-[#2E68A6] border-[#B6D4F0]";
+
+  const hintColor =
+    tone === "error"
+      ? "text-[#B42318]"
+      : tone === "warning"
+      ? "text-[#9A5B13]"
+      : tone === "success"
+      ? "text-[#0F7652]"
+      : "text-[#2E68A6]";
 
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-5 shadow-[0_2px_10px_rgba(18,33,38,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-400/80 hover:shadow-[0_12px_26px_rgba(18,33,38,0.07)]"
+      className="group relative flex flex-col gap-2.5 rounded-2xl border border-border-subtle bg-white p-3.5 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)] sm:flex-row sm:items-center sm:gap-3.5 sm:p-5"
     >
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between sm:contents">
         <span
           className={cn(
-            "inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border transition-colors",
+            "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11",
             iconWrapper
           )}
         >
           {icon}
         </span>
-        <ArrowRight
-          className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-slate-300 transition-all group-hover:translate-x-0.5 group-hover:text-gold-600"
-          aria-hidden="true"
+        <span
+          className={cn(
+            "inline-flex shrink-0 items-center gap-0.5 text-[0.7rem] font-semibold sm:hidden",
+            hint ? hintColor : "text-muted-soft group-hover:text-action-500"
+          )}
+        >
+          {hint && <span>{hint}</span>}
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="font-display text-2xl font-bold leading-none tracking-tight text-foreground sm:text-[1.65rem]">
+            {value}
+          </p>
+          <span
+            className={cn(
+              "hidden shrink-0 items-center gap-0.5 text-[0.7rem] font-semibold sm:inline-flex",
+              hint ? hintColor : "text-muted-soft group-hover:text-action-500"
+            )}
+          >
+            {hint && <span>{hint}</span>}
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+        </div>
+        <p className="mt-1 truncate text-xs font-medium text-muted-soft sm:mt-1.5">
+          {label}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
+export function UnderlineTabs<T extends string>({
+  tabs,
+  activeKey,
+  onChange,
+  className,
+}: {
+  tabs: ReadonlyArray<{ key: T; label: string; count?: number }>;
+  activeKey: T;
+  onChange: (key: T) => void;
+  className?: string;
+}) {
+  return (
+    <div
+      role="tablist"
+      className={cn(
+        "flex items-center gap-5 overflow-x-auto border-b border-border-subtle scrollbar-hidden",
+        className
+      )}
+    >
+      {tabs.map((tab) => {
+        const isActive = tab.key === activeKey;
+        return (
+          <button
+            key={tab.key}
+            role="tab"
+            type="button"
+            aria-selected={isActive}
+            onClick={() => onChange(tab.key)}
+            className={cn(
+              "relative shrink-0 pb-2.5 text-xs font-semibold transition-colors whitespace-nowrap",
+              isActive
+                ? "text-action-500"
+                : "text-muted-soft hover:text-foreground"
+            )}
+          >
+            <span>{tab.label}</span>
+            {typeof tab.count === "number" && (
+              <span
+                className={cn(
+                  "ml-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[0.65rem] font-bold",
+                  isActive
+                    ? "bg-action-100 text-action-600"
+                    : "bg-surface-tint text-muted-soft"
+                )}
+              >
+                {tab.count}
+              </span>
+            )}
+            {isActive && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-action-500"
+              />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function ProgressBar({
+  value,
+  tone = "info",
+}: {
+  value: number;
+  tone?: "info" | "success" | "warning" | "error";
+}) {
+  const clamped = Math.max(0, Math.min(100, Math.round(value)));
+  const fill =
+    tone === "success"
+      ? "bg-success"
+      : tone === "warning"
+      ? "bg-warning"
+      : tone === "error"
+      ? "bg-error"
+      : "bg-action-500";
+  return (
+    <div className="flex items-center gap-2.5">
+      <div className="h-1.5 w-20 overflow-hidden rounded-full bg-surface-tint sm:w-24">
+        <div
+          className={cn("h-full rounded-full transition-all duration-300", fill)}
+          style={{ width: `${clamped}%` }}
         />
       </div>
-      <p className="mt-3 sm:mt-4 font-display text-2xl sm:text-3xl font-bold tracking-tight text-navy-950">
-        {value}
-      </p>
-      <p className="mt-0.5 sm:mt-1 text-[0.72rem] sm:text-xs font-medium leading-snug text-slate-600">
-        {label}
-      </p>
-    </Link>
+      <span className="text-[0.7rem] font-semibold tabular-nums text-muted">
+        {clamped}%
+      </span>
+    </div>
   );
 }
 
@@ -225,10 +368,10 @@ export function FeedbackBanner({
 }) {
   const styles =
     tone === "success"
-      ? "border-[#b7dccb] bg-[#eef7f3] text-[#1b6b4b]"
+      ? "border-success-border bg-success-bg text-success"
       : tone === "error"
-      ? "border-[#ecc1c1] bg-[#fdf0f0] text-[#a12626]"
-      : "border-[#c1d8f2] bg-[#eff5fc] text-[#1d5ca0]";
+      ? "border-error-border bg-error-bg text-error"
+      : "border-info-border bg-info-bg text-action-600";
 
   const Icon =
     tone === "success"
@@ -241,7 +384,7 @@ export function FeedbackBanner({
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium",
+        "flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm font-medium",
         styles
       )}
     >

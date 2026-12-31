@@ -37,9 +37,9 @@ export default async function LawyerMessagingPage() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
-        eyebrow="Espace Avocat"
+        eyebrow="Cabinet"
         title="Messagerie"
         description="Échanges sécurisés avec vos clients, généraux ou rattachés à un dossier."
       />

@@ -9,25 +9,43 @@ import {
   FeedbackBanner,
   LoadingButton,
   SuccessModal,
+  inputClass,
+  selectClass,
+  textareaClass,
 } from "@/components/private/ui";
 
 export function CreateCaseForm({
   clients,
   domains,
   caseTypes,
+  defaultOpen = false,
 }: {
   clients: Array<{ id: string; display_name: string }>;
   domains: Array<{ id: string; name: string }>;
   caseTypes: Array<{ id: string; name: string }>;
+  defaultOpen?: boolean;
 }) {
   const router = useRouter();
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(defaultOpen);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [success, setSuccess] = React.useState<{
     message: string;
     caseId?: string;
   } | null>(null);
+
+  React.useEffect(() => {
+    if (defaultOpen) {
+      setOpen(true);
+    }
+  }, [defaultOpen]);
+
+  function handleClose() {
+    setOpen(false);
+    if (defaultOpen) {
+      router.replace("/espace-avocat/dossiers");
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -43,6 +61,9 @@ export function CreateCaseForm({
     }
     form.reset();
     setOpen(false);
+    if (defaultOpen) {
+      router.replace("/espace-avocat/dossiers");
+    }
     setSuccess({ message: res.message, caseId: res.data?.id });
     router.refresh();
   }
@@ -55,15 +76,15 @@ export function CreateCaseForm({
           setError(null);
           setOpen(true);
         }}
-        className="inline-flex items-center gap-1.5 rounded-xl bg-gold-500 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-gold-600"
+        className="btn-primary"
       >
-        <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+        <Plus className="h-4 w-4" aria-hidden="true" />
         <span>Nouveau dossier</span>
       </button>
 
       <AppModal
         open={open}
-        onClose={() => setOpen(false)}
+        onClose={handleClose}
         title="Ouvrir un nouveau dossier"
         description="Rattachez le dossier à un client et définissez ses paramètres initiaux."
         size="xl"
@@ -77,14 +98,10 @@ export function CreateCaseForm({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-foreground">
                 Client *
               </label>
-              <select
-                name="client_id"
-                required
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
-              >
+              <select name="client_id" required className={selectClass}>
                 <option value="">Sélectionner un client</option>
                 {clients.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -94,23 +111,16 @@ export function CreateCaseForm({
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-foreground">
                 Intitulé du dossier *
               </label>
-              <input
-                name="title"
-                required
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
-              />
+              <input name="title" required className={inputClass} />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-foreground">
                 Domaine juridique
               </label>
-              <select
-                name="domain_id"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
-              >
+              <select name="domain_id" className={selectClass}>
                 <option value="">Non précisé</option>
                 {domains.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -120,13 +130,10 @@ export function CreateCaseForm({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-foreground">
                 Type de prestation
               </label>
-              <select
-                name="case_type_id"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
-              >
+              <select name="case_type_id" className={selectClass}>
                 <option value="">Non précisé</option>
                 {caseTypes.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -136,31 +143,25 @@ export function CreateCaseForm({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-foreground">
                 Juridiction
               </label>
-              <input
-                name="jurisdiction"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
-              />
+              <input name="jurisdiction" className={inputClass} />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-foreground">
                 Numéro de rôle
               </label>
-              <input
-                name="role_number"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
-              />
+              <input name="role_number" className={inputClass} />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-foreground">
                 Priorité
               </label>
               <select
                 name="priority"
                 defaultValue="normal"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
+                className={selectClass}
               >
                 <option value="low">Faible</option>
                 <option value="normal">Normale</option>
@@ -169,58 +170,51 @@ export function CreateCaseForm({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-navy-900">
+              <label className="mb-1.5 block text-xs font-semibold text-foreground">
                 Prochaine action
               </label>
-              <input
-                name="next_action"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
-              />
+              <input name="next_action" className={inputClass} />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-navy-900">
+            <label className="mb-1.5 block text-xs font-semibold text-foreground">
               Description interne
             </label>
-            <textarea
-              name="description"
-              rows={3}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
-            />
+            <textarea name="description" rows={3} className={textareaClass} />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-navy-900">
+            <label className="mb-1.5 block text-xs font-semibold text-foreground">
               Résumé visible par le client
             </label>
             <textarea
               name="client_summary"
               rows={2}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/15"
+              className={textareaClass}
             />
           </div>
-          <label className="flex items-center gap-2.5 text-xs text-slate-700">
+          <label className="flex items-center gap-2.5 text-xs text-muted">
             <input
               type="checkbox"
               name="is_visible_to_client"
               defaultChecked
-              className="rounded border-slate-300"
+              className="h-4 w-4 rounded border-border-strong text-action-500 focus:ring-action-500"
             />
-            Rendre ce dossier visible dans l&apos;espace client (uniquement les
-            informations autorisées)
+            Rendre ce dossier visible dans l&apos;espace client (informations
+            autorisées uniquement)
           </label>
-          <div className="flex justify-end gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex justify-end gap-2.5 border-t border-border-subtle pt-4">
             <button
               type="button"
-              onClick={() => setOpen(false)}
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-navy-950 hover:bg-slate-50"
+              onClick={handleClose}
+              className="btn-secondary"
             >
               Annuler
             </button>
             <LoadingButton
               type="submit"
-              size="sm"
               loading={loading}
-              loadingText="Création..."
+              loadingText="Création…"
+              className="btn-primary"
             >
               Créer le dossier
             </LoadingButton>

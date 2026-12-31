@@ -491,3 +491,199 @@
   }
 }
 
+/* =====================================================================
+   MODE SOMBRE — KMA LÉGAL (Espaces privés & surfaces unifiées)
+   ===================================================================== */
+.dark {
+  color-scheme: dark;
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.32);
+  --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 16px 38px rgba(0, 0, 0, 0.48);
+}
+
+.dark,
+.dark body,
+.dark .bg-background {
+  background-color: #0D171C !important;
+  color: #EAF0F6 !important;
+}
+
+.dark .bg-surface {
+  background-color: #0D171C !important;
+}
+
+.dark .bg-surface-tint {
+  background-color: #1D303C !important;
+}
+
+.dark .bg-surface-elevated,
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/98 {
+  background-color: #15232B !important;
+}
+
+.dark .bg-\[\#F8FAFC\],
+.dark .bg-\[\#F4F7FA\],
+.dark .bg-\[\#F8FAFC\]\/60 {
+  background-color: #111E25 !important;
+}
+
+.dark .bg-\[\#F1F5F9\] {
+  background-color: #1D303C !important;
+}
+
+.dark .bg-action-100,
+.dark .bg-info-bg,
+.dark .bg-\[\#EDF4FB\],
+.dark .bg-\[\#EDF4FB\]\/50,
+.dark .bg-\[\#EDF4FB\]\/80 {
+  background-color: rgba(46, 104, 166, 0.24) !important;
+}
+
+.dark .bg-success-bg,
+.dark .bg-\[\#ECFDF5\] {
+  background-color: rgba(15, 118, 82, 0.24) !important;
+}
+
+.dark .bg-warning-bg,
+.dark .bg-\[\#FEF7EA\],
+.dark .bg-\[\#FEF7EA\]\/60 {
+  background-color: rgba(154, 91, 19, 0.24) !important;
+}
+
+.dark .bg-error-bg,
+.dark .bg-\[\#FEF0F0\],
+.dark .bg-\[\#FEF0F0\]\/55 {
+  background-color: rgba(180, 35, 24, 0.24) !important;
+}
+
+.dark .border-border-subtle,
+.dark .border-\[\#E4EAF1\],
+.dark .border-\[\#EEF2F6\],
+.dark .divide-border-subtle > :not(:first-child),
+.dark .divide-\[\#EEF2F6\] > :not(:first-child),
+.dark .divide-\[\#E4EAF1\] > :not(:first-child) {
+  border-color: #223644 !important;
+}
+
+.dark .border-border-strong,
+.dark .border-\[\#CFD9E4\] {
+  border-color: #314B5D !important;
+}
+
+.dark .border-action-200,
+.dark .border-info-border,
+.dark .border-\[\#B6D4F0\],
+.dark .border-\[\#C7DDF2\] {
+  border-color: rgba(90, 143, 196, 0.45) !important;
+}
+
+.dark .border-success-border,
+.dark .border-\[\#A7E8CB\] {
+  border-color: rgba(52, 211, 153, 0.42) !important;
+}
+
+.dark .border-warning-border,
+.dark .border-\[\#F2D199\] {
+  border-color: rgba(251, 191, 36, 0.42) !important;
+}
+
+.dark .border-error-border,
+.dark .border-\[\#F2BFC0\] {
+  border-color: rgba(248, 113, 113, 0.42) !important;
+}
+
+.dark .text-foreground,
+.dark .text-navy-950,
+.dark .text-navy-900,
+.dark .text-\[\#18293A\],
+.dark .text-\[\#122126\] {
+  color: #EAF0F6 !important;
+}
+
+.dark .text-muted,
+.dark .text-\[\#4A5A6B\],
+.dark .text-\[\#475569\] {
+  color: #B8C7D6 !important;
+}
+
+.dark .text-muted-soft,
+.dark .text-\[\#64748B\],
+.dark .text-\[\#8594A6\] {
+  color: #8EA3B7 !important;
+}
+
+.dark .text-action-500,
+.dark .text-action-600,
+.dark .text-gold-600,
+.dark .text-\[\#1E5693\],
+.dark .text-\[\#2E68A6\] {
+  color: #7DB2E8 !important;
+}
+
+.dark .text-success,
+.dark .text-\[\#0F7652\] {
+  color: #6EE7B7 !important;
+}
+
+.dark .text-warning,
+.dark .text-\[\#9A5B13\] {
+  color: #FCD34D !important;
+}
+
+.dark .text-error,
+.dark .text-\[\#B42318\] {
+  color: #FCA5A5 !important;
+}
+
+.dark .hover\:bg-surface:hover,
+.dark .hover\:bg-\[\#F8FAFC\]:hover {
+  background-color: #1A2C36 !important;
+}
+
+.dark .hover\:text-foreground:hover {
+  color: #FFFFFF !important;
+}
+
+.dark .hover\:border-border-strong:hover {
+  border-color: #3E5D72 !important;
+}
+
+.dark .btn-secondary {
+  border-color: #314B5D;
+  background-color: #16262F;
+  color: #EAF0F6;
+}
+
+.dark .btn-secondary:hover {
+  background-color: #1E313D;
+  border-color: #5A8FC4;
+  color: #FFFFFF;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  color: #EAF0F6;
+}
+
+.dark select option {
+  background-color: #15232B;
+  color: #EAF0F6;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #73889C;
+}
+
+.dark .skeleton-shimmer {
+  background: linear-gradient(90deg, #16262F 25%, #1E313D 50%, #16262F 75%);
+  background-size: 200% 100%;
+}
+
+.dark * {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
