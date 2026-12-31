@@ -56,23 +56,21 @@ export default async function EspaceAvocatLayout({
 
   const navItems: WorkspaceNavItem[] = [
     { label: "Tableau de bord", href: "/espace-avocat", icon: "dashboard", group: "Principal" },
+    { label: "Clients", href: "/espace-avocat/clients", icon: "clients", group: "Gestion" },
+    { label: "Dossiers", href: "/espace-avocat/dossiers", icon: "cases", group: "Gestion" },
     { label: "Rendez-vous", href: "/espace-avocat/agenda", icon: "agenda", group: "Gestion" },
     { label: "Consultations", href: "/espace-avocat/consultations", icon: "consultations", badge: pendingConsults, group: "Gestion" },
-    { label: "Dossiers", href: "/espace-avocat/dossiers", icon: "cases", group: "Gestion" },
-    { label: "Clients", href: "/espace-avocat/clients", icon: "clients", group: "Gestion" },
     { label: "Documents", href: "/espace-avocat/documents", icon: "documents", badge: pendingDocs, group: "Cabinet" },
-    { label: "Modèles", href: "/espace-avocat/modeles", icon: "templates", group: "Cabinet" },
-    { label: "Tâches", href: "/espace-avocat/taches", icon: "tasks", group: "Cabinet" },
-    { label: "Messagerie", href: "/espace-avocat/messagerie", icon: "messages", group: "Échanges" },
-    { label: "Profil", href: "/espace-avocat/parametres", icon: "profile", group: "Compte" },
+    { label: "Messagerie", href: "/espace-avocat/messagerie", icon: "messages", group: "Cabinet" },
+    { label: "Actualités", href: "/espace-avocat/actualites", icon: "blog", group: "Publication" },
   ];
 
   const bottomNavItems: WorkspaceNavItem[] = [
-    { label: "Rendez-vous", href: "/espace-avocat/agenda", icon: "agenda" },
-    { label: "Consultations", href: "/espace-avocat/consultations", icon: "consultations", badge: pendingConsults },
     { label: "Dossiers", href: "/espace-avocat/dossiers", icon: "cases" },
     { label: "Clients", href: "/espace-avocat/clients", icon: "clients" },
-    { label: "Profil", href: "/espace-avocat/parametres", icon: "profile" },
+    { label: "Consult.", href: "/espace-avocat/consultations", icon: "consultations", badge: pendingConsults },
+    { label: "Rendez-vous", href: "/espace-avocat/agenda", icon: "agenda" },
+    { label: "Actualités", href: "/espace-avocat/actualites", icon: "blog" },
   ];
 
   return (

@@ -21,8 +21,9 @@ export default async function ConsultationsPage() {
   return (
     <div>
       <PageHeader
-        title="Demandes de consultation"
-        description="Examinez les demandes reçues, précisez les modalités et enregistrez votre réponse."
+        eyebrow="Espace Avocat"
+        title="Consultations"
+        description="Examinez les demandes reçues, précisez les modalités et répondez aux clients."
       />
       <ConsultationsManager requests={requests} />
     </div>

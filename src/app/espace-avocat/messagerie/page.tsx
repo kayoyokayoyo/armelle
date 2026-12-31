@@ -39,8 +39,9 @@ export default async function LawyerMessagingPage() {
   return (
     <div>
       <PageHeader
-        title="Messagerie sécurisée"
-        description="Conversations individuelles générales ou rattachées à un dossier (accessible 24h/24 avec accusé de réception automatique)."
+        eyebrow="Espace Avocat"
+        title="Messagerie"
+        description="Échanges sécurisés avec vos clients, généraux ou rattachés à un dossier."
       />
       <MessagingWorkspace
         role="AVOCAT"

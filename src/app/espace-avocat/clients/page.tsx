@@ -70,29 +70,26 @@ export default async function ClientsListPage({
         <form className="mb-5 flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-soft"
               aria-hidden="true"
             />
             <input
               name="q"
               defaultValue={q}
               placeholder="Rechercher par nom, code ou email..."
-              className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-sm text-navy-950 placeholder:text-slate-400 transition-colors focus:border-gold-500 focus:outline-none"
+              className="h-[42px] w-full rounded-md border border-border-strong bg-white pl-10 pr-4 text-sm text-foreground placeholder:text-muted-soft transition-colors focus:border-action-500 focus:outline-none"
             />
           </div>
           <select
             name="type"
             defaultValue={typeFilter}
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy-950 transition-colors focus:border-gold-500 focus:outline-none"
+            className="h-[42px] rounded-md border border-border-strong bg-white px-3.5 text-sm text-foreground transition-colors focus:border-action-500 focus:outline-none"
           >
             <option value="">Tous les types</option>
             <option value="individual">Personnes physiques</option>
             <option value="company">Personnes morales</option>
           </select>
-          <button
-            type="submit"
-            className="rounded-xl bg-navy-950 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-navy-800"
-          >
+          <button type="submit" className="btn-primary">
             Filtrer
           </button>
         </form>
@@ -106,7 +103,7 @@ export default async function ClientsListPage({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-sm">
-              <thead className="border-b border-slate-200 bg-[#f8fafc] text-[0.7rem] font-semibold uppercase tracking-wider text-slate-500">
+              <thead className="border-b border-border-subtle bg-surface text-[0.7rem] font-semibold uppercase tracking-wider text-muted-soft">
                 <tr>
                   <th className="py-3 pl-3 pr-4">Code</th>
                   <th className="py-3 pr-4">Nom / Raison sociale</th>
@@ -116,7 +113,7 @@ export default async function ClientsListPage({
                   <th className="py-3 pr-3">Créé le</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border-subtle">
                 {clients.map((c) => {
                   const statusTone =
                     c.portal_status === "active"
@@ -140,34 +137,34 @@ export default async function ClientsListPage({
                   return (
                     <tr
                       key={c.id}
-                      className="transition-colors hover:bg-[#f4f7fa]/80"
+                      className="transition-colors hover:bg-surface/70"
                     >
-                      <td className="py-3.5 pl-3 pr-4 text-xs font-bold text-gold-600">
+                      <td className="py-3.5 pl-3 pr-4 text-xs font-bold text-action-600">
                         {c.client_code}
                       </td>
                       <td className="py-3.5 pr-4">
                         <Link
                           href={`/espace-avocat/clients/${c.id}`}
-                          className="font-semibold text-navy-950 transition-colors hover:text-gold-600"
+                          className="font-semibold text-foreground transition-colors hover:text-action-600"
                         >
                           {c.display_name}
                         </Link>
                       </td>
-                      <td className="py-3.5 pr-4 text-xs text-slate-600">
+                      <td className="py-3.5 pr-4 text-xs text-muted">
                         {c.client_type === "company"
                           ? "Personne morale"
                           : "Personne physique"}
                       </td>
-                      <td className="py-3.5 pr-4 text-xs text-slate-600">
-                        <div className="font-medium text-navy-950">
+                      <td className="py-3.5 pr-4 text-xs text-muted">
+                        <div className="font-medium text-foreground">
                           {c.email || "—"}
                         </div>
-                        <div className="text-slate-400">{c.phone || ""}</div>
+                        <div className="text-muted-soft">{c.phone || ""}</div>
                       </td>
                       <td className="py-3.5 pr-4">
                         <StatusBadge label={statusLabel} tone={statusTone} />
                       </td>
-                      <td className="py-3.5 pr-3 text-xs text-slate-500">
+                      <td className="py-3.5 pr-3 text-xs text-muted-soft">
                         {formatDateFr(c.created_at)}
                       </td>
                     </tr>

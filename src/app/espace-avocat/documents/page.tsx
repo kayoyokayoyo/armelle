@@ -30,8 +30,9 @@ export default async function DocumentsPage() {
   return (
     <div>
       <PageHeader
-        title="Gestion documentaire"
-        description="Bibliothèque privée, réception des pièces clients, validation, classement et partage explicite révocable."
+        eyebrow="Espace Avocat"
+        title="Documents"
+        description="Bibliothèque privée, réception des pièces clients, validation et partage sécurisé."
       />
       <DocumentsManager documents={documents} clients={clients} cases={cases} />
     </div>

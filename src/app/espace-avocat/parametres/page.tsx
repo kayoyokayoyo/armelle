@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Newspaper } from "lucide-react";
 import { requireLawyer } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { PageHeader, Panel, formatDateFr } from "@/components/private/ui";
 import { ProfileSettingsForm } from "@/components/private/profile-settings-form";
+import { SignOutButton } from "@/components/private/sign-out-button";
 
 export const metadata = { title: "Profil & paramètres" };
 
@@ -28,7 +28,7 @@ export default async function LawyerSettingsPage() {
       <PageHeader
         eyebrow="Compte administrateur"
         title="Profil et paramètres"
-        description="Profil professionnel, préférences de fuseau horaire, sécurité et accès à la rédaction des actualités publiques."
+        description="Gérez vos informations professionnelles, la sécurité du compte et consultez le journal d'audit."
       />
       <ProfileSettingsForm
         fullName={session.fullName}
@@ -46,15 +46,11 @@ export default async function LawyerSettingsPage() {
             Changer mon mot de passe
           </Link>
         </Panel>
-
-        <Panel title="Actualités & publications">
+        <Panel title="Session">
           <p className="mb-4 text-xs leading-relaxed text-muted">
-            Rédigez, modifiez et publiez les actualités juridiques affichées publiquement sur KMA Légal.
+            Fermez votre session administrateur sur cet appareil.
           </p>
-          <Link href="/espace-avocat/actualites" className="btn-primary">
-            <Newspaper className="h-4 w-4" aria-hidden="true" />
-            <span>Gérer les actualités</span>
-          </Link>
+          <SignOutButton />
         </Panel>
       </div>
 

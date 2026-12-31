@@ -49,14 +49,13 @@ export default async function EspaceClientLayout({
     { label: "Mes dossiers", href: "/espace-client/dossiers", icon: "cases", group: "Suivi" },
     { label: "Documents", href: "/espace-client/documents", icon: "documents", group: "Échanges" },
     { label: "Messagerie", href: "/espace-client/messagerie", icon: "messages", group: "Échanges" },
-    { label: "Profil", href: "/espace-client/profil", icon: "profile", group: "Compte" },
   ];
 
   const bottomNavItems: WorkspaceNavItem[] = [
     { label: "Rendez-vous", href: "/espace-client/rendez-vous", icon: "agenda" },
     { label: "Consultation", href: "/espace-client/consultations", icon: "consultations" },
     { label: "Mes dossiers", href: "/espace-client/dossiers", icon: "cases" },
-    { label: "Profil", href: "/espace-client/profil", icon: "profile" },
+    { label: "Messages", href: "/espace-client/messagerie", icon: "messages" },
   ];
 
   return (

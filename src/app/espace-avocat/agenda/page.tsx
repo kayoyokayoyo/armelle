@@ -30,8 +30,9 @@ export default async function AgendaPage() {
   return (
     <div>
       <PageHeader
-        title="Agenda privé"
-        description="Audiences, consultations convenues, rendez-vous et échéances. Détection indicative des chevauchements (aucune réservation publique)."
+        eyebrow="Espace Avocat"
+        title="Rendez-vous & Agenda"
+        description="Gérez vos audiences, rendez-vous clients et échéances."
       />
       <AgendaManager events={events} clients={clients} cases={cases} />
     </div>

@@ -24,8 +24,9 @@ export default async function BlogAdminPage() {
   return (
     <div>
       <PageHeader
-        title="Administration des actualités"
-        description="Les articles publiés alimentent directement la rubrique publique /actualites sans reconstruire le site."
+        eyebrow="Publication"
+        title="Actualités"
+        description="Rédigez, modifiez et publiez les articles affichés sur la rubrique publique."
         actions={
           <Link href="/espace-avocat/actualites/nouveau" className="btn-primary">
             <Plus className="h-4 w-4" aria-hidden="true" />
