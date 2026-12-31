@@ -18,7 +18,6 @@ export function AuthShell({
 }) {
   return (
     <div className="min-h-screen bg-[#f4f7fa] lg:grid lg:grid-cols-12">
-      {/* Panneau institutionnel gauche (bureau) */}
       <aside className="relative hidden overflow-hidden bg-navy-950 p-10 text-white lg:col-span-5 lg:flex lg:flex-col lg:justify-between xl:p-14">
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(43,108,176,0.34),transparent_55%)]"
@@ -75,7 +74,6 @@ export function AuthShell({
         </div>
       </aside>
 
-      {/* Colonne formulaire */}
       <main className="flex min-h-screen flex-col items-center justify-center px-4 py-10 sm:px-6 lg:col-span-7 lg:px-12">
         <div className="mb-7 lg:hidden">
           <Link href="/" className="inline-block">

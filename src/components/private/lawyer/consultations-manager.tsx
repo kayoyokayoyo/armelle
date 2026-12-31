@@ -82,7 +82,6 @@ export function ConsultationsManager({ requests }: { requests: ConsultationRow[]
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      {/* Liste des demandes */}
       <div className="space-y-3 lg:col-span-5">
         <div className="flex flex-wrap items-center gap-1.5">
           {(
@@ -149,11 +148,9 @@ export function ConsultationsManager({ requests }: { requests: ConsultationRow[]
         </div>
       </div>
 
-      {/* Détail et traitement */}
       <div className="lg:col-span-7">
         {selected ? (
           <div className="rounded border border-stone-200 bg-ivory-50">
-            {/* En-tête */}
             <div className="border-b border-stone-200 px-6 py-5">
               {feedback && (
                 <div className="mb-4">
@@ -211,7 +208,6 @@ export function ConsultationsManager({ requests }: { requests: ConsultationRow[]
               </div>
             </div>
 
-            {/* Exposé */}
             <div className="border-b border-stone-200 bg-ivory-100/50 px-6 py-4">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-stone-500">
                 Exposé de la situation
@@ -221,7 +217,6 @@ export function ConsultationsManager({ requests }: { requests: ConsultationRow[]
               </p>
             </div>
 
-            {/* Formulaire de traitement */}
             <div className="space-y-4 px-6 py-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>

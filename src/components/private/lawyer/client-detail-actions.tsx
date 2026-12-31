@@ -136,7 +136,6 @@ export function ClientDetailActions({
     <div className="space-y-6">
       {feedback && <FeedbackBanner tone={feedback.tone} message={feedback.message} />}
 
-      {/* Fiche client (lecture seule par défaut) */}
       <div className="rounded border border-stone-200 bg-ivory-50">
         <div className="flex items-center justify-between gap-3 border-b border-stone-200 px-6 py-4">
           <h2 className="text-sm font-semibold text-navy-950">
@@ -338,7 +337,6 @@ export function ClientDetailActions({
         )}
       </div>
 
-      {/* Compte portail & invitations */}
       <div className="space-y-4 rounded border border-stone-200 bg-ivory-50 p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-navy-950">
