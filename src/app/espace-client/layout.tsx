@@ -1,6 +1,7 @@
 import { requireClient } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { WorkspaceShell, type WorkspaceNavItem } from "@/components/private/workspace-shell";
+import type { NotificationItem } from "@/components/private/notifications-bell";
 
 export const dynamic = "force-dynamic";
 
@@ -21,23 +22,41 @@ export default async function EspaceClientLayout({
   const supabase = await createSupabaseServerClient();
 
   let unreadNotifs = 0;
+  let notifications: NotificationItem[] = [];
+
   if (supabase) {
-    const { count } = await supabase
-      .from("notifications")
-      .select("id", { count: "exact", head: true })
-      .eq("recipient_user_id", session.userId)
-      .eq("is_read", false);
-    unreadNotifs = count ?? 0;
+    const [countRes, listRes] = await Promise.all([
+      supabase
+        .from("notifications")
+        .select("id", { count: "exact", head: true })
+        .eq("recipient_user_id", session.userId)
+        .eq("is_read", false),
+      supabase
+        .from("notifications")
+        .select("id, kind, title, body_safe, link_path, entity_type, is_read, created_at")
+        .eq("recipient_user_id", session.userId)
+        .order("created_at", { ascending: false })
+        .limit(15),
+    ]);
+    unreadNotifs = countRes.count ?? 0;
+    notifications = (listRes.data ?? []) as NotificationItem[];
   }
 
   const navItems: WorkspaceNavItem[] = [
     { label: "Tableau de bord", href: "/espace-client", icon: "dashboard", group: "Principal" },
-    { label: "Dossiers", href: "/espace-client/dossiers", icon: "cases", group: "Suivi" },
-    { label: "Documents", href: "/espace-client/documents", icon: "documents", group: "Suivi" },
-    { label: "Consultations", href: "/espace-client/consultations", icon: "consultations", group: "Suivi" },
-    { label: "Rendez-vous", href: "/espace-client/rendez-vous", icon: "agenda", group: "Échanges" },
+    { label: "Rendez-vous", href: "/espace-client/rendez-vous", icon: "agenda", group: "Suivi" },
+    { label: "Consultation", href: "/espace-client/consultations", icon: "consultations", group: "Suivi" },
+    { label: "Mes dossiers", href: "/espace-client/dossiers", icon: "cases", group: "Suivi" },
+    { label: "Documents", href: "/espace-client/documents", icon: "documents", group: "Échanges" },
     { label: "Messagerie", href: "/espace-client/messagerie", icon: "messages", group: "Échanges" },
     { label: "Profil", href: "/espace-client/profil", icon: "profile", group: "Compte" },
+  ];
+
+  const bottomNavItems: WorkspaceNavItem[] = [
+    { label: "Rendez-vous", href: "/espace-client/rendez-vous", icon: "agenda" },
+    { label: "Consultation", href: "/espace-client/consultations", icon: "consultations" },
+    { label: "Mes dossiers", href: "/espace-client/dossiers", icon: "cases" },
+    { label: "Profil", href: "/espace-client/profil", icon: "profile" },
   ];
 
   return (
@@ -46,7 +65,9 @@ export default async function EspaceClientLayout({
       userName={session.fullName}
       userEmail={session.email}
       unreadNotifications={unreadNotifs}
+      notifications={notifications}
       navItems={navItems}
+      bottomNavItems={bottomNavItems}
     >
       {children}
     </WorkspaceShell>

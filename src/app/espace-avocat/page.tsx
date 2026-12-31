@@ -7,6 +7,7 @@ import {
   FileText,
   FolderKanban,
   MessageSquare,
+  Newspaper,
   Plus,
   Scale,
 } from "lucide-react";
@@ -171,17 +172,24 @@ export default async function LawyerDashboardPage() {
         actions={
           <>
             <Link
-              href="/espace-avocat/clients"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-navy-950 transition-colors hover:border-slate-400 hover:bg-slate-50"
+              href="/espace-avocat/actualites"
+              className="btn-secondary"
             >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <Newspaper className="h-4 w-4" aria-hidden="true" />
+              <span>Actualités</span>
+            </Link>
+            <Link
+              href="/espace-avocat/clients"
+              className="btn-secondary"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Nouveau client</span>
             </Link>
             <Link
               href="/espace-avocat/dossiers"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gold-500 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-gold-600"
+              className="btn-primary"
             >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Nouveau dossier</span>
             </Link>
           </>

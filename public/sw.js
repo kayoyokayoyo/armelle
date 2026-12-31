@@ -1,7 +1,8 @@
-const CACHE_NAME = "kma-legal-static-v2";
+const CACHE_NAME = "kma-legal-static-v3";
 const OFFLINE_URL = "/offline";
 const PRECACHE_URLS = [
   OFFLINE_URL,
+  "/manifest.webmanifest",
   "/icons/icon-192x192.png",
   "/icons/icon-512x512.png",
   "/icons/apple-touch-icon.png",

@@ -25,11 +25,12 @@ export const viewport: Viewport = {
   themeColor: "#122126",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  applicationName: "KMA LEGAL",
+  applicationName: "KMA Légal",
   title: {
     default: `${SITE_IDENTITY.name} — ${SITE_IDENTITY.barAssociation}`,
     template: `%s | ${SITE_IDENTITY.name}`,
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "KMA LEGAL",
+    title: "KMA Légal",
   },
   icons: {
     icon: [

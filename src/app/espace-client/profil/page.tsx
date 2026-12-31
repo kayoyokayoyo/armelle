@@ -19,6 +19,7 @@ export default async function ClientProfilePage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        eyebrow="Compte client"
         title="Mon profil"
         description="Consultez et mettez à jour vos coordonnées autorisées et votre mot de passe."
       />
@@ -29,13 +30,10 @@ export default async function ClientProfilePage() {
         timezone={profile.timezone}
       />
       <Panel title="Sécurité & mot de passe">
-        <p className="text-xs text-slate-600 mb-3">
+        <p className="mb-4 text-xs leading-relaxed text-muted">
           Pour modifier votre mot de passe, utilisez le formulaire dédié sécurisé.
         </p>
-        <Link
-          href="/reinitialiser-mot-de-passe"
-          className="inline-flex rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-navy-950 hover:bg-slate-50"
-        >
+        <Link href="/reinitialiser-mot-de-passe" className="btn-secondary">
           Changer mon mot de passe
         </Link>
       </Panel>

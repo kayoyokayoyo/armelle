@@ -473,3 +473,21 @@
 .scrollbar-hidden::-webkit-scrollbar {
   display: none;
 }
+
+/* Support PWA installée (encoches iOS / barre système Android) */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+

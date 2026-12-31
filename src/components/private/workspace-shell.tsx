@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Bell,
   Calendar,
   CheckSquare,
   ExternalLink,
@@ -24,6 +23,10 @@ import {
   Users,
   X,
 } from "lucide-react";
+import {
+  NotificationsBell,
+  type NotificationItem,
+} from "@/components/private/notifications-bell";
 import { Spinner } from "@/components/ui/loading";
 import { cn } from "@/lib/utils";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -61,14 +64,18 @@ export function WorkspaceShell({
   userName,
   userEmail,
   unreadNotifications = 0,
+  notifications = [],
   navItems,
+  bottomNavItems,
   children,
 }: {
   role: AppRole;
   userName: string;
   userEmail: string;
   unreadNotifications?: number;
+  notifications?: NotificationItem[];
   navItems: WorkspaceNavItem[];
+  bottomNavItems?: WorkspaceNavItem[];
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -171,7 +178,7 @@ export function WorkspaceShell({
         >
           <Link
             href={homeHref}
-            title={isCollapsed ? `KMA Juridique — ${roleBadge}` : undefined}
+            title={isCollapsed ? `KMA Légal — ${roleBadge}` : undefined}
             className="flex items-center gap-2.5 min-w-0"
           >
             <span
@@ -183,7 +190,7 @@ export function WorkspaceShell({
             {!isCollapsed && (
               <div className="min-w-0">
                 <p className="truncate font-display text-[0.84rem] font-bold tracking-[0.06em] uppercase text-white">
-                  KMA Juridique
+                  KMA Légal
                 </p>
                 <p className="truncate text-[0.62rem] font-medium uppercase tracking-[0.12em] text-gold-300">
                   {roleBadge}
@@ -419,38 +426,80 @@ export function WorkspaceShell({
             </button>
 
             <div className="min-w-0">
-              <p className="truncate text-xs font-bold text-navy-950">
-                Me KABILA MUTEKE ARMEL
+              <p className="truncate font-display text-xs font-bold tracking-[0.02em] text-foreground">
+                KMA Légal
               </p>
-              <p className="hidden truncate text-[0.7rem] text-slate-500 sm:block">
+              <p className="hidden truncate text-[0.7rem] text-muted-soft sm:block">
                 Barreau du Lualaba · Kolwezi, RDC
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <span className="hidden max-w-[210px] truncate rounded-full border border-slate-200 bg-[#F4F7FA] px-3 py-1.5 text-xs font-medium text-slate-600 md:inline">
+            <span className="hidden max-w-[210px] truncate rounded-full border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-muted md:inline">
               {userEmail}
             </span>
-            <Link
-              href={messagesHref}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-navy-950"
-              aria-label="Notifications et messages"
-            >
-              <Bell className="h-4 w-4" aria-hidden="true" />
-              {unreadNotifications > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4.5 min-w-[1.125rem] items-center justify-center rounded-full bg-gold-500 px-1 text-[0.62rem] font-bold text-white ring-2 ring-white">
-                  {unreadNotifications > 9 ? "9+" : unreadNotifications}
-                </span>
-              )}
-            </Link>
+            <NotificationsBell
+              initialNotifications={notifications}
+              initialUnreadCount={unreadNotifications}
+              fallbackHref={messagesHref}
+            />
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 pb-24 sm:px-6 sm:py-8 lg:px-8 lg:pb-8">
           {children}
         </main>
       </div>
+
+      {/* Barre de navigation basse mobile / tablette */}
+      <nav
+        aria-label="Navigation mobile"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-white/95 backdrop-blur-md lg:hidden"
+      >
+        <div className="mx-auto grid h-16 max-w-lg grid-flow-col auto-cols-fr items-stretch px-1">
+          {(bottomNavItems && bottomNavItems.length > 0
+            ? bottomNavItems
+            : navItems.slice(0, 4)
+          ).map((item) => {
+            const Icon = ICON_MAP[item.icon];
+            const isActive =
+              item.href === homeHref
+                ? pathname === homeHref
+                : pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "relative flex min-w-0 flex-col items-center justify-center gap-1 px-1 text-[0.65rem] font-medium transition-colors",
+                  isActive
+                    ? "text-action-600 font-semibold"
+                    : "text-muted-soft hover:text-foreground"
+                )}
+              >
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-1/2 h-[2.5px] w-8 -translate-x-1/2 rounded-b-full bg-action-500"
+                  />
+                )}
+                <span className="relative inline-flex items-center justify-center">
+                  <Icon className="h-[19px] w-[19px]" strokeWidth={isActive ? 2.1 : 1.75} aria-hidden="true" />
+                  {typeof item.badge === "number" && item.badge > 0 && (
+                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-action-500 px-1 text-[0.58rem] font-bold text-white ring-2 ring-white">
+                      {item.badge > 9 ? "9+" : item.badge}
+                    </span>
+                  )}
+                </span>
+                <span className="max-w-full truncate">{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }

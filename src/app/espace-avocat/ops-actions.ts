@@ -317,3 +317,40 @@ export async function updateProfileAction(formData: FormData): Promise<ActionRes
   revalidatePath("/espace-client/profil");
   return { ok: true, message: "Profil mis à jour." };
 }
+
+export async function markNotificationReadAction(
+  notificationId: string
+): Promise<ActionResult> {
+  const session = await requireSession();
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { ok: false, message: "Base non configurée." };
+
+  const { error } = await supabase
+    .from("notifications")
+    .update({ is_read: true, read_at: new Date().toISOString() })
+    .eq("id", notificationId)
+    .eq("recipient_user_id", session.userId);
+
+  if (error) return { ok: false, message: error.message };
+  revalidatePath("/espace-client");
+  revalidatePath("/espace-avocat");
+  return { ok: true, message: "Notification marquée comme lue." };
+}
+
+export async function markAllNotificationsReadAction(): Promise<ActionResult> {
+  const session = await requireSession();
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return { ok: false, message: "Base non configurée." };
+
+  const { error } = await supabase
+    .from("notifications")
+    .update({ is_read: true, read_at: new Date().toISOString() })
+    .eq("recipient_user_id", session.userId)
+    .eq("is_read", false);
+
+  if (error) return { ok: false, message: error.message };
+  revalidatePath("/espace-client");
+  revalidatePath("/espace-avocat");
+  return { ok: true, message: "Toutes les notifications ont été marquées comme lues." };
+}
+
