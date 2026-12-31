@@ -1,9 +1,8 @@
 "use client";
 
-import * as React from "react";
-import { useRouter } from "next/navigation";
-import { requestAppointmentChangeAction } from "@/app/espace-client/actions";
-import { FeedbackBanner, StatusBadge, formatDateFr } from "@/components/private/ui";
+import Link from "next/link";
+import { ArrowRight, Calendar } from "lucide-react";
+import { EmptyBlock, Panel, StatusBadge, formatDateFr } from "@/components/private/ui";
 import {
   CONSULTATION_MODE_LABELS,
   EVENT_STATUS_LABELS,
@@ -13,74 +12,65 @@ import {
   type ConsultationMode,
 } from "@/types/private";
 
+export type ClientAppointmentRow = {
+  id: string;
+  title: string;
+  event_type: CalendarEventType;
+  status: CalendarEventStatus;
+  mode: ConsultationMode | null;
+  starts_at: string;
+  ends_at: string;
+  location: string | null;
+  reschedule_requested_by_client: boolean;
+};
+
 export function ClientAppointmentsList({
   events,
 }: {
-  events: Array<{
-    id: string;
-    title: string;
-    event_type: CalendarEventType;
-    status: CalendarEventStatus;
-    mode: ConsultationMode | null;
-    starts_at: string;
-    ends_at: string;
-    location: string | null;
-    reschedule_requested_by_client: boolean;
-  }>;
+  events: ClientAppointmentRow[];
 }) {
-  const router = useRouter();
-  const [feedback, setFeedback] = React.useState<{ tone: "success" | "error"; message: string } | null>(null);
-  const [noteById, setNoteById] = React.useState<Record<string, string>>({});
-
   return (
-    <div className="space-y-4">
-      {feedback && <FeedbackBanner tone={feedback.tone} message={feedback.message} />}
+    <Panel>
       {events.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-xs text-slate-500">
-          Aucun rendez-vous convenu pour le moment.
-        </p>
+        <EmptyBlock
+          icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
+          title="Aucun rendez-vous"
+          description="Vos rendez-vous convenus avec le cabinet apparaîtront ici."
+        />
       ) : (
-        events.map((ev) => (
-          <div key={ev.id} className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="text-sm font-semibold text-navy-950">{ev.title}</p>
-                <p className="text-xs text-slate-500">
+        <div className="divide-y divide-border-subtle">
+          {events.map((ev) => (
+            <Link
+              key={ev.id}
+              href={`/espace-client/rendez-vous/${ev.id}`}
+              className="group flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-foreground transition-colors group-hover:text-action-600">
+                  {ev.title}
+                </p>
+                <p className="mt-0.5 text-xs text-muted-soft">
                   {EVENT_TYPE_LABELS[ev.event_type]} · {formatDateFr(ev.starts_at, true)}
                   {ev.mode ? ` · ${CONSULTATION_MODE_LABELS[ev.mode]}` : ""}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                <StatusBadge label={EVENT_STATUS_LABELS[ev.status]} tone={ev.status === "cancelled" ? "error" : "info"} />
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusBadge
+                  label={EVENT_STATUS_LABELS[ev.status]}
+                  tone={ev.status === "cancelled" ? "error" : "info"}
+                />
                 {ev.reschedule_requested_by_client && (
                   <StatusBadge label="Demande transmise" tone="warning" />
                 )}
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-action-600">
+                  <span>Détails</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
               </div>
-            </div>
-            {ev.status !== "cancelled" && !ev.reschedule_requested_by_client && (
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <input
-                  value={noteById[ev.id] ?? ""}
-                  onChange={(e) => setNoteById((prev) => ({ ...prev, [ev.id]: e.target.value }))}
-                  placeholder="Demander un report ou une annulation (motif)..."
-                  className="flex-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs"
-                />
-                <button
-                  type="button"
-                  onClick={async () => {
-                    const res = await requestAppointmentChangeAction(ev.id, noteById[ev.id] ?? "");
-                    setFeedback({ tone: res.ok ? "success" : "error", message: res.message });
-                    if (res.ok) router.refresh();
-                  }}
-                  className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold text-navy-950 hover:bg-slate-50"
-                >
-                  Demander une modification
-                </button>
-              </div>
-            )}
-          </div>
-        ))
+            </Link>
+          ))}
+        </div>
       )}
-    </div>
+    </Panel>
   );
 }
