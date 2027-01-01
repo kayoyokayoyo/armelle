@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { GlobalSearch } from "@/components/private/global-search";
 import { NavigationProgress } from "@/components/private/navigation-progress";
+import { PresenceProvider } from "@/components/private/presence-context";
 import {
   NotificationsBell,
   type NotificationItem,
@@ -64,6 +65,8 @@ const STORAGE_KEY = "kma-sidebar-collapsed";
 
 export function WorkspaceShell({
   role,
+  userId,
+  clientId,
   userName,
   userEmail,
   unreadNotifications = 0,
@@ -73,6 +76,8 @@ export function WorkspaceShell({
   children,
 }: {
   role: AppRole;
+  userId?: string;
+  clientId?: string | null;
   userName: string;
   userEmail: string;
   unreadNotifications?: number;
@@ -164,8 +169,8 @@ export function WorkspaceShell({
       <div className="flex h-full flex-col border-r border-white/10 bg-navy-950 text-white">
         <div
           className={cn(
-            "flex h-16 shrink-0 items-center border-b border-white/10",
-            isCollapsed ? "justify-center px-2" : "justify-between px-4"
+            "flex h-[68px] shrink-0 items-center border-b border-white/10",
+            isCollapsed ? "justify-center px-2" : "justify-between px-5"
           )}
         >
           <Link
@@ -237,35 +242,29 @@ export function WorkspaceShell({
                       aria-label={isCollapsed ? item.label : undefined}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "group relative flex items-center rounded-lg transition-colors",
+                        "group relative flex items-center rounded-[var(--radius-md)] transition-colors",
                         isCollapsed
                           ? "mx-auto h-10 w-10 justify-center"
-                          : "justify-between gap-2.5 px-2.5 py-2.5 text-[0.84rem]",
+                          : "justify-between gap-2.5 px-3.5 py-2.5 text-xs font-medium",
                         isActive
-                          ? "bg-white/12 font-semibold text-white"
-                          : "text-slate-300/90 hover:bg-white/7 hover:text-white"
+                          ? "bg-action-500/25 font-semibold text-white"
+                          : "text-slate-300/90 hover:bg-white/8 hover:text-white"
                       )}
                     >
-                      {isActive && !isCollapsed && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute bottom-1.5 left-0 top-1.5 w-[3px] rounded-r-full bg-gold-300"
-                        />
-                      )}
                       <span
                         className={cn(
                           "flex min-w-0 items-center",
-                          isCollapsed ? "justify-center" : "gap-2.5 pl-1"
+                          isCollapsed ? "justify-center" : "gap-2.5"
                         )}
                       >
                         <Icon
                           className={cn(
-                            "h-[18px] w-[18px] shrink-0 transition-colors",
+                            "h-4 w-4 shrink-0 transition-colors",
                             isActive
-                              ? "text-gold-300"
+                              ? "text-action-200"
                               : "text-slate-400 group-hover:text-white"
                           )}
-                          strokeWidth={1.8}
+                          strokeWidth={1.85}
                           aria-hidden="true"
                         />
                         {!isCollapsed && (
@@ -313,7 +312,7 @@ export function WorkspaceShell({
             <div className="grid grid-cols-2 gap-2">
               <Link
                 href="/"
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-2 text-[0.72rem] font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-[0.72rem] font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Site public</span>
@@ -322,7 +321,7 @@ export function WorkspaceShell({
                 type="button"
                 onClick={handleSignOut}
                 disabled={signingOut}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-2.5 py-2 text-[0.72rem] font-semibold text-slate-200 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-200 disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-[0.72rem] font-semibold text-slate-200 transition-colors hover:border-red-400/40 hover:bg-red-500/15 hover:text-red-200 disabled:opacity-60 cursor-pointer"
               >
                 {signingOut ? (
                   <Spinner size="xs" />
@@ -341,6 +340,7 @@ export function WorkspaceShell({
   const showMobileDrawer = false;
 
   return (
+    <PresenceProvider userId={userId} clientId={clientId} role={role}>
     <div className="flex min-h-screen bg-surface text-foreground">
       <React.Suspense fallback={null}>
         <NavigationProgress />
@@ -348,7 +348,7 @@ export function WorkspaceShell({
       <aside
         className={cn(
           "sticky top-0 hidden h-screen shrink-0 transition-[width] duration-200 ease-out lg:block",
-          collapsed ? "w-[74px]" : "w-[252px]"
+          collapsed ? "w-[74px]" : "w-64"
         )}
       >
         {renderSidebarContent(collapsed)}
@@ -374,16 +374,16 @@ export function WorkspaceShell({
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="safe-top sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border-subtle bg-white/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="safe-top sticky top-0 z-30 flex h-[60px] items-center justify-between gap-2 border-b border-border-subtle bg-white/95 px-4 backdrop-blur-xl dark:border-[#223644] dark:bg-[#111E25]/95 sm:h-[68px] sm:gap-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
             {showMobileDrawer && (
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Ouvrir le menu"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground lg:hidden"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground lg:hidden"
               >
-                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
+                <Menu className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
 
@@ -392,7 +392,7 @@ export function WorkspaceShell({
               onClick={toggleCollapsed}
               title={collapsed ? "Ouvrir le menu latéral" : "Réduire le menu latéral"}
               aria-label={collapsed ? "Ouvrir le menu latéral" : "Réduire le menu latéral"}
-              className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground lg:inline-flex"
+              className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground dark:border-[#243947] dark:bg-[#16262F] dark:text-[#C4D3E0] lg:inline-flex cursor-pointer"
             >
               {collapsed ? (
                 <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
@@ -401,19 +401,21 @@ export function WorkspaceShell({
               )}
             </button>
 
-            <GlobalSearch role={role} />
+            <div className="hidden min-w-0 flex-1 md:block">
+              <GlobalSearch role={role} />
+            </div>
 
             <Link
               href={homeHref}
-              className="flex min-w-0 items-center gap-2 md:hidden"
+              className="flex min-w-0 items-center gap-2 lg:hidden"
             >
               <span
                 aria-hidden="true"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-950 text-gold-300"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-950 text-action-200 dark:bg-action-500/20 dark:text-[#93C5FD]"
               >
-                <Scale className="h-4 w-4" strokeWidth={1.8} />
+                <Scale className="h-4 w-4" strokeWidth={1.9} />
               </span>
-              <span className="truncate font-display text-xs font-bold tracking-[0.02em] text-foreground">
+              <span className="truncate font-display text-sm font-bold tracking-tight text-foreground dark:text-[#EAF0F6]">
                 KMA Légal
               </span>
             </Link>
@@ -422,6 +424,7 @@ export function WorkspaceShell({
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <ThemeToggle />
             <NotificationsBell
+              userId={userId}
               initialNotifications={notifications}
               initialUnreadCount={unreadNotifications}
               fallbackHref={messagesHref}
@@ -432,20 +435,18 @@ export function WorkspaceShell({
               aria-label={`Profil — ${userName}`}
               aria-current={isProfileActive ? "page" : undefined}
               className={cn(
-                "inline-flex items-center gap-2.5 rounded-lg border px-2 py-1.5 transition-colors sm:pr-3",
-                isProfileActive
-                  ? "border-action-200 bg-action-100 text-action-600"
-                  : "border-border-subtle bg-white text-foreground hover:border-border-strong hover:bg-surface"
+                "inline-flex shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-90 sm:gap-2.5 sm:border sm:border-border-subtle sm:bg-white sm:py-1 sm:pl-1 sm:pr-3.5 sm:dark:border-[#243947] sm:dark:bg-[#16262F]",
+                isProfileActive && "ring-2 ring-action-500/40"
               )}
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-action-500 text-[0.68rem] font-bold text-white">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-action-500 text-[11px] font-bold tracking-wide text-white">
                 {initials}
               </span>
               <span className="hidden min-w-0 text-left sm:block">
-                <span className="block max-w-[140px] truncate text-xs font-semibold leading-tight">
+                <span className="block max-w-[140px] truncate text-xs font-semibold leading-tight text-foreground dark:text-[#EAF0F6]">
                   {userName}
                 </span>
-                <span className="block text-[0.65rem] leading-tight text-muted-soft">
+                <span className="block text-[0.65rem] leading-tight text-muted-soft dark:text-[#8EA3B7]">
                   {roleSubtitle}
                 </span>
               </span>
@@ -454,7 +455,7 @@ export function WorkspaceShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 overflow-x-clip px-3.5 py-5 pb-24 sm:px-6 sm:py-7 lg:px-8 lg:pb-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 overflow-x-clip px-4 py-6 pb-24 sm:px-6 sm:py-8 lg:px-8 lg:pb-10">
           {children}
         </main>
       </div>
@@ -499,7 +500,7 @@ export function WorkspaceShell({
                     aria-hidden="true"
                   />
                   {typeof item.badge === "number" && item.badge > 0 && (
-                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-action-500 px-1 text-[0.58rem] font-bold text-white ring-2 ring-white">
+                    <span className="absolute -right-1.5 -top-1 flex h-3.5 min-w-[0.9rem] items-center justify-center rounded-full bg-action-500 px-1 text-[9px] font-bold leading-none text-white ring-2 ring-white dark:ring-[#15232B]">
                       {item.badge > 9 ? "9+" : item.badge}
                     </span>
                   )}
@@ -511,5 +512,6 @@ export function WorkspaceShell({
         </div>
       </nav>
     </div>
+    </PresenceProvider>
   );
 }

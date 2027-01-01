@@ -12,7 +12,7 @@ Règles absolues :
    - Ardoise sombre `#122126` (footer, barre latérale privée, scrim hero).
    - Texte `#18293A` (titres), `#4A5A6B` (corps), `#64748B` (secondaire), bordure `#E4EAF1`.
    - Duo typographique : **Plus Jakarta Sans** (titres) + **Inter** (textes et UI).
-   - **Règle globale des boutons** : tous les boutons (`btn-primary`, `btn-secondary`, `btn-brand`, `btn-ghost-light`, `btn-gold-outline`) sont gouvernés uniquement par la règle centrale dans `src/app/globals.css` (`--btn-height: 42px`, `--btn-padding-x: 1.25rem`, `--btn-font-size: 0.875rem`, `--btn-radius: 0.375rem`, `white-space: nowrap`). **Interdit de modifier la taille, la hauteur ou le padding d'un bouton individuellement sur une page.**
+   - **Règle globale des boutons (v3.1)** : tous les boutons (`btn-primary`, `btn-secondary`, `btn-brand`, `btn-ghost-light`, `btn-gold-outline`) et primitives (`Button`, `ButtonLink`, `LoadingButton`) sont gouvernés par `src/app/globals.css` et `src/design-system/components/primitives.tsx` (`--btn-radius: 9999px` pill, `--btn-height: 44px`, tailles `sm 38px / md 44px / lg 48px`, `white-space: nowrap`, aucun bouton noir).
 3. **Périmètre métier strict** :
    - Identité officielle : **KMA Légal** (`Conseil • Assistance • Défense`, `Barreau du Lualaba`, `Kolwezi, Lualaba — RDC`, `kabilaarmel@gmail.com`).
    - Ne jamais afficher de nom de personne sur l'interface publique, les titres, les métadonnées ou les images de partage.

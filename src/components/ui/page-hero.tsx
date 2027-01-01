@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { Reveal } from "@/components/ui/reveal";
+import { MEDIA_ASSETS } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 interface PageHeroProps {
@@ -8,6 +10,7 @@ interface PageHeroProps {
   description?: string;
   breadcrumbs?: BreadcrumbItem[];
   tone?: "ivory" | "navy";
+  backgroundImage?: string;
   className?: string;
 }
 
@@ -16,7 +19,8 @@ export function PageHero({
   title,
   description,
   breadcrumbs,
-  tone = "ivory",
+  tone = "navy",
+  backgroundImage = MEDIA_ASSETS.heroArchitecture,
   className,
 }: PageHeroProps) {
   const isDark = tone === "navy";
@@ -24,19 +28,41 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "relative pt-[112px] pb-12 sm:pt-[124px] sm:pb-14 border-b overflow-hidden",
+        "relative overflow-hidden border-b pt-[112px] pb-14 sm:pt-[128px] sm:pb-16",
         isDark
-          ? "bg-navy-950 text-white border-white/10"
-          : "bg-surface text-foreground border-border-subtle",
+          ? "border-white/10 bg-[#122126] text-white"
+          : "border-border-subtle bg-surface text-foreground",
         className
       )}
     >
-      <div className="relative mx-auto max-w-[1140px] px-5 md:px-8 lg:px-6">
+      <Image
+        src={backgroundImage}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className={cn(
+          "object-cover object-center",
+          isDark ? "opacity-30" : "opacity-15"
+        )}
+        aria-hidden="true"
+      />
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0",
+          isDark
+            ? "bg-gradient-to-r from-[#122126]/92 via-[#122126]/82 to-[#122126]/65"
+            : "bg-gradient-to-r from-surface/95 via-surface/88 to-surface/75"
+        )}
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-[1200px] px-5 md:px-8">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <Breadcrumbs
             items={breadcrumbs}
             variant={isDark ? "light" : "dark"}
-            className="mb-6"
+            className="mb-5"
           />
         )}
         <Reveal>
@@ -44,19 +70,19 @@ export function PageHero({
             <p
               className={cn(
                 "eyebrow mb-2.5",
-                isDark ? "text-action-200" : "text-action-500"
+                isDark ? "text-[#A9C7E6]" : "text-action-500"
               )}
             >
               {eyebrow}
             </p>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.14] tracking-[-0.025em]">
+            <h1 className="font-display text-3xl font-bold leading-[1.14] tracking-[-0.025em] sm:text-4xl lg:text-[2.75rem]">
               {title}
             </h1>
             {description && (
               <p
                 className={cn(
                   "mt-4 max-w-2xl text-base leading-relaxed",
-                  isDark ? "text-white/78" : "text-muted"
+                  isDark ? "text-white/80" : "text-muted"
                 )}
               >
                 {description}

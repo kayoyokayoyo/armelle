@@ -2,13 +2,14 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Download, FileText, Share2, Upload } from "lucide-react";
+import { Download, FileText, Plus, Share2, Upload } from "lucide-react";
 import {
   reviewDocumentAction,
   toggleDocumentShareAction,
 } from "@/app/espace-avocat/doc-blog-actions";
 import { DataTableToolbar } from "@/components/private/data-table-toolbar";
 import {
+  AppModal,
   EmptyBlock,
   FeedbackBanner,
   LoadingButton,
@@ -20,6 +21,8 @@ import {
   tableHeadClass,
   tableRowClass,
 } from "@/components/private/ui";
+import { ConfirmModal } from "@/design-system/components/primitives";
+import { playFeedbackSound } from "@/components/private/feedback-sound";
 import {
   DOCUMENT_REVIEW_LABELS,
   type DocumentReviewStatus,
@@ -50,6 +53,13 @@ export function DocumentsManager({
     tone: "success" | "error";
     message: string;
   } | null>(null);
+  const [modalOpen, setModalOpen] = React.useState(false);
+  const [confirmRevoke, setConfirmRevoke] = React.useState<{
+    id: string;
+    clientId: string;
+    title: string;
+  } | null>(null);
+  const [actionBusy, setActionBusy] = React.useState(false);
   const [uploading, setUploading] = React.useState(false);
   const [selectedFileName, setSelectedFileName] = React.useState<string | null>(
     null
@@ -91,86 +101,29 @@ export function DocumentsManager({
     if (json.ok) {
       form.reset();
       setSelectedFileName(null);
+      setModalOpen(false);
       router.refresh();
     }
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {feedback && (
         <FeedbackBanner tone={feedback.tone} message={feedback.message} />
       )}
 
-      <Panel title="Déposer un document">
-        <form onSubmit={handleUpload} className="space-y-4">
-          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-            <input
-              name="title"
-              required
-              placeholder="Titre du document *"
-              className={inputClass}
-            />
-            <select name="client_id" className={selectClass}>
-              <option value="">Sans client</option>
-              {clients.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.display_name}
-                </option>
-              ))}
-            </select>
-            <select name="case_id" className={selectClass}>
-              <option value="">Sans dossier</option>
-              {cases.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.reference} — {c.title}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-[#CFD9E4] bg-[#F8FAFC] px-4 py-3.5 text-sm transition-colors hover:border-[#2E68A6] hover:bg-[#EDF4FB]/50">
-            <span className="flex min-w-0 items-center gap-2.5 text-[#4A5A6B]">
-              <FileText
-                className="h-4.5 w-4.5 shrink-0 text-[#2E68A6]"
-                aria-hidden="true"
-              />
-              <span className="truncate font-medium text-[#18293A]">
-                {selectedFileName ??
-                  "Choisir un fichier (PDF, DOCX, image, TXT)"}
-              </span>
-            </span>
-            <span className="shrink-0 rounded-md border border-[#CFD9E4] bg-white px-3 py-1.5 text-xs font-semibold text-[#18293A]">
-              Parcourir
-            </span>
-            <input
-              name="file"
-              type="file"
-              required
-              accept=".pdf,.docx,.doc,.jpg,.jpeg,.png,.webp,.txt"
-              className="sr-only"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                setSelectedFileName(f ? f.name : null);
-              }}
-            />
-          </label>
-
-          <div className="flex justify-end">
-            <LoadingButton
-              type="submit"
-              loading={uploading}
-              loadingText="Import en cours…"
-              leftIcon={<Upload className="h-4 w-4" aria-hidden="true" />}
-              className="btn-primary"
-            >
-              Importer le document
-            </LoadingButton>
-          </div>
-        </form>
-      </Panel>
-
       <Panel
         title={`Bibliothèque (${documents.length})`}
+        action={
+          <button
+            type="button"
+            onClick={() => setModalOpen(true)}
+            className="btn-primary"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Déposer</span>
+          </button>
+        }
         contentClassName="p-0 sm:p-0"
       >
         <DataTableToolbar
@@ -215,143 +168,355 @@ export function DocumentsManager({
             <EmptyBlock
               icon={<FileText className="h-5 w-5" aria-hidden="true" />}
               title="Aucun document trouvé"
+              action={
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(true)}
+                  className="btn-primary"
+                >
+                  <Upload className="h-4 w-4" aria-hidden="true" />
+                  <span>Déposer un document</span>
+                </button>
+              }
             />
           </div>
         ) : (
-          <div className="overflow-x-auto bg-white">
-            <table className="w-full min-w-[780px] text-left text-sm">
-              <thead className={tableHeadClass}>
-                <tr>
-                  <th className="py-3 pl-5 pr-4 whitespace-nowrap sm:pl-6">
-                    Document
-                  </th>
-                  <th className="py-3 pr-4 whitespace-nowrap">
-                    Client / Dossier
-                  </th>
-                  <th className="py-3 pr-4 whitespace-nowrap">Origine</th>
-                  <th className="py-3 pr-4 whitespace-nowrap">Examen</th>
-                  <th className="py-3 pr-4 whitespace-nowrap">Visibilité</th>
-                  <th className="py-3 pr-5 text-right whitespace-nowrap sm:pr-6">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredDocuments.map((doc) => {
-                  const reviewMeta = DOCUMENT_REVIEW_LABELS[doc.review_status];
-                  return (
-                    <tr key={doc.id} className={tableRowClass}>
-                      <td className="py-3.5 pl-5 pr-4 sm:pl-6">
-                        <p className="font-semibold text-[#18293A]">
+          <>
+            {/* Vue liste mobile épurée */}
+            <div className="divide-y divide-border-subtle md:hidden">
+              {filteredDocuments.map((doc) => {
+                const reviewMeta = DOCUMENT_REVIEW_LABELS[doc.review_status];
+                return (
+                  <div
+                    key={`m-${doc.id}`}
+                    className="flex flex-col gap-2.5 px-4 py-3.5"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-foreground">
                           {doc.title}
                         </p>
-                        <p className="text-[0.72rem] text-[#64748B]">
-                          {formatDateFr(doc.created_at)}
-                        </p>
-                      </td>
-                      <td className="py-3.5 pr-4 text-xs">
-                        <div className="font-medium text-[#18293A]">
+                        <p className="mt-0.5 truncate text-xs text-muted-soft">
                           {doc.clients?.display_name ?? "—"}
-                        </div>
-                        <div className="font-mono text-[#2E68A6]">
-                          {doc.legal_cases?.reference ?? ""}
-                        </div>
-                      </td>
-                      <td className="py-3.5 pr-4 text-xs text-[#4A5A6B] whitespace-nowrap">
-                        {doc.source === "client_submission"
-                          ? "Réception client"
-                          : doc.source === "generated"
-                          ? "Généré"
-                          : "Avocat"}
-                      </td>
-                      <td className="py-3.5 pr-4 whitespace-nowrap">
-                        <StatusBadge
-                          label={reviewMeta.label}
-                          tone={reviewMeta.tone}
-                        />
-                      </td>
-                      <td className="py-3.5 pr-4 whitespace-nowrap">
-                        <StatusBadge
-                          label={
-                            doc.visibility === "shared"
-                              ? "Partagé client"
-                              : "Privé"
-                          }
-                          tone={doc.visibility === "shared" ? "info" : "neutral"}
-                        />
-                      </td>
-                      <td className="py-3.5 pr-5 sm:pr-6">
-                        <div className="flex flex-wrap items-center justify-end gap-2 text-xs">
-                          <a
-                            href={`/api/documents/${doc.id}/download`}
-                            className="inline-flex items-center gap-1 rounded-md border border-[#E4EAF1] bg-white px-2.5 py-1.5 font-semibold text-[#18293A] transition-colors hover:border-[#CFD9E4] hover:bg-[#F8FAFC]"
-                          >
-                            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Télécharger</span>
-                          </a>
-                          {doc.review_status === "pending_review" && (
-                            <>
-                              <button
-                                type="button"
-                                onClick={async () => {
-                                  await reviewDocumentAction(
-                                    doc.id,
-                                    "accepted",
-                                    "Pièce validée."
-                                  );
-                                  router.refresh();
-                                }}
-                                className="rounded-md border border-[#A7E8CB] bg-[#ECFDF5] px-2.5 py-1.5 font-semibold text-[#0F7652] transition-colors hover:opacity-85"
-                              >
-                                Valider
-                              </button>
-                              <button
-                                type="button"
-                                onClick={async () => {
-                                  await reviewDocumentAction(
-                                    doc.id,
-                                    "replacement_requested",
-                                    "Merci de transmettre une version lisible."
-                                  );
-                                  router.refresh();
-                                }}
-                                className="rounded-md border border-[#F2D199] bg-[#FEF7EA] px-2.5 py-1.5 font-semibold text-[#9A5B13] transition-colors hover:opacity-85"
-                              >
-                                Remplacer
-                              </button>
-                            </>
-                          )}
-                          {doc.client_id && (
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                await toggleDocumentShareAction(
-                                  doc.id,
-                                  doc.client_id!,
-                                  doc.visibility !== "shared"
-                                );
-                                router.refresh();
-                              }}
-                              className="inline-flex items-center gap-1 rounded-md border border-[#E4EAF1] bg-white px-2.5 py-1.5 font-semibold text-[#2E68A6] transition-colors hover:border-[#2E68A6] hover:bg-[#EDF4FB]"
+                          {doc.legal_cases?.reference
+                            ? ` · ${doc.legal_cases.reference}`
+                            : ""}{" "}
+                          · {formatDateFr(doc.created_at)}
+                        </p>
+                      </div>
+                      <StatusBadge
+                        label={reviewMeta.label}
+                        tone={reviewMeta.tone}
+                      />
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={`/api/documents/${doc.id}/download`}
+                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-border-subtle bg-white px-3 text-xs font-medium text-foreground hover:bg-surface"
+                      >
+                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Télécharger</span>
+                      </a>
+                      {doc.client_id && (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            if (doc.visibility === "shared") {
+                              setConfirmRevoke({
+                                id: doc.id,
+                                clientId: doc.client_id!,
+                                title: doc.title,
+                              });
+                              return;
+                            }
+                            await toggleDocumentShareAction(
+                              doc.id,
+                              doc.client_id!,
+                              true
+                            );
+                            playFeedbackSound("success");
+                            setFeedback({
+                              tone: "success",
+                              message: "Document partagé avec le client.",
+                            });
+                            router.refresh();
+                          }}
+                          className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-info-border bg-info-bg px-3 text-xs font-medium text-info cursor-pointer"
+                        >
+                          <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>
+                            {doc.visibility === "shared" ? "Révoquer" : "Partager"}
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Vue tableau desktop */}
+            <div className="hidden overflow-x-auto bg-white md:block">
+              <table className="w-full min-w-[780px] text-left text-sm">
+                <thead className={tableHeadClass}>
+                  <tr>
+                    <th className="py-3.5 pl-6 pr-4 whitespace-nowrap">
+                      Document
+                    </th>
+                    <th className="py-3.5 pr-4 whitespace-nowrap">
+                      Client / Dossier
+                    </th>
+                    <th className="py-3.5 pr-4 whitespace-nowrap">Origine</th>
+                    <th className="py-3.5 pr-4 whitespace-nowrap">Examen</th>
+                    <th className="py-3.5 pr-4 whitespace-nowrap">Visibilité</th>
+                    <th className="py-3.5 pr-6 text-right whitespace-nowrap">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredDocuments.map((doc) => {
+                    const reviewMeta = DOCUMENT_REVIEW_LABELS[doc.review_status];
+                    return (
+                      <tr key={doc.id} className={tableRowClass}>
+                        <td className="py-4 pl-6 pr-4">
+                          <p className="font-semibold text-foreground">
+                            {doc.title}
+                          </p>
+                          <p className="text-xs text-muted-soft">
+                            {formatDateFr(doc.created_at)}
+                          </p>
+                        </td>
+                        <td className="py-4 pr-4 text-xs">
+                          <div className="font-medium text-foreground">
+                            {doc.clients?.display_name ?? "—"}
+                          </div>
+                          <div className="font-mono text-action-500">
+                            {doc.legal_cases?.reference ?? ""}
+                          </div>
+                        </td>
+                        <td className="py-4 pr-4 text-xs text-muted whitespace-nowrap">
+                          {doc.source === "client_submission"
+                            ? "Réception client"
+                            : doc.source === "generated"
+                            ? "Généré"
+                            : "Avocat"}
+                        </td>
+                        <td className="py-4 pr-4 whitespace-nowrap">
+                          <StatusBadge
+                            label={reviewMeta.label}
+                            tone={reviewMeta.tone}
+                          />
+                        </td>
+                        <td className="py-4 pr-4 whitespace-nowrap">
+                          <StatusBadge
+                            label={
+                              doc.visibility === "shared"
+                                ? "Partagé client"
+                                : "Privé"
+                            }
+                            tone={doc.visibility === "shared" ? "info" : "neutral"}
+                          />
+                        </td>
+                        <td className="py-4 pr-6">
+                          <div className="flex flex-wrap items-center justify-end gap-2 text-xs">
+                            <a
+                              href={`/api/documents/${doc.id}/download`}
+                              className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-border-subtle bg-white px-3 font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface"
                             >
-                              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>
-                                {doc.visibility === "shared"
-                                  ? "Révoquer"
-                                  : "Partager"}
-                              </span>
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Télécharger</span>
+                            </a>
+                            {doc.review_status === "pending_review" && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    await reviewDocumentAction(
+                                      doc.id,
+                                      "accepted",
+                                      "Pièce validée."
+                                    );
+                                    router.refresh();
+                                  }}
+                                  className="min-h-[34px] rounded-full border border-success-border bg-success-bg px-3 font-medium text-success transition-opacity hover:opacity-85 cursor-pointer"
+                                >
+                                  Valider
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    await reviewDocumentAction(
+                                      doc.id,
+                                      "replacement_requested",
+                                      "Merci de transmettre une version lisible."
+                                    );
+                                    router.refresh();
+                                  }}
+                                  className="min-h-[34px] rounded-full border border-warning-border bg-warning-bg px-3 font-medium text-warning transition-opacity hover:opacity-85 cursor-pointer"
+                                >
+                                  Remplacer
+                                </button>
+                              </>
+                            )}
+                            {doc.client_id && (
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  if (doc.visibility === "shared") {
+                                    setConfirmRevoke({
+                                      id: doc.id,
+                                      clientId: doc.client_id!,
+                                      title: doc.title,
+                                    });
+                                    return;
+                                  }
+                                  await toggleDocumentShareAction(
+                                    doc.id,
+                                    doc.client_id!,
+                                    true
+                                  );
+                                  playFeedbackSound("success");
+                                  setFeedback({
+                                    tone: "success",
+                                    message: "Document partagé avec le client.",
+                                  });
+                                  router.refresh();
+                                }}
+                                className="inline-flex min-h-[34px] items-center gap-1 rounded-full border border-info-border bg-info-bg px-3 font-medium text-info transition-colors hover:opacity-90 cursor-pointer"
+                              >
+                                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>
+                                  {doc.visibility === "shared"
+                                    ? "Révoquer"
+                                    : "Partager"}
+                                </span>
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </Panel>
+
+      <AppModal
+        open={modalOpen}
+        onClose={() => !uploading && setModalOpen(false)}
+        title="Déposer un document"
+        description="Importez une pièce (PDF, DOCX, image ou TXT) et rattachez-la si besoin."
+        size="lg"
+      >
+        <form onSubmit={handleUpload} className="space-y-4">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <input
+              name="title"
+              required
+              placeholder="Titre du document *"
+              className={`${inputClass} sm:col-span-2`}
+            />
+            <select name="client_id" className={selectClass}>
+              <option value="">Sans client</option>
+              {clients.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.display_name}
+                </option>
+              ))}
+            </select>
+            <select name="case_id" className={selectClass}>
+              <option value="">Sans dossier</option>
+              {cases.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.reference} — {c.title}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-[var(--radius-md)] border border-dashed border-border-strong bg-surface/60 px-4 py-3.5 text-sm transition-colors hover:border-action-500 hover:bg-info-bg/50">
+            <span className="flex min-w-0 items-center gap-2.5 text-muted">
+              <FileText
+                className="h-4 w-4 shrink-0 text-action-500"
+                aria-hidden="true"
+              />
+              <span className="truncate font-medium text-foreground">
+                {selectedFileName ??
+                  "Choisir un fichier (PDF, DOCX, image, TXT)"}
+              </span>
+            </span>
+            <span className="shrink-0 rounded-full border border-border-strong bg-white px-3 py-1 text-xs font-medium text-foreground">
+              Parcourir
+            </span>
+            <input
+              name="file"
+              type="file"
+              required
+              accept=".pdf,.docx,.doc,.jpg,.jpeg,.png,.webp,.txt"
+              className="sr-only"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                setSelectedFileName(f ? f.name : null);
+              }}
+            />
+          </label>
+
+          <div className="flex items-center justify-end gap-2.5 border-t border-border-subtle pt-4">
+            <button
+              type="button"
+              onClick={() => setModalOpen(false)}
+              disabled={uploading}
+              className="btn-secondary"
+            >
+              Annuler
+            </button>
+            <LoadingButton
+              type="submit"
+              loading={uploading}
+              loadingText="Import en cours…"
+              leftIcon={<Upload className="h-4 w-4" aria-hidden="true" />}
+              variant="primary"
+            >
+              Importer
+            </LoadingButton>
+          </div>
+        </form>
+      </AppModal>
+
+      <ConfirmModal
+        open={Boolean(confirmRevoke)}
+        onClose={() => !actionBusy && setConfirmRevoke(null)}
+        loading={actionBusy}
+        confirmVariant="danger"
+        confirmLabel="Révoquer le partage"
+        title="Révoquer l'accès à ce document ?"
+        description={
+          confirmRevoke
+            ? `Le client ne pourra plus consulter ni télécharger « ${confirmRevoke.title} ».`
+            : ""
+        }
+        onConfirm={async () => {
+          if (!confirmRevoke) return;
+          setActionBusy(true);
+          await toggleDocumentShareAction(
+            confirmRevoke.id,
+            confirmRevoke.clientId,
+            false
+          );
+          setActionBusy(false);
+          setConfirmRevoke(null);
+          playFeedbackSound("info");
+          setFeedback({
+            tone: "success",
+            message: "Partage révoqué avec succès.",
+          });
+          router.refresh();
+        }}
+      />
     </div>
   );
 }

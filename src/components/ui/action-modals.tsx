@@ -73,21 +73,21 @@ export function AppModal({
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              "relative z-10 flex max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(15,31,51,0.22)]",
+              "relative z-10 flex max-h-[88vh] w-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-white shadow-[var(--shadow-md)]",
               MODAL_SIZES[size],
               className
             )}
           >
             {(title || description) && (
-              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
+              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border-subtle px-6 py-4">
                 <div className="min-w-0">
                   {title && (
-                    <h2 className="font-display text-lg font-bold text-navy-950">
+                    <h2 className="font-display text-lg font-bold text-foreground">
                       {title}
                     </h2>
                   )}
                   {description && (
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-muted">
                       {description}
                     </p>
                   )}
@@ -96,7 +96,7 @@ export function AppModal({
                   type="button"
                   onClick={onClose}
                   aria-label="Fermer"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-navy-950"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-soft transition-colors hover:bg-surface hover:text-foreground cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -148,7 +148,7 @@ export function SuccessModal({
             <button
               type="button"
               onClick={onSecondary}
-              className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-slate-50"
+              className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-border-strong bg-white px-5 text-sm font-medium text-foreground transition-colors hover:border-action-500 hover:bg-surface cursor-pointer"
             >
               {secondaryLabel}
             </button>
@@ -162,7 +162,7 @@ export function SuccessModal({
                 onClose();
               }
             }}
-            className="rounded-xl bg-[#1b6b4b] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#15563c]"
+            className="inline-flex min-h-[40px] items-center justify-center rounded-full bg-success px-6 text-sm font-medium text-white shadow-[var(--shadow-sm)] transition-opacity hover:opacity-90 cursor-pointer"
           >
             {confirmLabel}
           </button>
@@ -210,7 +210,7 @@ export function ConfirmDeleteModal({
           {description}
         </p>
         {itemName && (
-          <p className="mt-3 w-full truncate rounded-xl border border-slate-200 bg-[#f8fafc] px-3.5 py-2 text-xs font-semibold text-navy-950">
+          <p className="mt-3 w-full truncate rounded-[var(--radius-md)] border border-border-subtle bg-surface px-3.5 py-2 text-xs font-semibold text-foreground">
             {itemName}
           </p>
         )}
@@ -219,7 +219,7 @@ export function ConfirmDeleteModal({
             type="button"
             disabled={loading}
             onClick={onClose}
-            className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex min-h-[40px] items-center justify-center rounded-full border border-border-strong bg-white px-5 text-sm font-medium text-foreground transition-colors hover:border-action-500 hover:bg-surface disabled:opacity-50 cursor-pointer"
           >
             {cancelLabel}
           </button>

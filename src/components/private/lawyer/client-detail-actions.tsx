@@ -18,6 +18,8 @@ import {
   inputClass,
   textareaClass,
 } from "@/components/private/ui";
+import { ConfirmModal } from "@/design-system/components/primitives";
+import { playFeedbackSound } from "@/components/private/feedback-sound";
 
 const PORTAL_STATUS_META: Record<
   string,
@@ -74,6 +76,11 @@ export function ClientDetailActions({
     message: string;
   } | null>(null);
   const [busy, setBusy] = React.useState(false);
+  const [confirmAction, setConfirmAction] = React.useState<
+    | { type: "access"; status: "active" | "suspended" | "revoked" }
+    | { type: "revoke_inv"; invId: string; email: string }
+    | null
+  >(null);
 
   const isActiveAccount = client.portal_status === "active";
   const portalMeta = PORTAL_STATUS_META[client.portal_status ?? ""] ?? {
@@ -147,6 +154,7 @@ export function ClientDetailActions({
     setFeedback(null);
     const res = await setClientAccessStatusAction(client.id, status);
     setBusy(false);
+    playFeedbackSound(res.ok ? "success" : "error");
     setFeedback({ tone: res.ok ? "success" : "error", message: res.message });
     if (res.ok) router.refresh();
   }
@@ -155,6 +163,7 @@ export function ClientDetailActions({
     setBusy(true);
     const res = await revokeClientInvitationAction(client.id, invId);
     setBusy(false);
+    playFeedbackSound(res.ok ? "success" : "error");
     setFeedback({ tone: res.ok ? "success" : "error", message: res.message });
     if (res.ok) router.refresh();
   }
@@ -188,95 +197,89 @@ export function ClientDetailActions({
         }
       >
         {!editing ? (
-          <div className="space-y-5">
-            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5">
-                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
+          <div className="space-y-4">
+            <dl className="divide-y divide-border-subtle">
+              <div className="flex flex-col gap-0.5 py-3 first:pt-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <dt className="text-xs font-medium text-muted-soft">
                   Nom / Raison sociale
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-[#18293A]">
+                <dd className="text-sm font-semibold text-foreground sm:text-right">
                   {client.display_name}
                 </dd>
               </div>
 
-              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5">
-                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
-                  Email
-                </dt>
-                <dd className="mt-1 text-sm">
+              <div className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <dt className="text-xs font-medium text-muted-soft">Email</dt>
+                <dd className="text-sm sm:text-right">
                   {client.email ? (
                     <a
                       href={`mailto:${client.email}`}
-                      className="inline-flex items-center gap-1.5 font-medium text-[#2E68A6] hover:underline"
+                      className="inline-flex items-center gap-1.5 font-medium text-action-500 hover:underline"
                     >
                       <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span className="truncate">{client.email}</span>
                     </a>
                   ) : (
-                    <span className="text-[#8594A6]">Non renseigné</span>
+                    <span className="text-muted-soft">Non renseigné</span>
                   )}
                 </dd>
               </div>
 
-              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5">
-                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
-                  Téléphone
-                </dt>
-                <dd className="mt-1 text-sm">
+              <div className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <dt className="text-xs font-medium text-muted-soft">Téléphone</dt>
+                <dd className="text-sm sm:text-right">
                   {client.phone ? (
                     <a
                       href={`tel:${client.phone}`}
-                      className="inline-flex items-center gap-1.5 font-medium text-[#18293A] hover:text-[#2E68A6]"
+                      className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-action-500"
                     >
                       <Phone
-                        className="h-3.5 w-3.5 shrink-0 text-[#64748B]"
+                        className="h-3.5 w-3.5 shrink-0 text-muted-soft"
                         aria-hidden="true"
                       />
                       <span>{client.phone}</span>
                     </a>
                   ) : (
-                    <span className="text-[#8594A6]">Non renseigné</span>
+                    <span className="text-muted-soft">Non renseigné</span>
                   )}
                 </dd>
               </div>
 
-              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5">
-                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
-                  WhatsApp
-                </dt>
-                <dd className="mt-1 text-sm text-[#18293A]">
+              <div className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <dt className="text-xs font-medium text-muted-soft">WhatsApp</dt>
+                <dd className="text-sm text-foreground sm:text-right">
                   {client.whatsapp || (
-                    <span className="text-[#8594A6]">Non renseigné</span>
+                    <span className="text-muted-soft">Non renseigné</span>
                   )}
                 </dd>
               </div>
 
-              <div className="rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5 sm:col-span-2">
-                <dt className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#64748B]">
+              <div className="flex flex-col gap-0.5 py-3 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <dt className="text-xs font-medium text-muted-soft">
                   Localisation
                 </dt>
-                <dd className="mt-1 flex items-center gap-1.5 text-sm text-[#18293A]">
+                <dd className="flex items-center gap-1.5 text-sm text-foreground sm:justify-end">
                   {fullLocation ? (
                     <>
                       <MapPin
-                        className="h-3.5 w-3.5 shrink-0 text-[#64748B]"
+                        className="h-3.5 w-3.5 shrink-0 text-muted-soft"
                         aria-hidden="true"
                       />
                       <span>{fullLocation}</span>
                     </>
                   ) : (
-                    <span className="text-[#8594A6]">Non renseignée</span>
+                    <span className="text-muted-soft">Non renseignée</span>
                   )}
                 </dd>
               </div>
             </dl>
 
             {client.internal_notes && (
-              <div className="rounded-xl border border-[#F2D199] bg-[#FEF7EA]/60 p-4">
-                <p className="text-[0.68rem] font-semibold uppercase tracking-wider text-[#9A5B13]">
+              <div className="rounded-[var(--radius-md)] border border-warning-border bg-warning-bg p-3.5 dark:border-[#F59E0B]/40 dark:bg-[#451A03]/45">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-warning dark:text-[#FDE68A]">
                   Notes internes (privées)
                 </p>
-                <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[#4A5A6B]">
+                <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-foreground dark:text-[#E2E8F0]">
                   {client.internal_notes}
                 </p>
               </div>
@@ -481,7 +484,9 @@ export function ClientDetailActions({
                 <button
                   type="button"
                   disabled={busy}
-                  onClick={() => handleAccess("active")}
+                  onClick={() =>
+                    setConfirmAction({ type: "access", status: "active" })
+                  }
                   className="btn-secondary"
                 >
                   Réactiver l&apos;accès
@@ -491,11 +496,13 @@ export function ClientDetailActions({
                 <button
                   type="button"
                   disabled={busy}
-                  onClick={() => handleAccess("suspended")}
+                  onClick={() =>
+                    setConfirmAction({ type: "access", status: "suspended" })
+                  }
                   className="btn-secondary"
                 >
                   <ShieldAlert
-                    className="h-4 w-4 text-[#9A5B13]"
+                    className="h-4 w-4 text-warning"
                     aria-hidden="true"
                   />
                   <span>Suspendre l&apos;accès</span>
@@ -505,11 +512,13 @@ export function ClientDetailActions({
                 <button
                   type="button"
                   disabled={busy}
-                  onClick={() => handleAccess("revoked")}
+                  onClick={() =>
+                    setConfirmAction({ type: "access", status: "revoked" })
+                  }
                   className="btn-secondary"
                 >
                   <ShieldAlert
-                    className="h-4 w-4 text-[#B42318]"
+                    className="h-4 w-4 text-error"
                     aria-hidden="true"
                   />
                   <span>Révoquer l&apos;accès</span>
@@ -550,8 +559,14 @@ export function ClientDetailActions({
                         {inv.status === "pending" && (
                           <button
                             type="button"
-                            onClick={() => handleRevoke(inv.id)}
-                            className="text-xs font-semibold text-[#B42318] hover:underline"
+                            onClick={() =>
+                              setConfirmAction({
+                                type: "revoke_inv",
+                                invId: inv.id,
+                                email: inv.email,
+                              })
+                            }
+                            className="text-xs font-semibold text-error hover:underline cursor-pointer"
                           >
                             Révoquer
                           </button>
@@ -565,6 +580,53 @@ export function ClientDetailActions({
           )}
         </div>
       </Panel>
+
+      <ConfirmModal
+        open={Boolean(confirmAction)}
+        onClose={() => !busy && setConfirmAction(null)}
+        loading={busy}
+        confirmVariant={
+          confirmAction?.type === "access" && confirmAction.status === "active"
+            ? "primary"
+            : "danger"
+        }
+        confirmLabel={
+          confirmAction?.type === "revoke_inv"
+            ? "Révoquer"
+            : confirmAction?.status === "suspended"
+            ? "Suspendre"
+            : confirmAction?.status === "revoked"
+            ? "Révoquer"
+            : "Réactiver"
+        }
+        title={
+          confirmAction?.type === "revoke_inv"
+            ? "Révoquer cette invitation ?"
+            : confirmAction?.status === "suspended"
+            ? "Suspendre l'accès client ?"
+            : confirmAction?.status === "revoked"
+            ? "Révoquer définitivement l'accès ?"
+            : "Réactiver l'accès client ?"
+        }
+        description={
+          confirmAction?.type === "revoke_inv"
+            ? `Le lien envoyé à ${confirmAction.email} ne sera plus utilisable.`
+            : confirmAction?.status === "suspended"
+            ? `${client.display_name} ne pourra plus se connecter temporairement.`
+            : confirmAction?.status === "revoked"
+            ? `Attention : l'accès au portail de ${client.display_name} sera immédiatement coupé.`
+            : `${client.display_name} pourra de nouveau accéder à son espace client.`
+        }
+        onConfirm={async () => {
+          if (!confirmAction) return;
+          if (confirmAction.type === "revoke_inv") {
+            await handleRevoke(confirmAction.invId);
+          } else {
+            await handleAccess(confirmAction.status);
+          }
+          setConfirmAction(null);
+        }}
+      />
     </div>
   );
 }

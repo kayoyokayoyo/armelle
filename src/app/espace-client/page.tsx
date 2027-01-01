@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowRight,
   Calendar,
   FileText,
   FolderKanban,
@@ -8,7 +7,6 @@ import {
 } from "lucide-react";
 import { requireClient } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { ClickableTableRow } from "@/components/private/data-table-toolbar";
 import {
   EmptyBlock,
   PageHeader,
@@ -16,7 +14,6 @@ import {
   StatCard,
   StatusBadge,
   formatDateFr,
-  tableHeadClass,
 } from "@/components/private/ui";
 import {
   CASE_STATUS_LABELS,
@@ -82,153 +79,186 @@ export default async function ClientDashboardPage() {
   }
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="space-y-6 sm:space-y-8">
       <PageHeader
         eyebrow="Espace Client"
-        title={`Bienvenue, ${session.fullName}`}
+        title="Tableau de bord"
         actions={
-          <Link href="/espace-client/messagerie" className="btn-primary">
+          <Link
+            href="/espace-client/messagerie"
+            className="btn-primary w-full justify-center sm:w-auto"
+          >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
             <span>Écrire au cabinet</span>
           </Link>
         }
       />
 
+      {/* 4 KPI cards épurées façon Landry Net */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard
           label="Dossiers"
           value={cases.length}
           href="/espace-client/dossiers"
-          icon={<FolderKanban className="h-5 w-5" aria-hidden="true" />}
+          hint="Suivi en cours"
+          icon={<FolderKanban className="h-4 w-4" aria-hidden="true" />}
         />
         <StatCard
           label="Documents"
           value={sharedDocsCount}
           href="/espace-client/documents"
-          icon={<FileText className="h-5 w-5" aria-hidden="true" />}
+          hint="Pièces partagées"
+          icon={<FileText className="h-4 w-4" aria-hidden="true" />}
         />
         <StatCard
           label="Rendez-vous"
           value={appointments.length}
           href="/espace-client/rendez-vous"
-          icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
+          hint="À venir"
+          icon={<Calendar className="h-4 w-4" aria-hidden="true" />}
         />
         <StatCard
           label="Messages"
           value={convCount}
           href="/espace-client/messagerie"
-          icon={<MessageSquare className="h-5 w-5" aria-hidden="true" />}
+          hint="Conversations"
+          icon={<MessageSquare className="h-4 w-4" aria-hidden="true" />}
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
-        <div className="lg:col-span-8">
-          <Panel
-            title="Mes dossiers récents"
-            action={
-              <Link href="/espace-client/dossiers" className="link-arrow text-xs">
-                <span>Tout voir</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            }
-            contentClassName="p-0 sm:p-0"
+      {/* Actions rapides façon Landry Net */}
+      <section className="rounded-[var(--radius-lg)] border border-border-subtle bg-white p-5 shadow-[var(--shadow-sm)] sm:p-6">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-soft">
+          Accès rapides
+        </h2>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <Link
+            href="/espace-client/dossiers"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-full bg-action-500 px-4 text-xs font-medium text-white shadow-[var(--shadow-primary)] transition-all hover:bg-action-600 whitespace-nowrap"
           >
-            {cases.length === 0 ? (
-              <div className="p-6">
-                <EmptyBlock
-                  icon={<FolderKanban className="h-5 w-5" aria-hidden="true" />}
-                  title="Aucun dossier publié"
-                />
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[520px] text-left text-sm">
-                  <thead className={tableHeadClass}>
-                    <tr>
-                      <th className="py-3 pl-5 pr-4 sm:pl-6">Référence</th>
-                      <th className="py-3 pr-4">Intitulé</th>
-                      <th className="py-3 pr-4">Mise à jour</th>
-                      <th className="py-3 pr-5 text-right sm:pr-6">Statut</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {cases.map((c) => {
-                      const meta = CASE_STATUS_LABELS[c.status];
-                      return (
-                        <ClickableTableRow
-                          key={c.id}
-                          href={`/espace-client/dossiers/${c.id}`}
-                        >
-                          <td className="py-3.5 pl-5 pr-4 font-mono text-xs font-semibold text-[#2E68A6] whitespace-nowrap sm:pl-6">
-                            {c.reference}
-                          </td>
-                          <td className="py-3.5 pr-4">
-                            <Link
-                              href={`/espace-client/dossiers/${c.id}`}
-                              className="font-semibold text-[#18293A] transition-colors hover:text-[#2E68A6]"
-                            >
-                              {c.title}
-                            </Link>
-                          </td>
-                          <td className="py-3.5 pr-4 text-xs text-[#64748B] whitespace-nowrap">
-                            {formatDateFr(c.updated_at)}
-                          </td>
-                          <td className="py-3.5 pr-5 text-right whitespace-nowrap sm:pr-6">
-                            <StatusBadge label={meta.label} tone={meta.tone} />
-                          </td>
-                        </ClickableTableRow>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </Panel>
+            <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Mes dossiers</span>
+          </Link>
+          <Link
+            href="/espace-client/documents"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-border-strong bg-white px-4 text-xs font-medium text-foreground transition-all hover:border-action-500 hover:bg-surface hover:text-action-500 whitespace-nowrap"
+          >
+            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Mes documents</span>
+          </Link>
+          <Link
+            href="/espace-client/rendez-vous"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-border-strong bg-white px-4 text-xs font-medium text-foreground transition-all hover:border-action-500 hover:bg-surface hover:text-action-500 whitespace-nowrap"
+          >
+            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Mes rendez-vous</span>
+          </Link>
+          <Link
+            href="/espace-client/messagerie"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-border-strong bg-white px-4 text-xs font-medium text-foreground transition-all hover:border-action-500 hover:bg-surface hover:text-action-500 whitespace-nowrap"
+          >
+            <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Messagerie</span>
+          </Link>
         </div>
+      </section>
 
-        <div className="lg:col-span-4">
-          <Panel
-            title="Prochains rendez-vous"
-            action={
-              <Link
-                href="/espace-client/rendez-vous"
-                className="link-arrow text-xs"
-              >
-                <span>Tout voir</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            }
-          >
-            {appointments.length === 0 ? (
+      {/* Grille 2 colonnes légère façon Landry Net */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Panel
+          title="Derniers dossiers"
+          action={
+            <Link
+              href="/espace-client/dossiers"
+              className="text-xs font-semibold text-action-500 hover:underline"
+            >
+              Tout voir
+            </Link>
+          }
+          contentClassName="p-0 sm:p-0"
+        >
+          {cases.length === 0 ? (
+            <div className="p-5">
+              <EmptyBlock
+                icon={<FolderKanban className="h-5 w-5" aria-hidden="true" />}
+                title="Aucun dossier publié"
+              />
+            </div>
+          ) : (
+            <div className="divide-y divide-border-subtle">
+              {cases.map((c) => {
+                const meta = CASE_STATUS_LABELS[c.status];
+                return (
+                  <Link
+                    key={c.id}
+                    href={`/espace-client/dossiers/${c.id}`}
+                    className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-surface/60 sm:px-6"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {c.title}
+                      </p>
+                      <p className="mt-0.5 truncate text-xs text-muted-soft">
+                        <span className="font-mono font-medium text-action-500">
+                          {c.reference}
+                        </span>{" "}
+                        · {formatDateFr(c.updated_at)}
+                      </p>
+                    </div>
+                    <span className="shrink-0">
+                      <StatusBadge label={meta.label} tone={meta.tone} />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </Panel>
+
+        <Panel
+          title="Prochains rendez-vous"
+          action={
+            <Link
+              href="/espace-client/rendez-vous"
+              className="text-xs font-semibold text-action-500 hover:underline"
+            >
+              Tout voir
+            </Link>
+          }
+          contentClassName="p-0 sm:p-0"
+        >
+          {appointments.length === 0 ? (
+            <div className="p-5">
               <EmptyBlock
                 icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
                 title="Aucun rendez-vous"
               />
-            ) : (
-              <div className="space-y-3">
-                {appointments.map((a) => (
-                  <div
-                    key={a.id}
-                    className="flex items-start gap-3 rounded-xl border border-border-subtle bg-surface/65 p-3.5"
-                  >
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-info-bg text-action-500">
-                      <Calendar className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-foreground">
-                        {a.title}
-                      </p>
-                      <p className="mt-0.5 text-xs text-muted-soft">
-                        {EVENT_TYPE_LABELS[a.event_type]} ·{" "}
-                        {formatDateFr(a.starts_at, true)}
-                      </p>
-                    </div>
+            </div>
+          ) : (
+            <div className="divide-y divide-border-subtle">
+              {appointments.map((a) => (
+                <Link
+                  key={a.id}
+                  href={`/espace-client/rendez-vous/${a.id}`}
+                  className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-surface/60 sm:px-6"
+                >
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-action-100 text-action-500">
+                    <Calendar className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {a.title}
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-muted-soft">
+                      {EVENT_TYPE_LABELS[a.event_type]} ·{" "}
+                      {formatDateFr(a.starts_at, true)}
+                    </p>
                   </div>
-                ))}
-              </div>
-            )}
-          </Panel>
-        </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </Panel>
       </div>
     </div>
   );

@@ -697,7 +697,6 @@ export async function createTaskAction(formData: FormData): Promise<ActionResult
   });
 
   if (error) return { ok: false, message: error.message };
-  revalidatePath("/espace-avocat/taches");
   revalidatePath("/espace-avocat");
   return { ok: true, message: "Tâche enregistrée." };
 }
@@ -721,7 +720,6 @@ export async function updateTaskStatusAction(
     .eq("id", taskId);
 
   if (error) return { ok: false, message: error.message };
-  revalidatePath("/espace-avocat/taches");
   revalidatePath("/espace-avocat");
   return { ok: true, message: "Tâche mise à jour." };
 }

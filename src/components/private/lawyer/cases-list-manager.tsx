@@ -109,41 +109,39 @@ export function CasesListManager({
         </div>
       ) : (
         <>
-          <div className="divide-y divide-[#EEF2F6] bg-white md:hidden">
+          {/* Vue liste mobile épurée façon Landry Net */}
+          <div className="divide-y divide-border-subtle bg-white md:hidden">
             {filtered.map((c) => {
               const statusMeta = CASE_STATUS_LABELS[c.status];
-              const prioMeta = PRIORITY_LABELS[c.priority];
+              const isUrgent = c.priority === "urgent" || c.priority === "high";
               return (
                 <Link
                   key={`m-${c.id}`}
                   href={`/espace-avocat/dossiers/${c.id}`}
-                  className="block p-4 transition-colors active:bg-[#F8FAFC]"
+                  className="flex items-center justify-between gap-3 px-4 py-3.5 transition-colors hover:bg-surface/60 active:bg-surface"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-[#2E68A6]">
-                      {c.reference}
-                    </span>
-                    <StatusBadge
-                      label={statusMeta.label}
-                      tone={statusMeta.tone}
-                    />
-                  </div>
-                  <p className="mt-1.5 text-sm font-semibold text-[#18293A]">
-                    {c.title}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
-                    <span className="truncate font-medium text-[#4A5A6B]">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {c.title}
+                    </p>
+                    <p className="mt-0.5 truncate text-xs text-muted-soft">
+                      <span className="font-mono font-medium text-action-500">
+                        {c.reference}
+                      </span>
+                      {" · "}
                       {c.clients?.display_name ?? "—"}
-                    </span>
-                    <StatusBadge
-                      label={prioMeta.label}
-                      tone={prioMeta.tone}
-                    />
+                      {isUrgent && (
+                        <span className="ml-1.5 font-semibold text-error">
+                          · {PRIORITY_LABELS[c.priority].label}
+                        </span>
+                      )}
+                    </p>
+                    <p className="mt-0.5 truncate text-[11px] text-muted-soft">
+                      {c.legal_domains?.name ? `${c.legal_domains.name} · ` : ""}
+                      {formatDateFr(c.updated_at)}
+                    </p>
                   </div>
-                  <p className="mt-1.5 text-[0.7rem] text-[#8594A6]">
-                    {c.legal_domains?.name ? `${c.legal_domains.name} · ` : ""}
-                    Mis à jour le {formatDateFr(c.updated_at)}
-                  </p>
+                  <StatusBadge label={statusMeta.label} tone={statusMeta.tone} />
                 </Link>
               );
             })}

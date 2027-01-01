@@ -93,17 +93,18 @@ export function CreateClientForm({
             <div>
               <label
                 htmlFor="modal_client_type"
-                className="mb-1.5 block text-xs font-semibold text-[#18293A]"
+                className="mb-1.5 block text-xs font-medium text-foreground"
               >
-                Type de client
+                Catégorie
               </label>
               <select
                 id="modal_client_type"
                 name="client_type"
+                defaultValue="individual"
                 className={selectClass}
               >
-                <option value="individual">Personne physique</option>
-                <option value="company">Personne morale</option>
+                <option value="individual">Particulier</option>
+                <option value="company">Entreprise / Organisation</option>
               </select>
             </div>
             <div>

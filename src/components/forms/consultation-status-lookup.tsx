@@ -149,13 +149,13 @@ export function ConsultationStatusLookup({
               placeholder="Ex. : CST-2026-AB12"
               autoComplete="off"
               spellCheck={false}
-              className="min-h-[46px] w-full rounded-lg border border-[#E4EAF1] bg-[#F4F7FA] pr-4 pl-10 font-mono text-sm font-semibold tracking-wider text-[#122126] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-[#8594A6] focus:border-[#2E68A6] focus:bg-white focus:outline-none"
+              className="min-h-[44px] w-full rounded-[14px] border border-[#E4EAF1] bg-[#F4F7FA] pr-4 pl-10 font-mono text-sm font-semibold tracking-wider text-[#18293A] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal placeholder:text-[#8594A6] transition-colors hover:border-[#CFD9E4] focus:border-[#2E68A6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2E68A6]/15"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="btn-brand w-full shrink-0 sm:w-auto"
+            className="btn-primary w-full shrink-0 sm:w-auto"
           >
             {loading ? (
               <>
@@ -182,22 +182,22 @@ export function ConsultationStatusLookup({
       {result && (
         <div
           role="status"
-          className="rounded-xl border border-border-subtle bg-white shadow-[0_2px_12px_rgba(18,33,38,0.04)] overflow-hidden"
+          className="overflow-hidden rounded-[20px] border border-[#E4EAF1] bg-white shadow-[0_2px_12px_rgba(18,33,38,0.05)]"
         >
           {/* En-tête */}
-          <div className="flex flex-col gap-3 border-b border-border-subtle px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted-soft">
+          <div className="flex flex-col gap-3 border-b border-[#E4EAF1] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">
                 Référence
               </p>
               <div className="mt-1 flex flex-wrap items-center gap-2.5">
-                <p className="font-mono text-xl sm:text-2xl font-bold tracking-[0.06em] text-foreground">
+                <p className="font-mono text-lg font-bold tracking-[0.05em] text-[#18293A] sm:text-xl">
                   {result.referenceId}
                 </p>
                 <button
                   type="button"
                   onClick={() => void handleCopyReference(result.referenceId)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2.5 text-xs font-semibold text-muted transition-colors hover:border-action-200 hover:bg-action-100 hover:text-action-500 cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#E4EAF1] bg-[#F4F7FA] px-3 text-xs font-medium text-[#4A5A6B] transition-colors hover:border-[#C7DDF2] hover:bg-[#EDF4FB] hover:text-[#2E68A6] cursor-pointer"
                   aria-label="Copier le numéro de référence"
                 >
                   {copied ? (
@@ -230,7 +230,7 @@ export function ConsultationStatusLookup({
           </div>
 
           {/* Progression */}
-          <div className="border-b border-stone-200 bg-ivory-100/50 px-6 py-5">
+          <div className="border-b border-[#E4EAF1] bg-[#F4F7FA]/80 px-5 py-5 sm:px-6">
             <ol className="grid grid-cols-3 gap-3">
               {PROGRESS_STEPS.map((step, index) => {
                 const reached = index <= activeStep;
@@ -239,13 +239,13 @@ export function ConsultationStatusLookup({
                     <div
                       className={cn(
                         "h-1.5 w-full rounded-full transition-colors",
-                        reached ? "bg-gold-500" : "bg-stone-200"
+                        reached ? "bg-[#2E68A6]" : "bg-[#E4EAF1]"
                       )}
                     />
                     <span
                       className={cn(
-                        "text-xs font-medium",
-                        reached ? "text-navy-950" : "text-stone-400"
+                        "text-xs font-semibold",
+                        reached ? "text-[#18293A]" : "text-[#8594A6]"
                       )}
                     >
                       {step.label}
@@ -254,7 +254,7 @@ export function ConsultationStatusLookup({
                 );
               })}
             </ol>
-            <p className="mt-4 text-sm leading-relaxed text-stone-600">
+            <p className="mt-4 text-sm leading-relaxed text-[#4A5A6B]">
               {result.statusDescription}
             </p>
           </div>

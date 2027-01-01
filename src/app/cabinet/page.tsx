@@ -62,9 +62,9 @@ export default function CabinetPage() {
         />
       </section>
 
-      <div className="mx-auto max-w-[960px] px-5 py-12 md:px-8 md:py-16">
-        <section className="overflow-hidden rounded-xl border border-[#E4EAF1] bg-white shadow-[0_6px_24px_rgba(18,33,38,0.06)] md:grid md:grid-cols-12">
-          <div className="relative aspect-[4/5] w-full bg-[#F4F7FA] md:col-span-5 md:aspect-auto md:min-h-[380px]">
+      <div className="mx-auto max-w-[1040px] px-5 py-12 md:px-8 md:py-16">
+        <section className="overflow-hidden rounded-[20px] border border-[#E4EAF1] bg-white shadow-[0_2px_12px_rgba(18,33,38,0.05)] md:grid md:grid-cols-12 md:items-stretch">
+          <div className="relative aspect-[4/5] w-full bg-[#F4F7FA] md:col-span-5 md:aspect-auto md:min-h-[400px]">
             <Image
               src={MEDIA_ASSETS.kmaPortrait}
               alt="KMA Légal — Avocat au Barreau du Lualaba"
@@ -74,7 +74,7 @@ export default function CabinetPage() {
               className="object-cover object-top"
             />
           </div>
-          <div className="flex flex-col justify-center p-6 md:col-span-7 md:p-10">
+          <div className="flex flex-col justify-center p-6 sm:p-8 md:col-span-7 md:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2E68A6]">
               Notre mission
             </p>
@@ -119,9 +119,9 @@ export default function CabinetPage() {
               return (
                 <div
                   key={value.title}
-                  className="rounded-xl border border-[#E4EAF1] bg-white p-6 shadow-[0_1px_6px_rgba(18,33,38,0.03)]"
+                  className="rounded-[20px] border border-[#E4EAF1] bg-white p-6 shadow-[0_2px_12px_rgba(18,33,38,0.05)]"
                 >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[#F4F7FA] text-[#2E68A6]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C7DDF2] bg-[#EDF4FB] text-[#2E68A6]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <h3 className="font-display mt-4 text-lg font-bold text-[#122126]">

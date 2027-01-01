@@ -45,6 +45,7 @@ export default async function ActualitesPage({ searchParams }: ActualitesPagePro
         eyebrow="Publications"
         title="Actualités juridiques"
         description="Notes d'éclairage, réflexions et publications de KMA Légal."
+        backgroundImage={MEDIA_ASSETS.editorialDesk}
         breadcrumbs={[
           { label: "Accueil", href: "/" },
           { label: "Actualités" },

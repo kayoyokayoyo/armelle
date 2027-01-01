@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowUpRight, CheckCircle2, Info } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info } from "lucide-react";
 import { EmptyState } from "@/components/ui/loading";
 import { cn } from "@/lib/utils";
 
@@ -27,35 +27,36 @@ export {
 
 export type Tone = "neutral" | "info" | "warning" | "success" | "error";
 
+/* -------------------------------------------------------------------------- */
+/* Inputs, Selects, Textareas & Tables — formes Landry Net × palette KMA      */
+/* -------------------------------------------------------------------------- */
+
 export const inputClass =
-  "h-[42px] w-full rounded-md border border-border-strong bg-white px-3.5 text-sm text-foreground placeholder:text-muted-soft transition-colors focus:border-action-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-action-500/15 disabled:bg-surface disabled:text-muted";
+  "min-h-[44px] w-full rounded-[var(--radius-md)] border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted-soft transition-colors hover:border-border-strong focus:border-action-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-action-500/15 disabled:bg-surface disabled:text-muted-soft";
 
 export const selectClass =
-  "h-[42px] w-full rounded-md border border-border-strong bg-white px-3.5 text-sm text-foreground transition-colors focus:border-action-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-action-500/15 disabled:bg-surface disabled:text-muted";
+  "min-h-[44px] w-full rounded-[var(--radius-md)] border border-border-subtle bg-white px-4 py-2.5 text-sm text-foreground transition-colors hover:border-border-strong focus:border-action-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-action-500/15 disabled:bg-surface disabled:text-muted-soft";
 
 export const textareaClass =
-  "w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-soft transition-colors focus:border-action-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-action-500/15 disabled:bg-surface disabled:text-muted";
+  "w-full rounded-[var(--radius-md)] border border-border-subtle bg-white px-4 py-3 text-sm text-foreground placeholder:text-muted-soft transition-colors hover:border-border-strong focus:border-action-500 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-action-500/15 disabled:bg-surface disabled:text-muted-soft";
 
 export const tableHeadClass =
-  "border-b border-[#E4EAF1] bg-[#F8FAFC] text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-[#64748B]";
+  "border-b border-border-subtle bg-surface text-[11px] font-semibold uppercase tracking-wider text-muted";
 
 export const tableRowClass =
-  "border-b border-[#EEF2F6] last:border-b-0 bg-white transition-colors hover:bg-[#F8FAFC]";
+  "border-b border-border-subtle last:border-b-0 bg-white transition-colors hover:bg-surface/60";
 
 const TONE_CLASSES: Record<Tone, string> = {
-  neutral: "bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]",
-  info: "bg-[#EDF4FB] text-[#1E5693] border-[#B6D4F0]",
-  warning: "bg-[#FEF7EA] text-[#9A5B13] border-[#F2D199]",
-  success: "bg-[#ECFDF5] text-[#0F7652] border-[#A7E8CB]",
-  error: "bg-[#FEF0F0] text-[#B42318] border-[#F2BFC0]",
-};
-
-const TONE_DOT_CLASSES: Record<Tone, string> = {
-  neutral: "bg-[#64748B]",
-  info: "bg-[#2E68A6]",
-  warning: "bg-[#C27820]",
-  success: "bg-[#0F7652]",
-  error: "bg-[#B42318]",
+  neutral:
+    "border-slate-300 bg-slate-100 text-slate-700 dark:border-[#334B5C] dark:bg-[#1D303C] dark:text-[#E2E8F0]",
+  info:
+    "border-blue-200 bg-blue-50 text-blue-800 dark:border-[#3B82F6]/50 dark:bg-[#1E3A5F]/70 dark:text-[#BFDBFE]",
+  warning:
+    "border-amber-300 bg-amber-50 text-amber-900 dark:border-[#F59E0B]/50 dark:bg-[#451A03]/60 dark:text-[#FDE68A]",
+  success:
+    "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-[#10B981]/50 dark:bg-[#064E3B]/60 dark:text-[#A7F3D0]",
+  error:
+    "border-red-300 bg-red-50 text-red-900 dark:border-[#EF4444]/50 dark:bg-[#450A0A]/60 dark:text-[#FECACA]",
 };
 
 export function StatusBadge({
@@ -70,15 +71,11 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[0.7rem] font-semibold whitespace-nowrap",
+        "inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold leading-tight whitespace-nowrap",
         TONE_CLASSES[tone],
         className
       )}
     >
-      <span
-        className={cn("h-1.5 w-1.5 shrink-0 rounded-full", TONE_DOT_CLASSES[tone])}
-        aria-hidden="true"
-      />
       {label}
     </span>
   );
@@ -96,10 +93,14 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mb-5 flex flex-col gap-3.5 sm:mb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+    <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <div className="min-w-0">
-        {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
-        <h1 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-[1.7rem]">
+        {eyebrow && (
+          <p className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-action-500">
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="truncate font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
           {title}
         </h1>
         {description && (
@@ -109,7 +110,7 @@ export function PageHeader({
         )}
       </div>
       {actions && (
-        <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto sm:gap-2.5">
+        <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto sm:gap-2.5">
           {actions}
         </div>
       )}
@@ -137,7 +138,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)]",
+        "min-w-0 overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-white shadow-[var(--shadow-sm)]",
         className
       )}
     >
@@ -150,7 +151,7 @@ export function Panel({
         >
           <div className="min-w-0">
             {title && (
-              <h2 className="font-display text-[0.95rem] font-bold text-foreground">
+              <h2 className="font-display text-[0.98rem] font-bold text-foreground">
                 {title}
               </h2>
             )}
@@ -166,6 +167,10 @@ export function Panel({
   );
 }
 
+/**
+ * StatCard épurée façon Landry Net :
+ * label court, chiffre net, sous-titre discret — sans surcharge visuelle.
+ */
 export function StatCard({
   label,
   value,
@@ -181,71 +186,57 @@ export function StatCard({
   tone?: "default" | "info" | "warning" | "error" | "success";
   hint?: string;
 }) {
-  const iconWrapper =
+  const accentText =
     tone === "error"
-      ? "bg-[#FEF0F0] text-[#B42318] border-[#F2BFC0]"
+      ? "text-error"
       : tone === "warning"
-      ? "bg-[#FEF7EA] text-[#9A5B13] border-[#F2D199]"
+      ? "text-warning"
       : tone === "success"
-      ? "bg-[#ECFDF5] text-[#0F7652] border-[#A7E8CB]"
-      : "bg-[#EDF4FB] text-[#2E68A6] border-[#B6D4F0]";
+      ? "text-success"
+      : "text-action-500";
 
-  const hintColor =
+  const iconTint =
     tone === "error"
-      ? "text-[#B42318]"
+      ? "bg-error-bg text-error"
       : tone === "warning"
-      ? "text-[#9A5B13]"
+      ? "bg-warning-bg text-warning"
       : tone === "success"
-      ? "text-[#0F7652]"
-      : "text-[#2E68A6]";
+      ? "bg-success-bg text-success"
+      : "bg-action-100 text-action-500";
 
   return (
     <Link
       href={href}
-      className="group relative flex flex-col gap-2.5 rounded-2xl border border-border-subtle bg-white p-3.5 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-card-hover)] sm:flex-row sm:items-center sm:gap-3.5 sm:p-5"
+      className="group block rounded-[var(--radius-lg)] border border-border-subtle bg-white p-4 shadow-[var(--shadow-sm)] transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-md)] sm:p-5"
     >
-      <div className="flex items-center justify-between sm:contents">
+      <div className="flex items-center justify-between gap-2">
+        <p className="truncate text-xs font-medium text-muted-soft">{label}</p>
         <span
           className={cn(
-            "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-transform duration-200 group-hover:scale-105 sm:h-11 sm:w-11",
-            iconWrapper
+            "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:scale-105",
+            iconTint
           )}
         >
           {icon}
         </span>
-        <span
-          className={cn(
-            "inline-flex shrink-0 items-center gap-0.5 text-[0.7rem] font-semibold sm:hidden",
-            hint ? hintColor : "text-muted-soft group-hover:text-action-500"
-          )}
-        >
-          {hint && <span>{hint}</span>}
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
       </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-baseline justify-between gap-2">
-          <p className="font-display text-2xl font-bold leading-none tracking-tight text-foreground sm:text-[1.65rem]">
-            {value}
-          </p>
-          <span
-            className={cn(
-              "hidden shrink-0 items-center gap-0.5 text-[0.7rem] font-semibold sm:inline-flex",
-              hint ? hintColor : "text-muted-soft group-hover:text-action-500"
-            )}
-          >
-            {hint && <span>{hint}</span>}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-        </div>
-        <p className="mt-1 truncate text-xs font-medium text-muted-soft sm:mt-1.5">
-          {label}
+      <p className="mt-2 font-display text-3xl font-bold leading-none tracking-tight text-foreground">
+        {value}
+      </p>
+      {hint ? (
+        <p className={cn("mt-2 truncate text-xs font-medium", accentText)}>
+          {hint}
         </p>
-      </div>
+      ) : (
+        <p className="mt-2 truncate text-xs text-muted-soft">Voir le détail</p>
+      )}
     </Link>
   );
 }
 
+/**
+ * Tabs en pilules façon Landry Net × palette KMA Légal.
+ */
 export function UnderlineTabs<T extends string>({
   tabs,
   activeKey,
@@ -261,7 +252,7 @@ export function UnderlineTabs<T extends string>({
     <div
       role="tablist"
       className={cn(
-        "flex items-center gap-5 overflow-x-auto border-b border-border-subtle scrollbar-hidden",
+        "flex flex-nowrap items-center gap-2 overflow-x-auto pb-0.5 scrollbar-hidden sm:flex-wrap",
         className
       )}
     >
@@ -275,30 +266,24 @@ export function UnderlineTabs<T extends string>({
             aria-selected={isActive}
             onClick={() => onChange(tab.key)}
             className={cn(
-              "relative shrink-0 pb-2.5 text-xs font-semibold transition-colors whitespace-nowrap",
+              "inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-all whitespace-nowrap cursor-pointer",
               isActive
-                ? "text-action-500"
-                : "text-muted-soft hover:text-foreground"
+                ? "bg-action-500 text-white shadow-[var(--shadow-sm)]"
+                : "border border-border-subtle bg-white text-muted hover:border-border-strong hover:text-foreground dark:border-[#243947] dark:bg-[#16262F] dark:text-[#C4D3E0] dark:hover:text-white"
             )}
           >
             <span>{tab.label}</span>
             {typeof tab.count === "number" && (
               <span
                 className={cn(
-                  "ml-1.5 inline-flex min-w-[1.25rem] items-center justify-center rounded-full px-1.5 py-0.5 text-[0.65rem] font-bold",
+                  "rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums",
                   isActive
-                    ? "bg-action-100 text-action-600"
-                    : "bg-surface-tint text-muted-soft"
+                    ? "bg-white/15 text-white"
+                    : "bg-surface text-muted"
                 )}
               >
                 {tab.count}
               </span>
-            )}
-            {isActive && (
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-action-500"
-              />
             )}
           </button>
         );
@@ -331,7 +316,7 @@ export function ProgressBar({
           style={{ width: `${clamped}%` }}
         />
       </div>
-      <span className="text-[0.7rem] font-semibold tabular-nums text-muted">
+      <span className="text-[11px] font-semibold tabular-nums text-muted">
         {clamped}%
       </span>
     </div>
@@ -384,7 +369,7 @@ export function FeedbackBanner({
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm font-medium",
+        "flex items-center gap-2.5 rounded-[var(--radius-md)] border px-4 py-3 text-xs font-medium",
         styles
       )}
     >

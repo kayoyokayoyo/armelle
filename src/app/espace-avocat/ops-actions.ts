@@ -228,7 +228,17 @@ export async function createConversationAction(formData: FormData): Promise<Acti
 export async function sendMessageAction(
   conversationId: string,
   body: string
-): Promise<ActionResult> {
+): Promise<
+  ActionResult<{
+    id: string;
+    conversation_id: string;
+    sender_role: "AVOCAT" | "CLIENT";
+    body: string;
+    is_auto_ack: boolean;
+    delivery_status: string;
+    sent_at: string;
+  }>
+> {
   const session = await requireSession();
   const supabase = await createSupabaseServerClient();
   const admin = createSupabaseAdminClient();
@@ -237,15 +247,21 @@ export async function sendMessageAction(
   const cleanBody = body.trim();
   if (!cleanBody) return { ok: false, message: "Le message ne peut pas être vide." };
 
-  const { error } = await supabase.from("messages").insert({
-    conversation_id: conversationId,
-    sender_id: session.userId,
-    sender_role: session.role,
-    body: cleanBody,
-    delivery_status: "sent",
-  });
+  const { data: inserted, error } = await supabase
+    .from("messages")
+    .insert({
+      conversation_id: conversationId,
+      sender_id: session.userId,
+      sender_role: session.role,
+      body: cleanBody,
+      delivery_status: "sent",
+    })
+    .select("id, conversation_id, sender_role, body, is_auto_ack, delivery_status, sent_at")
+    .single();
 
-  if (error) return { ok: false, message: error.message };
+  if (error || !inserted) {
+    return { ok: false, message: error?.message ?? "Impossible d'envoyer le message." };
+  }
 
   await supabase
     .from("conversations")
@@ -277,7 +293,19 @@ export async function sendMessageAction(
 
   revalidatePath("/espace-avocat/messagerie");
   revalidatePath("/espace-client/messagerie");
-  return { ok: true, message: "Message envoyé." };
+  return {
+    ok: true,
+    message: "Message envoyé.",
+    data: inserted as {
+      id: string;
+      conversation_id: string;
+      sender_role: "AVOCAT" | "CLIENT";
+      body: string;
+      is_auto_ack: boolean;
+      delivery_status: string;
+      sent_at: string;
+    },
+  };
 }
 
 export async function attachConversationToCaseAction(

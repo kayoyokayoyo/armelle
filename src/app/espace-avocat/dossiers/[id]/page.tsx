@@ -114,14 +114,14 @@ export default async function CaseDetailPage({
         </div>
         <div className="space-y-6 lg:col-span-4 xl:col-span-3">
           <Panel title="Informations">
-            <dl className="space-y-3 text-xs">
-              <div>
+            <dl className="divide-y divide-border-subtle text-xs">
+              <div className="flex items-center justify-between gap-3 py-2.5 first:pt-0">
                 <dt className="text-muted-soft">Client</dt>
-                <dd className="mt-0.5 font-semibold text-foreground">
+                <dd className="truncate text-right font-semibold text-foreground">
                   {clientInfo ? (
                     <Link
                       href={`/espace-avocat/clients/${clientInfo.id}`}
-                      className="hover:text-action-600 hover:underline"
+                      className="text-action-500 hover:underline"
                     >
                       {clientInfo.display_name}
                     </Link>
@@ -130,21 +130,21 @@ export default async function CaseDetailPage({
                   )}
                 </dd>
               </div>
-              <div>
+              <div className="flex items-center justify-between gap-3 py-2.5">
                 <dt className="text-muted-soft">Juridiction</dt>
-                <dd className="mt-0.5 font-medium text-foreground">
+                <dd className="truncate text-right font-medium text-foreground">
                   {caseRecord.jurisdiction || "—"}
                 </dd>
               </div>
-              <div>
+              <div className="flex items-center justify-between gap-3 py-2.5">
                 <dt className="text-muted-soft">N° de rôle</dt>
-                <dd className="mt-0.5 font-medium text-foreground">
+                <dd className="truncate text-right font-medium text-foreground">
                   {caseRecord.role_number || "—"}
                 </dd>
               </div>
-              <div>
+              <div className="py-2.5 last:pb-0">
                 <dt className="text-muted-soft">Prochaine action</dt>
-                <dd className="mt-0.5 font-medium text-foreground">
+                <dd className="mt-1 font-medium text-foreground">
                   {caseRecord.next_action || "—"}
                 </dd>
               </div>
@@ -154,23 +154,26 @@ export default async function CaseDetailPage({
           <Panel
             title={`Documents (${docsRes.data?.length ?? 0})`}
             action={
-              <Link href="/espace-avocat/documents" className="link-arrow text-xs">
+              <Link
+                href="/espace-avocat/documents"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-action-500 hover:underline"
+              >
                 <span>Gérer</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             }
+            contentClassName="p-0 sm:p-0"
           >
             {!docsRes.data || docsRes.data.length === 0 ? (
-              <p className="text-xs text-muted-soft">
-                Aucun document rattaché.
-              </p>
+              <div className="p-5">
+                <p className="text-xs text-muted-soft">
+                  Aucun document rattaché.
+                </p>
+              </div>
             ) : (
-              <div className="space-y-2">
+              <div className="divide-y divide-border-subtle">
                 {docsRes.data.map((d) => (
-                  <div
-                    key={d.id}
-                    className="rounded-lg border border-border-subtle bg-surface/50 p-2.5 text-xs"
-                  >
+                  <div key={d.id} className="px-5 py-3 text-xs">
                     <p className="truncate font-semibold text-foreground">
                       {d.title}
                     </p>

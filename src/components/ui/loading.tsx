@@ -313,18 +313,19 @@ export interface LoadingButtonProps
 
 const BUTTON_VARIANTS = {
   primary:
-    "bg-[#2E68A6] text-white shadow-sm hover:bg-[#245488] active:bg-[#1e40af] focus-visible:outline-[#2E68A6]",
+    "bg-action-500 text-white shadow-[var(--shadow-primary)] hover:bg-action-600 active:bg-action-700 focus-visible:ring-action-500",
   secondary:
-    "border border-[#2E68A6] bg-white text-[#2E68A6] hover:bg-[#eff6ff]",
-  dark: "border border-[#2E68A6] bg-[#122126] text-white hover:bg-[#18293A]",
-  ghost: "text-[#122126] hover:bg-[#eff6ff] hover:text-[#2E68A6]",
-  danger: "bg-[#b42318] text-white hover:bg-[#912018]",
+    "border border-border-strong bg-white text-foreground hover:border-action-500 hover:bg-surface hover:text-action-500",
+  dark: "bg-action-500 text-white shadow-[var(--shadow-primary)] hover:bg-action-600",
+  ghost: "text-muted hover:bg-surface hover:text-foreground",
+  danger:
+    "border border-error-border bg-error-bg text-error hover:opacity-90 focus-visible:ring-error",
 } as const;
 
 const BUTTON_SIZES = {
-  sm: "min-h-[40px] px-3.5 py-2 text-xs rounded-lg gap-1.5",
-  md: "min-h-[44px] px-5 py-2.5 text-sm rounded-lg gap-2",
-  lg: "min-h-[48px] px-6 py-3 text-[0.9375rem] rounded-lg gap-2",
+  sm: "min-h-[38px] px-4 text-xs rounded-full gap-1.5",
+  md: "min-h-[44px] px-5 text-sm rounded-full gap-2",
+  lg: "min-h-[48px] px-6 text-sm rounded-full gap-2",
 } as const;
 
 export const LoadingButton = React.forwardRef<
@@ -350,7 +351,7 @@ export const LoadingButton = React.forwardRef<
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex items-center justify-center font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+        "inline-flex items-center justify-center font-medium leading-[1.25] whitespace-nowrap transition-all duration-200 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
         BUTTON_VARIANTS[variant],
         BUTTON_SIZES[size],
         className
@@ -383,16 +384,16 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-[#F4F7FA] px-6 py-10 text-center",
+        "flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-border-strong bg-surface/60 px-6 py-14 text-center",
         className
       )}
     >
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-400 shadow-xs">
+      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-border-subtle bg-white text-muted-soft shadow-[var(--shadow-sm)]">
         {icon ?? <Inbox className="h-5 w-5" aria-hidden="true" />}
       </div>
-      <p className="text-sm font-semibold text-navy-950">{title}</p>
+      <p className="text-sm font-semibold text-foreground">{title}</p>
       {description && (
-        <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-500">
+        <p className="mt-1 max-w-sm text-xs leading-relaxed text-muted">
           {description}
         </p>
       )}
@@ -416,22 +417,22 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-center justify-center rounded-2xl border border-[#ecc1c1] bg-[#fdf0f0]/70 px-6 py-10 text-center",
+        "flex flex-col items-center justify-center rounded-[var(--radius-lg)] border border-error-border bg-error-bg px-6 py-14 text-center",
         className
       )}
     >
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#ecc1c1] bg-white text-[#a12626]">
+      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-error-border bg-white text-error">
         <AlertCircle className="h-5 w-5" aria-hidden="true" />
       </div>
-      <p className="text-sm font-semibold text-[#a12626]">{title}</p>
-      <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#7f1d1d]">
+      <p className="text-sm font-semibold text-foreground">{title}</p>
+      <p className="mt-1 max-w-sm text-xs leading-relaxed text-muted">
         {description}
       </p>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#ecc1c1] bg-white px-4 py-2 text-xs font-semibold text-[#a12626] transition-colors hover:bg-[#fdf0f0]"
+          className="mt-5 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-error-border bg-white px-4 text-xs font-medium text-error transition-colors hover:bg-error-bg cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Réessayer</span>

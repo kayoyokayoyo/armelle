@@ -55,18 +55,18 @@ export function CaseCard({
   updatedAt: string;
 }) {
   return (
-    <article className="rounded-[4px] border border-navy-950/12 bg-white p-5 transition-colors hover:border-navy-950/30">
+    <article className="rounded-[var(--radius-lg)] border border-border-subtle bg-white p-5 shadow-[var(--shadow-sm)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-md)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[0.6875rem] uppercase tracking-[0.16em] text-gold-600 font-medium">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-action-500">
           {reference}
         </span>
         <CaseStatus status={status} />
       </div>
-      <h4 className="mt-3 font-display text-xl text-navy-950">{title}</h4>
-      <p className="mt-1 text-xs text-stone-600">
+      <h4 className="mt-3 font-display text-lg font-bold text-foreground">{title}</h4>
+      <p className="mt-1 text-xs text-muted">
         {domain} · Client : {clientName}
       </p>
-      <div className="mt-4 flex items-center justify-between border-t border-navy-950/10 pt-3 text-xs text-stone-500">
+      <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-3 text-xs text-muted-soft">
         <span>Dernière mise à jour</span>
         <time>{updatedAt}</time>
       </div>
@@ -94,23 +94,23 @@ export function ClientProfile({
   casesCount: number;
 }) {
   return (
-    <div className="flex items-start gap-4 rounded-[4px] border border-navy-950/12 bg-white p-5">
+    <div className="flex items-start gap-4 rounded-[var(--radius-lg)] border border-border-subtle bg-white p-5 shadow-[var(--shadow-sm)]">
       <Avatar initials={initials} size="lg" />
       <div className="min-w-0 flex-1">
-        <h4 className="font-display text-xl text-navy-950 truncate">{name}</h4>
-        <div className="mt-2 space-y-1 text-xs text-stone-600">
+        <h4 className="font-display text-lg font-bold text-foreground truncate">{name}</h4>
+        <div className="mt-2 space-y-1 text-xs text-muted">
           <p className="flex items-center gap-2 truncate">
-            <Mail className="h-3.5 w-3.5 text-gold-600 shrink-0" aria-hidden="true" />
+            <Mail className="h-3.5 w-3.5 text-action-500 shrink-0" aria-hidden="true" />
             {email}
           </p>
           {phone && (
             <p className="flex items-center gap-2">
-              <Phone className="h-3.5 w-3.5 text-gold-600 shrink-0" aria-hidden="true" />
+              <Phone className="h-3.5 w-3.5 text-action-500 shrink-0" aria-hidden="true" />
               {phone}
             </p>
           )}
         </div>
-        <p className="mt-3 text-[0.6875rem] uppercase tracking-[0.14em] text-stone-500">
+        <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.12em] text-muted-soft">
           {casesCount} dossier{casesCount > 1 ? "s" : ""} associé{casesCount > 1 ? "s" : ""}
         </p>
       </div>
@@ -164,15 +164,15 @@ export function AppointmentCard({
   tone?: StatusTone;
 }) {
   return (
-    <div className="rounded-[4px] border border-navy-950/12 bg-white p-5">
+    <div className="rounded-[var(--radius-lg)] border border-border-subtle bg-white p-5 shadow-[var(--shadow-sm)]">
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-xs text-stone-600">
-          <Calendar className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
+        <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+          <Calendar className="h-3.5 w-3.5 text-action-500" aria-hidden="true" />
           {date} · {time}
         </span>
         <Badge tone={tone}>{mode}</Badge>
       </div>
-      <h4 className="mt-3 font-display text-lg text-navy-950">{title}</h4>
+      <h4 className="mt-3 font-display text-base font-bold text-foreground">{title}</h4>
     </div>
   );
 }
@@ -190,25 +190,25 @@ export function ConsultationSummary({
   statusLabel?: string;
 }) {
   return (
-    <div className="rounded-[4px] border border-navy-950/12 bg-ivory-50 p-5">
+    <div className="rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[0.6875rem] uppercase tracking-[0.16em] text-gold-600 font-medium">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-action-500">
           Demande de consultation
         </p>
         <Badge tone="warning">{statusLabel}</Badge>
       </div>
       <dl className="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-3">
         <div>
-          <dt className="text-stone-500">Domaine</dt>
-          <dd className="mt-0.5 font-medium text-navy-950">{domain}</dd>
+          <dt className="text-muted-soft">Domaine</dt>
+          <dd className="mt-0.5 font-medium text-foreground">{domain}</dd>
         </div>
         <div>
-          <dt className="text-stone-500">Nature</dt>
-          <dd className="mt-0.5 font-medium text-navy-950">{requestType}</dd>
+          <dt className="text-muted-soft">Nature</dt>
+          <dd className="mt-0.5 font-medium text-foreground">{requestType}</dd>
         </div>
         <div>
-          <dt className="text-stone-500">Modalité souhaitée</dt>
-          <dd className="mt-0.5 font-medium text-navy-950">{preferredContact}</dd>
+          <dt className="text-muted-soft">Modalité souhaitée</dt>
+          <dd className="mt-0.5 font-medium text-foreground">{preferredContact}</dd>
         </div>
       </dl>
     </div>
@@ -270,22 +270,22 @@ export function CommunicationHistory({
   messages: Array<{ id: string; sender: string; excerpt: string; date: string; unread?: boolean }>;
 }) {
   return (
-    <ul className="divide-y divide-navy-950/10 rounded-[4px] border border-navy-950/12 bg-white">
+    <ul className="divide-y divide-border-subtle rounded-[var(--radius-lg)] border border-border-subtle bg-white shadow-[var(--shadow-sm)]">
       {messages.map((msg) => (
         <li key={msg.id} className="flex items-start gap-3 px-5 py-4">
           <MessageSquare
             className={cn(
               "mt-0.5 h-4 w-4 shrink-0",
-              msg.unread ? "text-gold-600" : "text-stone-400"
+              msg.unread ? "text-action-500" : "text-muted-soft"
             )}
             aria-hidden="true"
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-sm font-medium text-navy-950">{msg.sender}</p>
-              <time className="text-xs text-stone-500">{msg.date}</time>
+              <p className="text-sm font-semibold text-foreground">{msg.sender}</p>
+              <time className="text-xs text-muted-soft">{msg.date}</time>
             </div>
-            <p className="mt-1 text-xs text-stone-600 leading-relaxed">{msg.excerpt}</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted">{msg.excerpt}</p>
           </div>
         </li>
       ))}
@@ -328,12 +328,12 @@ export function DocumentValidation({
   onRequestRevision?: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-4 rounded-[4px] border border-navy-950/12 bg-ivory-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-border-subtle bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
-        <ShieldCheck className="mt-0.5 h-5 w-5 text-gold-600 shrink-0" aria-hidden="true" />
+        <ShieldCheck className="mt-0.5 h-5 w-5 text-action-500 shrink-0" aria-hidden="true" />
         <div>
-          <p className="text-sm font-medium text-navy-950">{documentName}</p>
-          <p className="mt-0.5 text-xs text-stone-600">
+          <p className="text-sm font-semibold text-foreground">{documentName}</p>
+          <p className="mt-0.5 text-xs text-muted">
             Vérification requise avant validation définitive du document.
           </p>
         </div>

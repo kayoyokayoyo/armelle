@@ -49,13 +49,13 @@ export default async function ClientDetailPage({
         title={client.display_name}
         description={
           client.client_type === "company"
-            ? "Personne morale"
-            : "Personne physique"
+            ? "Entreprise / Organisation"
+            : "Particulier"
         }
         actions={
           <Link href="/espace-avocat/clients" className="btn-secondary">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Retour aux clients</span>
+            <span>Clients</span>
           </Link>
         }
       />
@@ -68,34 +68,39 @@ export default async function ClientDetailPage({
           />
         </div>
         <div className="lg:col-span-4">
-          <Panel title={`Dossiers associés (${cases?.length ?? 0})`}>
+          <Panel
+            title={`Dossiers associés (${cases?.length ?? 0})`}
+            contentClassName="p-0 sm:p-0"
+          >
             {!cases || cases.length === 0 ? (
-              <EmptyBlock
-                icon={<FolderKanban className="h-5 w-5" aria-hidden="true" />}
-                title="Aucun dossier associé"
-              />
+              <div className="p-5">
+                <EmptyBlock
+                  icon={<FolderKanban className="h-5 w-5" aria-hidden="true" />}
+                  title="Aucun dossier associé"
+                />
+              </div>
             ) : (
-              <div className="space-y-3">
+              <div className="divide-y divide-border-subtle">
                 {cases.map((c) => {
                   const meta = CASE_STATUS_LABELS[c.status as CaseStatusValue];
                   return (
                     <Link
                       key={c.id}
                       href={`/espace-avocat/dossiers/${c.id}`}
-                      className="block rounded-xl border border-[#E4EAF1] bg-[#F8FAFC] p-3.5 transition-colors hover:border-[#2E68A6] hover:bg-white"
+                      className="flex items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-surface/60"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-[#2E68A6]">
-                          {c.reference}
-                        </span>
-                        <StatusBadge label={meta.label} tone={meta.tone} />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-foreground">
+                          {c.title}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs text-muted-soft">
+                          <span className="font-mono font-medium text-action-500">
+                            {c.reference}
+                          </span>{" "}
+                          · {formatDateFr(c.updated_at)}
+                        </p>
                       </div>
-                      <p className="mt-1.5 text-sm font-semibold text-[#18293A]">
-                        {c.title}
-                      </p>
-                      <p className="mt-1 text-[0.72rem] text-[#64748B]">
-                        Mis à jour le {formatDateFr(c.updated_at)}
-                      </p>
+                      <StatusBadge label={meta.label} tone={meta.tone} />
                     </Link>
                   );
                 })}

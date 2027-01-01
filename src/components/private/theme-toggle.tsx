@@ -32,12 +32,12 @@ export function ThemeToggle() {
       title={dark ? "Passer en mode clair" : "Passer en mode sombre"}
       aria-label={dark ? "Passer en mode clair" : "Passer en mode sombre"}
       aria-pressed={dark}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground dark:border-[#243947] dark:bg-[#16262F] dark:text-[#C4D3E0] dark:hover:border-[#3A5568] dark:hover:bg-[#1E313D] dark:hover:text-white"
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground dark:border-[#243947] dark:bg-[#16262F] dark:text-[#C4D3E0] dark:hover:border-[#3A5568] dark:hover:bg-[#1E313D] dark:hover:text-white cursor-pointer"
     >
       {mounted && dark ? (
-        <Sun className="h-4 w-4" aria-hidden="true" />
+        <Sun className="h-[15px] w-[15px]" strokeWidth={1.9} aria-hidden="true" />
       ) : (
-        <Moon className="h-4 w-4" aria-hidden="true" />
+        <Moon className="h-[15px] w-[15px]" strokeWidth={1.9} aria-hidden="true" />
       )}
     </button>
   );

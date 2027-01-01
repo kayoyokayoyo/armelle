@@ -17,6 +17,8 @@ import {
 } from "@/app/espace-avocat/ops-actions";
 import { EmptyState, Spinner } from "@/components/ui/loading";
 import { formatDateFr } from "@/components/private/ui";
+import { playFeedbackSound } from "@/components/private/feedback-sound";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 export interface NotificationItem {
@@ -51,26 +53,86 @@ function getNotificationIcon(entityType: string | null, kind: string) {
 }
 
 export function NotificationsBell({
+  userId,
   initialNotifications,
   initialUnreadCount,
   fallbackHref,
 }: {
+  userId?: string;
   initialNotifications: NotificationItem[];
   initialUnreadCount: number;
   fallbackHref: string;
 }) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
-  const [items, setItems] = React.useState<NotificationItem[]>(initialNotifications);
+  const [items, setItems] = React.useState<NotificationItem[]>(() =>
+    initialNotifications.filter((n) => !n.is_read)
+  );
   const [unreadCount, setUnreadCount] = React.useState<number>(initialUnreadCount);
   const [markingAll, setMarkingAll] = React.useState(false);
   const [busyId, setBusyId] = React.useState<string | null>(null);
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    setItems(initialNotifications);
+    setItems(initialNotifications.filter((n) => !n.is_read));
     setUnreadCount(initialUnreadCount);
   }, [initialNotifications, initialUnreadCount]);
+
+  // Synchronisation temps réel des nouvelles notifications via Supabase Realtime
+  React.useEffect(() => {
+    if (!userId) return;
+    let supabase: ReturnType<typeof createSupabaseBrowserClient> | null = null;
+    let channel: ReturnType<
+      ReturnType<typeof createSupabaseBrowserClient>["channel"]
+    > | null = null;
+    try {
+      supabase = createSupabaseBrowserClient();
+      channel = supabase
+        .channel(`kma-notifs-${userId}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "notifications",
+            filter: `recipient_user_id=eq.${userId}`,
+          },
+          (payload) => {
+            const incoming = payload.new as NotificationItem;
+            if (!incoming || incoming.is_read) return;
+            setItems((prev) =>
+              prev.some((n) => n.id === incoming.id)
+                ? prev
+                : [incoming, ...prev]
+            );
+            setUnreadCount((prev) => prev + 1);
+            playFeedbackSound("info");
+          }
+        )
+        .on(
+          "postgres_changes",
+          {
+            event: "UPDATE",
+            schema: "public",
+            table: "notifications",
+            filter: `recipient_user_id=eq.${userId}`,
+          },
+          (payload) => {
+            const updated = payload.new as NotificationItem;
+            if (updated?.is_read) {
+              setItems((prev) => prev.filter((n) => n.id !== updated.id));
+              setUnreadCount((prev) => Math.max(0, prev - 1));
+            }
+          }
+        )
+        .subscribe();
+    } catch {
+      // Realtime indisponible : on reste sur les données serveur
+    }
+    return () => {
+      if (channel && supabase) supabase.removeChannel(channel);
+    };
+  }, [userId]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -91,15 +153,12 @@ export function NotificationsBell({
   }, [open]);
 
   async function handleSelect(item: NotificationItem) {
-    if (!item.is_read) {
-      setBusyId(item.id);
-      setItems((prev) =>
-        prev.map((n) => (n.id === item.id ? { ...n, is_read: true } : n))
-      );
-      setUnreadCount((prev) => Math.max(0, prev - 1));
-      await markNotificationReadAction(item.id);
-      setBusyId(null);
-    }
+    setBusyId(item.id);
+    // Retrait immédiat de la liste dès la lecture
+    setItems((prev) => prev.filter((n) => n.id !== item.id));
+    setUnreadCount((prev) => Math.max(0, prev - 1));
+    await markNotificationReadAction(item.id);
+    setBusyId(null);
     setOpen(false);
     router.push(item.link_path || fallbackHref);
     router.refresh();
@@ -108,7 +167,7 @@ export function NotificationsBell({
   async function handleMarkAllRead() {
     if (unreadCount === 0 || markingAll) return;
     setMarkingAll(true);
-    setItems((prev) => prev.map((n) => ({ ...n, is_read: true })));
+    setItems([]);
     setUnreadCount(0);
     await markAllNotificationsReadAction();
     setMarkingAll(false);
@@ -128,13 +187,13 @@ export function NotificationsBell({
             : "Notifications"
         }
         className={cn(
-          "relative inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground",
-          open && "border-action-200 bg-action-100 text-action-600"
+          "relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-white text-muted transition-colors hover:border-border-strong hover:bg-surface hover:text-foreground dark:border-[#243947] dark:bg-[#16262F] dark:text-[#C4D3E0] dark:hover:border-[#3A5568] dark:hover:bg-[#1E313D] dark:hover:text-white cursor-pointer",
+          open && "border-action-200 bg-action-100 text-action-600 dark:border-[#3A6A9B] dark:bg-[#2E68A6]/25 dark:text-[#93C5FD]"
         )}
       >
-        <Bell className="h-4 w-4" aria-hidden="true" />
+        <Bell className="h-[15px] w-[15px]" strokeWidth={1.9} aria-hidden="true" />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4.5 min-w-[1.125rem] items-center justify-center rounded-full bg-action-500 px-1 text-[0.62rem] font-bold text-white ring-2 ring-white">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-action-500 px-1 text-[9.5px] font-bold leading-none text-white ring-2 ring-white dark:ring-[#111E25]">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -144,7 +203,7 @@ export function NotificationsBell({
         <div
           role="dialog"
           aria-label="Notifications récentes"
-          className="fixed inset-x-3 top-[4.25rem] z-50 overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[0_14px_38px_rgba(18,33,38,0.12)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[360px]"
+          className="fixed inset-x-3 top-[4.25rem] z-50 overflow-hidden rounded-[var(--radius-lg)] border border-border-subtle bg-white shadow-[var(--shadow-md)] dark:border-[#223644] dark:bg-[#15232B] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-[360px]"
         >
           <div className="flex items-center justify-between gap-2 border-b border-border-subtle bg-surface/60 px-4 py-3">
             <div>

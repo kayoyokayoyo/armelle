@@ -28,11 +28,10 @@ export default async function EspaceAvocatLayout({
   let notifications: NotificationItem[] = [];
   let pendingConsults = 0;
   let pendingDocs = 0;
-  let pendingTasks = 0;
   let unreadMessages = 0;
 
   if (supabase) {
-    const [n, nList, c, d, t, m] = await Promise.all([
+    const [n, nList, c, d, m] = await Promise.all([
       supabase
         .from("notifications")
         .select("id", { count: "exact", head: true })
@@ -55,10 +54,6 @@ export default async function EspaceAvocatLayout({
         .select("id", { count: "exact", head: true })
         .eq("review_status", "pending_review"),
       supabase
-        .from("tasks")
-        .select("id", { count: "exact", head: true })
-        .in("status", ["todo", "in_progress"]),
-      supabase
         .from("messages")
         .select("id", { count: "exact", head: true })
         .eq("sender_role", "CLIENT")
@@ -68,7 +63,6 @@ export default async function EspaceAvocatLayout({
     notifications = (nList.data ?? []) as NotificationItem[];
     pendingConsults = c.count ?? 0;
     pendingDocs = d.count ?? 0;
-    pendingTasks = t.count ?? 0;
     unreadMessages = m.count ?? 0;
   }
 
@@ -102,13 +96,6 @@ export default async function EspaceAvocatLayout({
       label: "Rendez-vous",
       href: "/espace-avocat/agenda",
       icon: "agenda",
-      group: "Organisation",
-    },
-    {
-      label: "Tâches & délais",
-      href: "/espace-avocat/taches",
-      icon: "tasks",
-      badge: pendingTasks,
       group: "Organisation",
     },
     {
@@ -160,6 +147,7 @@ export default async function EspaceAvocatLayout({
   return (
     <WorkspaceShell
       role="AVOCAT"
+      userId={session.userId}
       userName={session.fullName}
       userEmail={session.email}
       unreadNotifications={unreadNotifs}

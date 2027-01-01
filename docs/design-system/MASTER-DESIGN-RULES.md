@@ -19,8 +19,8 @@ Direction visuelle **Editorial Clarity** : une interface claire, aérée, contem
    - **Bordures** : subtile `#E4EAF1`, forte `#CFD9E4`.
    - **Statuts** : succès `#0F7652`, alerte `#9A5B13`, erreur `#B42318`, info `#2E68A6`.
    - **Duo typographique** : **Plus Jakarta Sans** (titres, display) + **Inter** (textes courants, UI).
-   - **Rayons** : `6px` (boutons, champs), `12px` (cartes), `16px` (panneaux/médias).
-   - **Règle unique des boutons** : `--btn-height: 42px`, `--btn-padding-x: 1.25rem`, `--btn-font-size: 0.875rem`, `white-space: nowrap`. Aucune surcharge de hauteur/padding par page.
+   - **Rayons (v3.1 — formes légères Landry Net × palette KMA)** : `10px` (miniatures/éléments compacts), `14px` (champs, sélecteurs, alertes, navigation active), `20px` (cartes, tableaux, modales, états vides/erreurs), `9999px` (pill : boutons, badges, onglets, pagination, toast).
+   - **Règle unique des boutons** : pill `rounded-full`, hauteur de référence `--btn-height: 44px`, `--btn-padding-x: 1.25rem`, `--btn-font-size: 0.875rem`, `white-space: nowrap`, `active:scale-[0.98]`. Aucune surcharge de taille individuelle par page.
 4. **Sobriété & hiérarchie** :
    - Éviter toute surcharge décorative (pas de bordures dorées lourdes, pas de halos lumineux, pas d'ombres marquées).
    - Alterner proprement bandes blanches et bandes `#F4F7FA` pour créer un rythme lisible.

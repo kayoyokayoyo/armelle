@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { requireLawyer } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/private/ui";
@@ -32,9 +34,15 @@ export default async function ConsultationDetailPage({
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Gestion"
-        title={`Consultation ${consultation.reference_id}`}
-        description={`Demande de ${consultation.requester_name} · ${consultation.domain_label}.`}
+        eyebrow={`Consultation · ${consultation.reference_id}`}
+        title={consultation.requester_name}
+        description={consultation.domain_label}
+        actions={
+          <Link href="/espace-avocat/consultations" className="btn-secondary">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Consultations</span>
+          </Link>
+        }
       />
       <ConsultationDetailClient consultation={consultation} />
     </div>

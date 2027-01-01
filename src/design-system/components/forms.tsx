@@ -1,10 +1,62 @@
+"use client";
+
 import * as React from "react";
 import { Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /* -------------------------------------------------------------------------- */
-/* FormField Wrapper                                                          */
+/* FieldWrapper / FormField — forme Landry Net × palette KMA Légal            */
 /* -------------------------------------------------------------------------- */
+
+const CONTROL_BASE =
+  "w-full rounded-[var(--radius-md)] border bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-muted-soft transition-colors focus:outline-none focus:ring-2 disabled:bg-surface disabled:text-muted-soft disabled:cursor-not-allowed";
+
+const controlState = (hasError?: boolean) =>
+  hasError
+    ? "border-error-border focus:border-error focus:ring-error/15"
+    : "border-border-subtle hover:border-border-strong focus:border-action-500 focus:ring-action-500/15";
+
+function FieldWrapper({
+  id,
+  label,
+  required,
+  hint,
+  error,
+  children,
+  className,
+}: {
+  id: string;
+  label?: string;
+  required?: boolean;
+  hint?: string;
+  error?: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("space-y-1.5", className)}>
+      {label && (
+        <label
+          htmlFor={id}
+          className="block text-xs font-medium text-foreground"
+        >
+          {label}
+          {required && <span className="ml-0.5 text-action-500">*</span>}
+        </label>
+      )}
+      {children}
+      {error ? (
+        <p id={`${id}-error`} className="text-xs text-error" role="alert">
+          {error}
+        </p>
+      ) : hint ? (
+        <p id={`${id}-helper`} className="text-xs text-muted-soft">
+          {hint}
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
 export function FormField({
   id,
@@ -24,97 +76,161 @@ export function FormField({
   className?: string;
 }) {
   return (
-    <div className={cn("space-y-1.5", className)}>
-      <label
-        htmlFor={id}
-        className="block text-xs font-medium uppercase tracking-[0.14em] text-navy-900"
-      >
-        {label}
-        {required && <span className="ml-1 text-gold-600">*</span>}
-      </label>
+    <FieldWrapper
+      id={id}
+      label={label}
+      required={required}
+      hint={helper}
+      error={error}
+      className={className}
+    >
       {children}
-      {error ? (
-        <p id={`${id}-error`} className="text-xs text-error">
-          {error}
-        </p>
-      ) : helper ? (
-        <p id={`${id}-helper`} className="text-xs text-stone-500">
-          {helper}
-        </p>
-      ) : null}
-    </div>
+    </FieldWrapper>
   );
 }
 
-const INPUT_BASE =
-  "w-full rounded-[2px] border border-navy-950/18 bg-white px-3.5 text-sm text-navy-950 placeholder:text-stone-400 transition-colors focus:border-navy-950 focus:outline-none disabled:bg-ivory-100 disabled:text-stone-400";
-
 /* -------------------------------------------------------------------------- */
-/* Input, Textarea, Select                                                    */
+/* Input, Textarea, Select — rounded-[14px] Landry Net × palette KMA Légal    */
 /* -------------------------------------------------------------------------- */
 
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  label?: string;
+  hint?: string;
+  error?: string;
   hasError?: boolean;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, hasError, ...props }, ref) => (
-    <input
-      ref={ref}
-      aria-invalid={hasError || undefined}
-      className={cn(
-        INPUT_BASE,
-        "h-11",
-        hasError && "border-error focus:border-error",
-        className
-      )}
-      {...props}
-    />
-  )
+  ({ id, label, hint, error, hasError, required, className, ...props }, ref) => {
+    const autoId = React.useId();
+    const fieldId = id ?? autoId;
+    const isError = Boolean(error || hasError);
+
+    const inputEl = (
+      <input
+        ref={ref}
+        id={fieldId}
+        required={required}
+        aria-invalid={isError || undefined}
+        className={cn(CONTROL_BASE, "min-h-[44px]", controlState(isError), className)}
+        {...props}
+      />
+    );
+
+    if (label || hint || error) {
+      return (
+        <FieldWrapper
+          id={fieldId}
+          label={label}
+          required={required}
+          hint={hint}
+          error={error}
+        >
+          {inputEl}
+        </FieldWrapper>
+      );
+    }
+
+    return inputEl;
+  }
 );
 Input.displayName = "Input";
 
-export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+export interface TextareaProps
+  extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label?: string;
+  hint?: string;
+  error?: string;
   hasError?: boolean;
 }
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, hasError, ...props }, ref) => (
-    <textarea
-      ref={ref}
-      aria-invalid={hasError || undefined}
-      className={cn(
-        INPUT_BASE,
-        "py-3 min-h-[112px] resize-y",
-        hasError && "border-error focus:border-error",
-        className
-      )}
-      {...props}
-    />
-  )
+  ({ id, label, hint, error, hasError, required, className, ...props }, ref) => {
+    const autoId = React.useId();
+    const fieldId = id ?? autoId;
+    const isError = Boolean(error || hasError);
+
+    const el = (
+      <textarea
+        ref={ref}
+        id={fieldId}
+        required={required}
+        aria-invalid={isError || undefined}
+        className={cn(
+          CONTROL_BASE,
+          "min-h-[112px] py-3 resize-y",
+          controlState(isError),
+          className
+        )}
+        {...props}
+      />
+    );
+
+    if (label || hint || error) {
+      return (
+        <FieldWrapper
+          id={fieldId}
+          label={label}
+          required={required}
+          hint={hint}
+          error={error}
+        >
+          {el}
+        </FieldWrapper>
+      );
+    }
+
+    return el;
+  }
 );
 Textarea.displayName = "Textarea";
 
-export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+export interface SelectProps
+  extends React.SelectHTMLAttributes<HTMLSelectElement> {
+  label?: string;
+  hint?: string;
+  error?: string;
   hasError?: boolean;
 }
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, hasError, children, ...props }, ref) => (
-    <select
-      ref={ref}
-      aria-invalid={hasError || undefined}
-      className={cn(
-        INPUT_BASE,
-        "h-11",
-        hasError && "border-error focus:border-error",
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </select>
-  )
+  (
+    { id, label, hint, error, hasError, required, className, children, ...props },
+    ref
+  ) => {
+    const autoId = React.useId();
+    const fieldId = id ?? autoId;
+    const isError = Boolean(error || hasError);
+
+    const el = (
+      <select
+        ref={ref}
+        id={fieldId}
+        required={required}
+        aria-invalid={isError || undefined}
+        className={cn(CONTROL_BASE, "min-h-[44px]", controlState(isError), className)}
+        {...props}
+      >
+        {children}
+      </select>
+    );
+
+    if (label || hint || error) {
+      return (
+        <FieldWrapper
+          id={fieldId}
+          label={label}
+          required={required}
+          hint={hint}
+          error={error}
+        >
+          {el}
+        </FieldWrapper>
+      );
+    }
+
+    return el;
+  }
 );
 Select.displayName = "Select";
 
@@ -141,7 +257,7 @@ export function Checkbox({
     <label
       htmlFor={id}
       className={cn(
-        "flex items-start gap-3 text-sm text-stone-700 cursor-pointer",
+        "flex items-start gap-3 text-sm text-muted cursor-pointer",
         disabled && "opacity-55 cursor-not-allowed",
         className
       )}
@@ -152,7 +268,7 @@ export function Checkbox({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}
-        className="mt-1 h-4 w-4 accent-navy-900"
+        className="mt-1 h-4 w-4 rounded accent-action-500"
       />
       <span className="leading-relaxed">{label}</span>
     </label>
@@ -174,7 +290,7 @@ export function Switch({
 }) {
   return (
     <div className="flex items-center justify-between gap-4">
-      <label htmlFor={id} className="text-sm text-navy-900 cursor-pointer">
+      <label htmlFor={id} className="text-sm text-foreground cursor-pointer">
         {label}
       </label>
       <button
@@ -186,12 +302,14 @@ export function Switch({
         onClick={() => onChange(!checked)}
         className={cn(
           "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors cursor-pointer disabled:opacity-50",
-          checked ? "border-navy-900 bg-navy-900" : "border-stone-300 bg-ivory-200"
+          checked
+            ? "border-action-500 bg-action-500"
+            : "border-border-strong bg-surface-tint"
         )}
       >
         <span
           className={cn(
-            "inline-block h-4 w-4 rounded-full bg-white transition-transform",
+            "inline-block h-4 w-4 rounded-full bg-white shadow-xs transition-transform",
             checked ? "translate-x-6" : "translate-x-1"
           )}
         />
@@ -201,7 +319,7 @@ export function Switch({
 }
 
 /* -------------------------------------------------------------------------- */
-/* FileUpload zone (for private space foundation)                             */
+/* FileUpload zone                                                            */
 /* -------------------------------------------------------------------------- */
 
 export function FileUploadZone({
@@ -214,12 +332,12 @@ export function FileUploadZone({
   onFilesSelected?: (files: FileList | null) => void;
 }) {
   return (
-    <label className="flex cursor-pointer flex-col items-center justify-center rounded-[4px] border border-dashed border-navy-950/25 bg-ivory-50 px-6 py-8 text-center transition-colors hover:border-navy-950/50 hover:bg-ivory-100/70">
-      <Upload className="h-5 w-5 text-gold-600" aria-hidden="true" />
-      <span className="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-navy-950">
-        {label}
-      </span>
-      <span className="mt-1 text-xs text-stone-500">{hint}</span>
+    <label className="flex cursor-pointer flex-col items-center justify-center rounded-[var(--radius-lg)] border border-dashed border-border-strong bg-surface/60 px-6 py-8 text-center transition-colors hover:border-action-500 hover:bg-action-100/50">
+      <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border border-border-subtle bg-white text-action-500 shadow-[var(--shadow-sm)]">
+        <Upload className="h-5 w-5" aria-hidden="true" />
+      </div>
+      <span className="mt-3 text-xs font-semibold text-foreground">{label}</span>
+      <span className="mt-1 text-xs text-muted-soft">{hint}</span>
       <input
         type="file"
         className="sr-only"

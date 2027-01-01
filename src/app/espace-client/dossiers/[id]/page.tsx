@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { requireClient } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { PageHeader, Panel, StatusBadge, formatDateFr } from "@/components/private/ui";
@@ -40,36 +41,53 @@ export default async function ClientCaseDetailPage({
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`${caseRecord.reference} — ${caseRecord.title}`}
-        description={`Ouvert le ${formatDateFr(caseRecord.opened_at)} · Dernière mise à jour le ${formatDateFr(caseRecord.updated_at)}`}
+        eyebrow={`Dossier ${caseRecord.reference}`}
+        title={caseRecord.title}
+        description={`Ouvert le ${formatDateFr(caseRecord.opened_at)} · Mis à jour le ${formatDateFr(caseRecord.updated_at)}`}
         actions={
-          <div className="flex items-center gap-2">
+          <>
             <StatusBadge label={statusMeta.label} tone={statusMeta.tone} />
-            <Link href="/espace-client/dossiers" className="rounded-[4px] border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold">
-              ← Mes dossiers
+            <Link href="/espace-client/dossiers" className="btn-secondary">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Dossiers</span>
             </Link>
-          </div>
+          </>
         }
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           <Panel title="Synthèse communiquée">
-            <p className="whitespace-pre-line text-sm text-slate-700">
-              {caseRecord.client_summary || "Aucune synthèse complémentaire n'a encore été publiée pour ce dossier."}
+            <p className="whitespace-pre-line text-sm leading-relaxed text-muted">
+              {caseRecord.client_summary ||
+                "Aucune synthèse complémentaire n'a encore été publiée pour ce dossier."}
             </p>
           </Panel>
 
-          <Panel title="Événements publiés">
+          <Panel title="Événements publiés" contentClassName="p-0 sm:p-0">
             {!events || events.length === 0 ? (
-              <p className="text-xs text-slate-500">Aucun événement publié pour le moment.</p>
+              <div className="p-5 sm:p-6">
+                <p className="text-xs text-muted-soft">
+                  Aucun événement publié pour le moment.
+                </p>
+              </div>
             ) : (
-              <div className="space-y-3">
+              <div className="divide-y divide-border-subtle">
                 {events.map((ev) => (
-                  <div key={ev.id} className="border-l-2 border-gold-400 pl-3.5">
-                    <p className="text-sm font-semibold text-navy-950">{ev.title}</p>
-                    <p className="text-xs text-slate-500">{formatDateFr(ev.event_date, true)}</p>
-                    {ev.description && <p className="mt-1 text-sm text-slate-700">{ev.description}</p>}
+                  <div key={ev.id} className="px-5 py-4 sm:px-6">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="text-sm font-semibold text-foreground">
+                        {ev.title}
+                      </p>
+                      <time className="text-xs text-muted-soft">
+                        {formatDateFr(ev.event_date, true)}
+                      </time>
+                    </div>
+                    {ev.description && (
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                        {ev.description}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>
@@ -77,12 +95,29 @@ export default async function ClientCaseDetailPage({
           </Panel>
         </div>
 
-        <div className="lg:col-span-4">
-          <Panel title="Étape actuelle">
-            <p className="text-sm font-semibold text-navy-950">
-              {stepRel?.client_visible_label || stepRel?.label || "Suivi en cours"}
-            </p>
-            <p className="mt-2 text-xs text-slate-500">
+        <div className="space-y-6 lg:col-span-4">
+          <Panel title="Informations">
+            <dl className="divide-y divide-border-subtle text-xs">
+              <div className="flex items-center justify-between gap-3 py-2.5 first:pt-0">
+                <dt className="text-muted-soft">Référence</dt>
+                <dd className="font-mono font-semibold text-action-500">
+                  {caseRecord.reference}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-3 py-2.5">
+                <dt className="text-muted-soft">Étape actuelle</dt>
+                <dd className="text-right font-semibold text-foreground">
+                  {stepRel?.client_visible_label || stepRel?.label || "Suivi en cours"}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-3 py-2.5 last:pb-0">
+                <dt className="text-muted-soft">Statut</dt>
+                <dd>
+                  <StatusBadge label={statusMeta.label} tone={statusMeta.tone} />
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-4 rounded-[var(--radius-md)] border border-border-subtle bg-surface px-3.5 py-2.5 text-xs leading-relaxed text-muted-soft">
               Les informations internes du cabinet restent strictement confidentielles.
             </p>
           </Panel>

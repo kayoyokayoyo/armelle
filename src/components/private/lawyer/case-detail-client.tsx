@@ -21,6 +21,7 @@ import {
   selectClass,
   textareaClass,
 } from "@/components/private/ui";
+import { playFeedbackSound } from "@/components/private/feedback-sound";
 import { CASE_STATUS_LABELS, type CaseStatusValue } from "@/types/private";
 
 export function CaseDetailClient({
@@ -93,6 +94,7 @@ export function CaseDetailClient({
     setFeedback(null);
     const res = await fn();
     setBusy(false);
+    playFeedbackSound(res.ok ? "success" : "error");
     setFeedback({ tone: res.ok ? "success" : "error", message: res.message });
     if (res.ok) router.refresh();
   }
@@ -121,7 +123,7 @@ export function CaseDetailClient({
         <div className="p-5 sm:p-6">
           {tab === "pilotage" && (
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-              <div className="space-y-3.5 rounded-xl border border-border-subtle bg-surface/50 p-4 sm:p-5">
+              <div className="space-y-3.5 rounded-[var(--radius-md)] border border-border-subtle bg-surface p-4 dark:border-[#223644] dark:bg-[#111E25] sm:p-5">
                 <h3 className="font-display text-sm font-bold text-foreground">
                   Statut général du dossier
                 </h3>
@@ -172,7 +174,7 @@ export function CaseDetailClient({
                 </LoadingButton>
               </div>
 
-              <div className="space-y-3.5 rounded-xl border border-border-subtle bg-surface/50 p-4 sm:p-5">
+              <div className="space-y-3.5 rounded-[var(--radius-md)] border border-border-subtle bg-surface p-4 dark:border-[#223644] dark:bg-[#111E25] sm:p-5">
                 <h3 className="font-display text-sm font-bold text-foreground">
                   Étape opérationnelle (Workflow)
                 </h3>
@@ -223,7 +225,7 @@ export function CaseDetailClient({
                 )}
               </div>
 
-              <div className="space-y-3.5 rounded-xl border border-border-subtle bg-surface/50 p-4 sm:p-5 lg:col-span-2">
+              <div className="space-y-3.5 rounded-[var(--radius-md)] border border-border-subtle bg-surface p-4 dark:border-[#223644] dark:bg-[#111E25] sm:p-5 lg:col-span-2">
                 <h3 className="font-display text-sm font-bold text-foreground">
                   Informations publiées au client
                 </h3>
@@ -276,7 +278,7 @@ export function CaseDetailClient({
                   await runAction(() => addCasePartyAction(caseRecord.id, fd));
                   form.reset();
                 }}
-                className="grid grid-cols-1 gap-3 rounded-xl border border-border-subtle bg-surface/50 p-4 sm:grid-cols-4"
+                className="grid grid-cols-1 gap-3 rounded-[var(--radius-md)] border border-border-subtle bg-surface p-4 dark:border-[#223644] dark:bg-[#111E25] sm:grid-cols-4"
               >
                 <input
                   name="full_name"
@@ -347,7 +349,7 @@ export function CaseDetailClient({
                   await runAction(() => addCaseEventAction(caseRecord.id, fd));
                   form.reset();
                 }}
-                className="space-y-3 rounded-xl border border-border-subtle bg-surface/50 p-4"
+                className="space-y-3 rounded-[var(--radius-md)] border border-border-subtle bg-surface p-4 dark:border-[#223644] dark:bg-[#111E25]"
               >
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <input
@@ -396,7 +398,7 @@ export function CaseDetailClient({
                   {events.map((ev) => (
                     <div
                       key={ev.id}
-                      className="rounded-xl border border-border-subtle bg-white p-4"
+                      className="rounded-[var(--radius-md)] border border-border-subtle bg-white p-4 dark:border-[#223644] dark:bg-[#15232B]"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-foreground">
@@ -434,9 +436,9 @@ export function CaseDetailClient({
                   await runAction(() => addCaseNoteAction(caseRecord.id, fd));
                   form.reset();
                 }}
-                className="space-y-3 rounded-xl border border-warning-border bg-warning-bg/50 p-4"
+                className="space-y-3 rounded-[var(--radius-md)] border border-warning-border bg-warning-bg p-4 dark:border-[#B45309]/50 dark:bg-[#D97706]/14"
               >
-                <p className="text-xs font-semibold text-warning">
+                <p className="text-xs font-semibold text-warning dark:text-[#FCD34D]">
                   Zone strictement interne — jamais visible par le client
                 </p>
                 <input
@@ -469,7 +471,7 @@ export function CaseDetailClient({
                   {notes.map((n) => (
                     <div
                       key={n.id}
-                      className="rounded-xl border border-border-subtle bg-white p-4"
+                      className="rounded-[var(--radius-md)] border border-border-subtle bg-white p-4 dark:border-[#223644] dark:bg-[#15232B]"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-foreground">

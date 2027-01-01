@@ -103,6 +103,8 @@ export default async function EspaceClientLayout({
   return (
     <WorkspaceShell
       role="CLIENT"
+      userId={session.userId}
+      clientId={session.clientId}
       userName={session.fullName}
       userEmail={session.email}
       unreadNotifications={unreadNotifs}

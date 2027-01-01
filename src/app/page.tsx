@@ -16,6 +16,7 @@ import { HomeTrackingBox } from "@/components/forms/home-tracking-box";
 import { Reveal } from "@/components/ui/reveal";
 import { getAllExpertises } from "@/content/expertises";
 import { INSTITUTIONAL_DETAILS, MEDIA_ASSETS, SITE_IDENTITY } from "@/content/site";
+import { TESTIMONIALS } from "@/content/testimonials";
 import { buildPageMetadata } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/utils";
 import { getLatestArticles } from "@/services/articles";
@@ -453,25 +454,50 @@ export default async function HomePage() {
       </section>
 
       <section className="border-y border-[#E4EAF1] bg-[#F4F7FA] py-20 md:py-24">
-        <div className="mx-auto max-w-[920px] px-5 md:px-8">
-          <Reveal className="relative overflow-hidden rounded-2xl border border-[#E4EAF1] bg-white px-7 py-12 text-center shadow-[0_8px_28px_rgba(18,33,38,0.04)] md:px-14 md:py-14">
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#2E68A6]/60 to-transparent"
-              aria-hidden="true"
-            />
-            <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#C7DDF2] bg-[#EDF4FB] text-[#2E68A6]">
-              <Quote className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <p className="eyebrow mt-5 text-[#2E68A6]">Discrétion & déontologie</p>
+        <div className="mx-auto max-w-[1140px] px-5 md:px-8 lg:px-6">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="eyebrow text-[#2E68A6]">Discrétion & déontologie</p>
             <h2 className="font-display mt-2 text-2xl font-bold text-[#122126] md:text-[2rem]">
               Témoignages clients
             </h2>
-            <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-[#4A5A6B] md:text-base">
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#4A5A6B] md:text-base">
               Dans le respect strict de la confidentialité et de la déontologie,
-              seuls des témoignages réels et expressément autorisés pourront être
-              publiés dans cet espace.
+              seuls des témoignages réels et expressément autorisés sont publiés
+              dans cet espace.
             </p>
           </Reveal>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+            {TESTIMONIALS.map((item) => (
+              <Reveal key={item.id}>
+                <article className="flex h-full flex-col justify-between rounded-[20px] border border-[#E4EAF1] bg-white p-6 shadow-[0_2px_12px_rgba(18,33,38,0.05)] md:p-7">
+                  <div>
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C7DDF2] bg-[#EDF4FB] text-[#2E68A6]">
+                      <Quote className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <p
+                      className={`mt-5 text-sm leading-relaxed ${
+                        item.isPlaceholder
+                          ? "italic text-[#64748B]"
+                          : "text-[#18293A]"
+                      }`}
+                    >
+                      « {item.quote} »
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-t border-[#E4EAF1] pt-4">
+                    <p className="text-sm font-semibold text-[#18293A]">
+                      {item.authorLabel}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#64748B]">
+                      {item.context}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

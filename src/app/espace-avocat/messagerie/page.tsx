@@ -15,10 +15,12 @@ export default async function LawyerMessagingPage() {
   let cases: Array<{ id: string; reference: string; title: string }> = [];
 
   if (supabase) {
-    const [cvRes, msgRes, clRes, caRes] = await Promise.all([
+    const [cvWithPresence, msgRes, clRes, caRes] = await Promise.all([
       supabase
         .from("conversations")
-        .select("id, subject, case_id, last_message_at, clients(display_name), legal_cases(reference)")
+        .select(
+          "id, subject, client_id, case_id, last_message_at, clients(id, display_name, user_id, last_seen_at), legal_cases(reference)"
+        )
         .order("last_message_at", { ascending: false }),
       supabase
         .from("messages")
@@ -27,7 +29,20 @@ export default async function LawyerMessagingPage() {
       supabase.from("clients").select("id, display_name").order("display_name"),
       supabase.from("legal_cases").select("id, reference, title").order("updated_at", { ascending: false }),
     ]);
-    conversations = (cvRes.data ?? []) as unknown as typeof conversations;
+
+    if (cvWithPresence.error) {
+      // Fallback si la migration 202701010001_user_presence.sql n'est pas encore exécutée
+      const fallbackRes = await supabase
+        .from("conversations")
+        .select(
+          "id, subject, client_id, case_id, last_message_at, clients(id, display_name, user_id), legal_cases(reference)"
+        )
+        .order("last_message_at", { ascending: false });
+      conversations = (fallbackRes.data ?? []) as unknown as typeof conversations;
+    } else {
+      conversations = (cvWithPresence.data ?? []) as unknown as typeof conversations;
+    }
+
     for (const m of msgRes.data ?? []) {
       if (!messagesByConv[m.conversation_id]) messagesByConv[m.conversation_id] = [];
       messagesByConv[m.conversation_id].push(m);

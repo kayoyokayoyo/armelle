@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Lock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { ContactForm } from "@/components/forms/contact-form";
-import { INSTITUTIONAL_DETAILS, SITE_IDENTITY } from "@/content/site";
+import { INSTITUTIONAL_DETAILS, MEDIA_ASSETS, SITE_IDENTITY } from "@/content/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -24,13 +25,22 @@ export default function ContactPage() {
   return (
     <div className="bg-[#F4F7FA] pt-[72px]">
       <section className="relative overflow-hidden bg-[#122126] py-14 text-white md:py-20">
-        <div
-          className="pointer-events-none absolute inset-0 bg-legal-grid opacity-40"
+        <Image
+          src={MEDIA_ASSETS.editorialDesk}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-28"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-[1140px] px-5 md:px-8 lg:px-6">
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#122126]/92 via-[#122126]/82 to-[#122126]/65"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto max-w-[1200px] px-5 md:px-8">
           <p className="eyebrow text-[#A9C7E6]">Contact</p>
-          <h1 className="font-display mt-2.5 text-[2.15rem] leading-[1.12] font-bold text-white md:text-[2.8rem]">
+          <h1 className="font-display mt-2.5 text-[2rem] leading-[1.12] font-bold text-white sm:text-[2.5rem] lg:text-[2.75rem]">
             Contactez-nous
           </h1>
           <div className="gold-rule mt-4" aria-hidden="true" />
@@ -41,10 +51,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1140px] px-5 py-12 md:px-8 md:py-16 lg:px-6">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+      <section className="mx-auto max-w-[1200px] px-5 py-12 md:px-8 md:py-16">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
           <aside className="space-y-6 lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-[#E4EAF1] bg-white shadow-[0_6px_24px_rgba(18,33,38,0.04)]">
+            <div className="overflow-hidden rounded-[20px] border border-[#E4EAF1] bg-white shadow-[0_2px_12px_rgba(18,33,38,0.05)]">
               <div className="border-b border-[#E4EAF1] px-6 py-5 sm:px-7">
                 <p className="eyebrow text-[#245488]">Coordonnées</p>
                 <h2 className="font-display mt-1 text-xl font-bold text-[#122126]">
@@ -135,7 +145,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#122126] p-6 text-white sm:p-7">
+            <div className="rounded-[20px] bg-[#122126] p-6 text-white shadow-[0_14px_40px_rgba(18,33,38,0.12)] sm:p-7">
               <p className="eyebrow text-[#A9C7E6]">Orientation</p>
               <h3 className="font-display mt-2 text-xl font-bold text-white">
                 Besoin d&apos;une consultation ?
@@ -152,7 +162,7 @@ export default function ContactPage() {
           </aside>
 
           <div className="lg:col-span-7">
-            <section className="rounded-2xl border border-[#E4EAF1] bg-white p-6 shadow-[0_6px_24px_rgba(18,33,38,0.04)] sm:p-8 lg:p-10">
+            <section className="rounded-[20px] border border-[#E4EAF1] bg-white p-6 shadow-[0_2px_12px_rgba(18,33,38,0.05)] sm:p-8 lg:p-10">
               <div className="border-b border-[#E4EAF1] pb-6">
                 <p className="eyebrow text-[#245488]">Formulaire</p>
                 <h2 className="font-display mt-1.5 text-2xl font-bold text-[#122126]">

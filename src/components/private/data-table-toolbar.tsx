@@ -45,14 +45,14 @@ export function DataTableToolbar({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 border-b border-[#E4EAF1] bg-white p-4 sm:px-6 sm:py-4",
+        "flex flex-col gap-3 border-b border-border-subtle bg-white p-4 sm:px-6 sm:py-4",
         className
       )}
     >
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <div className="relative min-w-0 flex-1">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-soft"
             aria-hidden="true"
           />
           <input
@@ -68,7 +68,7 @@ export function DataTableToolbar({
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Effacer la recherche"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#8594A6] transition-colors hover:bg-[#F4F7FA] hover:text-[#18293A]"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-soft transition-colors hover:bg-surface hover:text-foreground cursor-pointer"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -76,14 +76,14 @@ export function DataTableToolbar({
         </div>
 
         {filters.length > 0 && (
-          <div className="grid grid-cols-1 gap-2.5 sm:flex sm:flex-row sm:items-center sm:gap-3">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center sm:gap-2.5">
             {filters.map((filter) => (
               <select
                 key={filter.key}
                 value={filter.value}
                 onChange={(e) => filter.onChange(e.target.value)}
                 aria-label={filter.label}
-                className={cn(selectClass, "w-full sm:w-52")}
+                className={cn(selectClass, "min-h-[40px] w-full px-3 text-xs sm:min-h-[44px] sm:w-48 sm:px-4 sm:text-sm")}
               >
                 {filter.placeholder && (
                   <option value="">{filter.placeholder}</option>
