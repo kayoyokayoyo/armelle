@@ -234,7 +234,6 @@ export function AgendaManager({
             <EmptyBlock
               icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
               title="Aucun événement pour cette vue"
-              description="Planifiez un rendez-vous ou ajustez vos filtres."
             />
           ) : (
             <div className="space-y-3">

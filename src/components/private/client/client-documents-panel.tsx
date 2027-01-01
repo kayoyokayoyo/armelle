@@ -178,7 +178,6 @@ export function ClientDocumentsPanel({
             <EmptyBlock
               icon={<FileText className="h-5 w-5" aria-hidden="true" />}
               title="Aucun document trouvé"
-              description="Ajustez votre recherche ou déposez un nouveau document."
             />
           ) : (
             <div className="space-y-2.5">

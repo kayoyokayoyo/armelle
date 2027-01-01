@@ -35,17 +35,11 @@ export default async function ClientProfilePage() {
       />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Panel title="Sécurité & mot de passe">
-          <p className="mb-4 text-xs leading-relaxed text-muted">
-            Modifiez votre mot de passe via le formulaire sécurisé.
-          </p>
           <Link href="/reinitialiser-mot-de-passe" className="btn-secondary">
             Changer mon mot de passe
           </Link>
         </Panel>
         <Panel title="Session">
-          <p className="mb-4 text-xs leading-relaxed text-muted">
-            Fermez votre session sécurisée sur cet appareil.
-          </p>
           <SignOutButton />
         </Panel>
       </div>

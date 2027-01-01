@@ -12,7 +12,7 @@ export function AuthShell({
 }: {
   eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
   children: React.ReactNode;
   footer?: React.ReactNode;
 }) {
@@ -38,10 +38,6 @@ export function AuthShell({
           <h2 className="mt-6 font-display text-3xl font-bold leading-[1.15] text-white xl:text-4xl">
             Votre espace juridique sécurisé et confidentiel.
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-slate-300">
-            {SITE_IDENTITY.slogan} Suivez vos dossiers, consultez vos documents
-            partagés et échangez directement avec {SITE_IDENTITY.name}.
-          </p>
 
           <div className="mt-8 space-y-3 border-t border-white/10 pt-6 text-xs text-slate-300">
             <div className="flex items-center gap-2.5">
@@ -84,9 +80,11 @@ export function AuthShell({
               <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-foreground sm:text-[1.75rem]">
                 {title}
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {description}
-              </p>
+              {description && (
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {description}
+                </p>
+              )}
             </div>
 
             {children}

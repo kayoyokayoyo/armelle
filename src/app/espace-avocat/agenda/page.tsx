@@ -32,7 +32,6 @@ export default async function AgendaPage() {
       <PageHeader
         eyebrow="Organisation"
         title="Rendez-vous & Agenda"
-        description="Gérez vos audiences, rendez-vous clients et échéances."
       />
       <AgendaManager events={events} clients={clients} cases={cases} />
     </div>

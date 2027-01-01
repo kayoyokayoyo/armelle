@@ -48,9 +48,8 @@ export default async function LawyerSettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Publication"
+        eyebrow="Compte"
         title="Profil et paramètres"
-        description="Gérez vos informations professionnelles, la sécurité du compte et consultez le journal d'audit."
       />
 
       <ProfileSettingsForm
@@ -61,33 +60,19 @@ export default async function LawyerSettingsPage() {
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Panel
-          title="Sécurité & mot de passe"
-          description="Modification sécurisée de vos identifiants."
-        >
-          <p className="mb-4 text-xs leading-relaxed text-muted">
-            Pour modifier votre mot de passe administrateur, utilisez le
-            formulaire dédié sécurisé.
-          </p>
+        <Panel title="Sécurité & mot de passe">
           <Link href="/reinitialiser-mot-de-passe" className="btn-secondary">
             Changer mon mot de passe
           </Link>
         </Panel>
 
-        <Panel
-          title="Session active"
-          description="Gestion de la connexion sur cet appareil."
-        >
-          <p className="mb-4 text-xs leading-relaxed text-muted">
-            Fermez votre session administrateur sur cet appareil.
-          </p>
+        <Panel title="Session active">
           <SignOutButton />
         </Panel>
       </div>
 
       <Panel
         title="Journal d'audit récent"
-        description="Dernières actions enregistrées sur la plateforme."
         contentClassName="p-0 sm:p-0"
       >
         {auditLogs.length === 0 ? (

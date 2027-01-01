@@ -105,7 +105,6 @@ export function CasesListManager({
           <EmptyBlock
             icon={<FolderKanban className="h-5 w-5" aria-hidden="true" />}
             title="Aucun dossier trouvé"
-            description="Ajustez vos filtres ou ouvrez un nouveau dossier."
           />
         </div>
       ) : (

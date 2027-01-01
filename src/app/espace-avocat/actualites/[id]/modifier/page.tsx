@@ -37,7 +37,6 @@ export default async function EditBlogPostPage({
       <PageHeader
         eyebrow="Actualités"
         title="Modifier la publication"
-        description="Les modifications sont conservées sur la publication existante, qu'elle soit publiée ou en brouillon."
       />
       <BlogPostEditor post={post} categories={categoriesResult.data ?? []} />
     </div>

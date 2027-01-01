@@ -30,7 +30,6 @@ export default async function ClientAppointmentsPage() {
       <PageHeader
         eyebrow="Espace Client"
         title="Mes rendez-vous"
-        description="Sélectionnez un rendez-vous pour consulter ses détails ou demander une modification."
       />
       <ClientAppointmentsList events={events} />
     </div>

@@ -215,7 +215,6 @@ export function DocumentsManager({
             <EmptyBlock
               icon={<FileText className="h-5 w-5" aria-hidden="true" />}
               title="Aucun document trouvé"
-              description="Ajustez vos filtres ou importez un nouveau document."
             />
           </div>
         ) : (

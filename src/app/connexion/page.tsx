@@ -13,7 +13,6 @@ export default function ConnexionPage() {
     <AuthShell
       eyebrow="Accès sécurisé"
       title="Connexion"
-      description="Identifiez-vous pour accéder à votre espace Client ou Avocat."
       footer={
         <p className="text-center text-xs leading-relaxed text-slate-500">
           L&apos;accès est réservé à l&apos;avocat et aux clients disposant

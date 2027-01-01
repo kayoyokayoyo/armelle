@@ -214,7 +214,6 @@ export function TasksManager({
             <EmptyBlock
               icon={<CheckSquare className="h-5 w-5" aria-hidden="true" />}
               title="Aucune tâche trouvée"
-              description="Ajustez vos filtres ou ajoutez une nouvelle tâche."
             />
           ) : (
             <div className="space-y-2.5">

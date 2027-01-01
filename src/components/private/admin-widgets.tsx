@@ -110,7 +110,6 @@ export function CasesSummaryTabsTable({
         <div className="p-6">
           <EmptyBlock
             title="Aucun dossier dans cette vue"
-            description="Sélectionnez un autre onglet ou ouvrez un nouveau dossier."
             action={
               <Link href="/espace-avocat/dossiers" className="btn-primary">
                 Gérer les dossiers

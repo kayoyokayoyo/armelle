@@ -26,7 +26,6 @@ export default async function BlogAdminPage() {
       <PageHeader
         eyebrow="Publication"
         title="Actualités"
-        description="Rédigez, modifiez et publiez les articles affichés sur la rubrique publique."
         actions={
           <Link href="/espace-avocat/actualites/nouveau" className="btn-primary">
             <Plus className="h-4 w-4" aria-hidden="true" />

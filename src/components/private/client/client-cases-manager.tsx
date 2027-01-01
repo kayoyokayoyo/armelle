@@ -78,7 +78,6 @@ export function ClientCasesManager({
           <EmptyBlock
             icon={<FolderKanban className="h-5 w-5" aria-hidden="true" />}
             title="Aucun dossier trouvé"
-            description="Ajustez vos filtres ou attendez la mise à disposition d'un dossier."
           />
         ) : (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

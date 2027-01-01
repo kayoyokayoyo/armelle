@@ -40,10 +40,7 @@ export default async function ClientMessagingPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Ma messagerie"
-        description="Échangez de manière sécurisée avec Me KABILA MUTEKE ARMEL 24h/24 (un accusé de réception automatique confirme chaque envoi)."
-      />
+      <PageHeader title="Ma messagerie" />
       <MessagingWorkspace
         role="CLIENT"
         conversations={conversations}

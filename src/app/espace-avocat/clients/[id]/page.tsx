@@ -73,7 +73,6 @@ export default async function ClientDetailPage({
               <EmptyBlock
                 icon={<FolderKanban className="h-5 w-5" aria-hidden="true" />}
                 title="Aucun dossier associé"
-                description="Les dossiers ouverts pour ce client apparaîtront ici."
               />
             ) : (
               <div className="space-y-3">

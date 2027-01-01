@@ -108,7 +108,6 @@ export function MessagingWorkspace({
                 <EmptyState
                   icon={<MessageSquare className="h-5 w-5" aria-hidden="true" />}
                   title="Aucune conversation"
-                  description="Démarrez un échange sécurisé."
                   className="border-0 bg-transparent py-4"
                 />
               </div>
@@ -281,7 +280,6 @@ export function MessagingWorkspace({
               <EmptyState
                 icon={<MessageSquare className="h-6 w-6" aria-hidden="true" />}
                 title="Sélectionnez une conversation"
-                description="Choisissez un fil à gauche ou démarrez une nouvelle conversation."
               />
             </div>
           )}
@@ -293,7 +291,6 @@ export function MessagingWorkspace({
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         title="Nouvelle conversation"
-        description="Initiez un échange sécurisé."
         size="md"
       >
         {createError && (

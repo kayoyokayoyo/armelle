@@ -32,7 +32,6 @@ export default async function DocumentsPage() {
       <PageHeader
         eyebrow="Cabinet"
         title="Documents"
-        description="Bibliothèque privée, réception des pièces clients, validation et partage sécurisé."
       />
       <DocumentsManager documents={documents} clients={clients} cases={cases} />
     </div>

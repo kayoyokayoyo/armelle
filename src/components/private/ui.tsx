@@ -345,7 +345,7 @@ export function EmptyBlock({
   icon,
 }: {
   title: string;
-  description: string;
+  description?: string;
   action?: React.ReactNode;
   icon?: React.ReactNode;
 }) {

@@ -138,7 +138,6 @@ export default async function ClientDashboardPage() {
                 <EmptyBlock
                   icon={<FolderKanban className="h-5 w-5" aria-hidden="true" />}
                   title="Aucun dossier publié"
-                  description="Vos dossiers apparaîtront ici dès leur mise à disposition."
                 />
               </div>
             ) : (
@@ -204,7 +203,6 @@ export default async function ClientDashboardPage() {
               <EmptyBlock
                 icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
                 title="Aucun rendez-vous"
-                description="Les rendez-vous confirmés s'afficheront ici."
               />
             ) : (
               <div className="space-y-3">

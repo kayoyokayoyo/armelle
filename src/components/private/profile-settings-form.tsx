@@ -30,10 +30,7 @@ export function ProfileSettingsForm({
   const [busy, setBusy] = React.useState(false);
 
   return (
-    <Panel
-      title="Informations du compte"
-      description="Ces informations identifient votre profil dans l'espace privé."
-    >
+    <Panel title="Informations du compte">
       <form
         onSubmit={async (e) => {
           e.preventDefault();

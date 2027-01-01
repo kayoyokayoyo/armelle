@@ -80,7 +80,6 @@ export function CreateClientForm({
         open={open}
         onClose={handleClose}
         title="Nouvelle fiche client"
-        description="Enregistrez les coordonnées du client. Les doublons sur l'email ou le téléphone sont automatiquement détectés."
         size="xl"
       >
         {error && (

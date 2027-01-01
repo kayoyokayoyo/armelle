@@ -43,11 +43,18 @@ export function SiteHeader() {
         setMobileOpen(false);
       }
     };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileOpen(false);
+      }
+    };
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
 
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
     };
   }, [mobileOpen]);
 
@@ -166,8 +173,8 @@ export function SiteHeader() {
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               className="fixed inset-x-0 top-[72px] z-50 max-h-[calc(100dvh-72px)] overflow-y-auto border-b border-border-subtle bg-white shadow-[0_20px_44px_rgba(18,33,38,0.12)] lg:hidden"
             >
-              <div className="mx-auto flex max-w-[600px] flex-col px-5 py-5 md:px-8">
-                <div className="divide-y divide-border-subtle/70">
+              <div className="mx-auto flex max-w-[1140px] flex-col px-5 py-5 md:px-8 lg:px-6">
+                <div className="divide-y divide-border-subtle/70 md:grid md:grid-cols-2 md:gap-x-6 md:divide-y-0">
                   {[
                     ...PRIMARY_NAV,
                     { label: "Actualités", href: "/actualites" },
@@ -181,10 +188,10 @@ export function SiteHeader() {
                         onClick={() => setMobileOpen(false)}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex min-h-[48px] items-center justify-between rounded-lg px-2.5 text-[0.95rem] transition-colors",
+                          "flex min-h-[48px] items-center justify-between rounded-lg px-2.5 text-[0.95rem] transition-colors md:border-b md:border-border-subtle/70 md:rounded-none md:px-3",
                           active
-                            ? "bg-action-100 font-semibold text-action-500"
-                            : "font-medium text-muted hover:bg-surface hover:text-foreground"
+                            ? "bg-action-100 font-semibold text-action-500 md:rounded-lg md:border-transparent"
+                            : "font-medium text-muted hover:bg-surface hover:text-foreground md:hover:rounded-lg md:hover:border-transparent"
                         )}
                       >
                         <span>{item.label}</span>
@@ -200,7 +207,7 @@ export function SiteHeader() {
                   })}
                 </div>
 
-                <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-border-subtle pt-5">
+                <div className="mt-5 grid grid-cols-1 gap-2.5 border-t border-border-subtle pt-5 sm:grid-cols-2 sm:gap-3">
                   <Link
                     href="/consultation"
                     onClick={() => setMobileOpen(false)}

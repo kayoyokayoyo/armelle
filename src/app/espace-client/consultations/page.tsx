@@ -21,10 +21,7 @@ export default async function ClientConsultationsPage() {
 
   return (
     <div>
-      <PageHeader
-        title="Mes consultations"
-        description="Soumettez une nouvelle demande et suivez les réponses ainsi que les modalités convenues après examen préalable."
-      />
+      <PageHeader title="Mes consultations" />
       <ClientConsultationsPanel requests={requests} />
     </div>
   );

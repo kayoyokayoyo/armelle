@@ -17,7 +17,6 @@ export default async function NewBlogPostPage() {
       <PageHeader
         eyebrow="Actualités"
         title="Rédiger une publication"
-        description="Préparez un article avec son résumé, son contenu et son image de couverture."
       />
       <BlogPostEditor categories={categories ?? []} />
     </div>

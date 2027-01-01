@@ -33,15 +33,11 @@ export default async function ActivationPage({
     <div className="flex min-h-screen flex-col items-center justify-center bg-ivory-100 px-4 py-12">
       <div className="w-full max-w-md rounded border border-stone-200 bg-ivory-50 p-7 shadow-[0_12px_32px_rgba(15,31,51,0.06)] sm:p-8">
         <p className="text-center text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold-600">
-          KMA Juridique
+          KMA Légal
         </p>
-        <h1 className="mt-1.5 text-center font-display text-2xl font-bold text-navy-950">
+        <h1 className="mt-1.5 mb-6 text-center font-display text-2xl font-bold text-navy-950">
           Activation de votre accès
         </h1>
-        <p className="mt-2 mb-6 text-center text-xs leading-relaxed text-stone-600">
-          Définissez votre mot de passe personnel pour accéder à votre espace
-          client sécurisé.
-        </p>
 
         <ActivationForm token={token} email={invitedEmail} />
 

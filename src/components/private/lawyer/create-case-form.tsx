@@ -86,7 +86,6 @@ export function CreateCaseForm({
         open={open}
         onClose={handleClose}
         title="Ouvrir un nouveau dossier"
-        description="Rattachez le dossier à un client et définissez ses paramètres initiaux."
         size="xl"
       >
         {error && (

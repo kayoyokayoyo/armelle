@@ -178,7 +178,6 @@ export function NotificationsBell({
                 <EmptyState
                   icon={<Bell className="h-5 w-5" aria-hidden="true" />}
                   title="Aucune notification"
-                  description="Les mises à jour de vos dossiers, consultations et rendez-vous apparaîtront ici."
                   className="border-0 bg-transparent p-2"
                 />
               </div>

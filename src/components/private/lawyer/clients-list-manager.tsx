@@ -100,7 +100,6 @@ export function ClientsListManager({
           <EmptyBlock
             icon={<Users className="h-5 w-5" aria-hidden="true" />}
             title="Aucun client trouvé"
-            description="Ajustez votre recherche ou créez une nouvelle fiche client."
           />
         </div>
       ) : (

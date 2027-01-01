@@ -109,7 +109,6 @@ export function ConsultationsManager({
           <EmptyBlock
             icon={<Scale className="h-5 w-5" aria-hidden="true" />}
             title="Aucune consultation trouvée"
-            description="Aucune demande ne correspond à ce filtre."
           />
         </div>
       ) : (

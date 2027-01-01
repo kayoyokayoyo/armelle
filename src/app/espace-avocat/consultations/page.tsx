@@ -23,7 +23,6 @@ export default async function ConsultationsPage() {
       <PageHeader
         eyebrow="Gestion"
         title="Consultations"
-        description="Examinez les demandes reçues, précisez les modalités et répondez aux clients."
       />
       <ConsultationsManager requests={requests} />
     </div>

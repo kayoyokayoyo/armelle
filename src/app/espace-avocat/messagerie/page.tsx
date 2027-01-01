@@ -41,7 +41,6 @@ export default async function LawyerMessagingPage() {
       <PageHeader
         eyebrow="Cabinet"
         title="Messagerie"
-        description="Échanges sécurisés avec vos clients, généraux ou rattachés à un dossier."
       />
       <MessagingWorkspace
         role="AVOCAT"

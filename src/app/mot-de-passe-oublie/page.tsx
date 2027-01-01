@@ -44,7 +44,6 @@ export default function MotDePasseOubliePage() {
     <AuthShell
       eyebrow="Récupération"
       title="Mot de passe oublié"
-      description="Saisissez l'adresse email associée à votre compte pour recevoir un lien sécurisé de réinitialisation."
       footer={
         <div className="text-center">
           <Link

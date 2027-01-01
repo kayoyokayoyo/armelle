@@ -117,7 +117,6 @@ export function BlogAdminManager({
             <EmptyBlock
               icon={<Newspaper className="h-5 w-5" aria-hidden="true" />}
               title="Aucun article trouvé"
-              description="Créez un article ou ajustez votre recherche."
               action={
                 <Link
                   href="/espace-avocat/actualites/nouveau"

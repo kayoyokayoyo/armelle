@@ -57,10 +57,7 @@ export function TemplatesManager({
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <Panel
-          title="Créer un modèle réutilisable"
-          description="Bibliothèque de courriers et actes avec variables dynamiques."
-        >
+        <Panel title="Créer un modèle réutilisable">
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -118,10 +115,7 @@ export function TemplatesManager({
           </form>
         </Panel>
 
-        <Panel
-          title="Générer un document à relire"
-          description="Prévisualisez et validez avant export PDF."
-        >
+        <Panel title="Générer un document à relire">
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -193,7 +187,6 @@ export function TemplatesManager({
           <EmptyBlock
             icon={<FileStack className="h-5 w-5" aria-hidden="true" />}
             title="Aucun document généré"
-            description="Les documents générés apparaîtront ici pour relecture et export PDF."
           />
         ) : (
           <div className="divide-y divide-border-subtle">

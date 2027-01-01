@@ -238,7 +238,6 @@ export default async function LawyerDashboardPage() {
                 <EmptyBlock
                   icon={<Scale className="h-5 w-5" aria-hidden="true" />}
                   title="Aucune demande en attente"
-                  description="Les nouvelles demandes apparaîtront ici."
                 />
               </div>
             ) : (

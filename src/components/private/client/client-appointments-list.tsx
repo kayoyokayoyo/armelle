@@ -35,7 +35,6 @@ export function ClientAppointmentsList({
         <EmptyBlock
           icon={<Calendar className="h-5 w-5" aria-hidden="true" />}
           title="Aucun rendez-vous"
-          description="Vos rendez-vous convenus avec le cabinet apparaîtront ici."
         />
       ) : (
         <div className="divide-y divide-border-subtle">

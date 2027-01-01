@@ -116,7 +116,6 @@ export function BlogPostEditor({
       {feedback && <FeedbackBanner tone={feedback.tone} message={feedback.message} />}
       <Panel
         title={post ? "Modifier la publication" : "Nouvelle publication"}
-        description="Rédigez le contenu, choisissez sa couverture et enregistrez-le en brouillon ou publiez-le."
         action={
           <Link href="/espace-avocat/actualites" className="btn-secondary">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />

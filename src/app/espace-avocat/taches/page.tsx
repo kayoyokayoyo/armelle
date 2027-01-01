@@ -29,7 +29,6 @@ export default async function TasksPage() {
       <PageHeader
         eyebrow="Organisation"
         title="Tâches et échéances"
-        description="Suivi opérationnel des diligences et validation des délais juridiques."
       />
       <TasksManager tasks={tasks} cases={cases} />
     </div>
