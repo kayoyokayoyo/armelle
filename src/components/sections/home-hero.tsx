@@ -52,7 +52,7 @@ export function HomeHero() {
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">
                   <Scale className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span>6 domaines juridiques</span>
+                <span>7 domaines juridiques</span>
               </div>
               <div className="flex items-center gap-2.5 text-xs font-medium text-stone-700">
                 <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-info-bg text-gold-600">

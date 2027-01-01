@@ -1,12 +1,12 @@
 import type { ExpertiseItem } from "@/types/content";
 
 /**
- * Les six domaines d'intervention figurant dans les références du projet.
+ * Les sept domaines d'intervention figurant dans les références du projet.
  *
  * NOTE IMPORTANTE DE RIGUEUR :
- * Cette structuration éditoriale couvre les six matières de référence
+ * Cette structuration éditoriale couvre les sept matières de référence
  * (Droit pénal, Droit civil, Droit du travail, Droit minier, Droit des affaires,
- * Droit de la famille) dans un français juridique sobre et prudent.
+ * Droit de la famille, Droit médical) dans un français juridique sobre et prudent.
  * Elle ne constitue pas une déclaration de certification ni de spécialité
  * officielle : chaque périmètre reste marqué `confirmed: false` jusqu'à
  * validation expresse par KMA Légal.
@@ -249,8 +249,8 @@ export const EXPERTISES: ExpertiseItem[] = [
     title: "Droit des affaires",
     confirmed: false,
     image: {
-      src: "/images/domain-affaires.jpg",
-      alt: "Architecture contemporaine d'affaires illustrant le droit commercial et les entreprises",
+      src: "/images/domain-affaires-v2.jpg",
+      alt: "Contrat, balance de justice et marteau illustrant le droit des affaires",
     },
     excerpt:
       "Accompagnement juridique des entrepreneurs et des entreprises : contrats commerciaux, vie des sociétés, relations entre associés et contentieux commerciaux.",
@@ -357,6 +357,63 @@ export const EXPERTISES: ExpertiseItem[] = [
     ],
     validationNote:
       "Sous-domaines familiaux et successoraux à confirmer expressément par KMA Légal avant publication finale.",
+  },
+  {
+    slug: "droit-medical",
+    code: "07",
+    shortTitle: "Droit médical",
+    title: "Droit médical",
+    confirmed: false,
+    image: {
+      src: "/images/domain-medical.jpg",
+      alt: "Stéthoscope posé sur un ouvrage juridique à côté d'un marteau illustrant le droit médical",
+    },
+    excerpt:
+      "Conseil, assistance et défense en matière de responsabilité médicale, de droits des patients, d'information médicale et de contentieux liés aux soins.",
+    introduction:
+      "Le droit médical touche directement à la santé, à la dignité et à la sécurité des personnes. Qu'il s'agisse d'un patient, d'un proche ou d'un professionnel de santé, toute situation liée à un acte de soin exige une analyse rigoureuse, mesurée et confidentielle.",
+    description:
+      "L'examen d'un dossier médical implique d'apprécier avec précision les faits, le respect des obligations d'information et de consentement, le dossier médical et les règles applicables à la responsabilité des établissements et praticiens.",
+    issues: [
+      "Respect des droits des patients, de l'information préalable et du consentement aux soins",
+      "Analyse des conditions d'engagement de la responsabilité médicale ou hospitalière",
+      "Évaluation des préjudices corporels ou moraux résultant d'un acte médical",
+      "Protection de la confidentialité et accès régulier au dossier médical",
+    ],
+    subdomains: [
+      "Responsabilité médicale et hospitalière",
+      "Droits et protection des patients",
+      "Information et consentement aux soins",
+      "Accès au dossier médical et secret médical",
+      "Indemnisation des préjudices liés aux soins",
+      "Litiges entre patients, praticiens et établissements",
+    ],
+    situations: [
+      "Patient ou famille s'interrogeant sur la prise en charge reçue ou une complication médicale",
+      "Difficulté d'accès au dossier médical ou d'obtention d'explications claires",
+      "Praticien ou établissement de santé souhaitant sécuriser ses obligations juridiques",
+      "Différend nécessitant une évaluation préalable avant toute démarche amiable ou contentieuse",
+    ],
+    assistance: [
+      "Écoute confidentielle et examen attentif des faits et pièces médicales transmises",
+      "Clarification des droits applicables et des voies de recours envisageables",
+      "Orientation sur une démarche amiable, une demande d'explication ou un suivi contentieux",
+      "Accompagnement rigoureux et respectueux de la sensibilité du dossier",
+    ],
+    faqs: [
+      {
+        question: "Comment demander un premier avis en droit médical ?",
+        answer:
+          "Vous pouvez exposer synthétiquement la situation via le formulaire de demande de consultation, sans joindre de pièces médicales confidentielles dans un premier temps. Les modalités d'échange et d'envoi sécurisé sont communiquées après examen préalable.",
+      },
+      {
+        question: "Le secret professionnel s'applique-t-il aux informations de santé transmises ?",
+        answer:
+          "Oui. L'ensemble des informations médicales et personnelles portées à la connaissance de l'avocat est strictement couvert par le secret professionnel.",
+      },
+    ],
+    validationNote:
+      "Sous-domaines médicaux et typologie d'acteurs accompagnés à confirmer expressément par KMA Légal avant publication définitive.",
   },
 ];
 

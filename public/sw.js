@@ -1,4 +1,4 @@
-const CACHE_NAME = "kma-legal-static-v3";
+const CACHE_NAME = "kma-legal-static-v4";
 const OFFLINE_URL = "/offline";
 const PRECACHE_URLS = [
   OFFLINE_URL,
@@ -65,10 +65,25 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Ressources statiques publiques (images, icônes, fonts, CSS/JS Next) : stale-while-revalidate.
+  // Images publiques : network-first pour garantir l'affichage des versions à jour.
+  if (url.pathname.startsWith("/images/")) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok && response.type === "basic") {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Ressources statiques publiques (icônes, CSS/JS Next) : cache-first avec rafraîchissement.
   if (
     url.pathname.startsWith("/icons/") ||
-    url.pathname.startsWith("/images/") ||
     url.pathname.startsWith("/_next/static/")
   ) {
     event.respondWith(

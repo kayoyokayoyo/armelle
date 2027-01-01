@@ -13,7 +13,7 @@ const FAQ_ITEMS = [
   {
     question: "Quels sont les domaines d'intervention ?",
     answer:
-      "KMA Légal intervient dans six domaines juridiques de référence : droit pénal, droit civil, droit du travail, droit minier, droit des affaires et droit de la famille. Chaque dossier fait l'objet d'une analyse individuelle avant toute prise en charge.",
+      "KMA Légal intervient dans sept domaines juridiques de référence : droit pénal, droit civil, droit du travail, droit minier, droit des affaires, droit de la famille et droit médical. Chaque dossier fait l'objet d'une analyse individuelle avant toute prise en charge.",
   },
   {
     question: "Comment sont déterminés les honoraires ?",

@@ -173,6 +173,7 @@ export const MEDIA_ASSETS = {
   domainCivil: "/images/domain-civil.jpg",
   domainTravail: "/images/domain-travail.jpg",
   domainMinier: "/images/domain-minier.jpg",
-  domainAffaires: "/images/domain-affaires.jpg",
+  domainAffaires: "/images/domain-affaires-v2.jpg",
   domainFamille: "/images/domain-famille.jpg",
+  domainMedical: "/images/domain-medical.jpg",
 } as const;

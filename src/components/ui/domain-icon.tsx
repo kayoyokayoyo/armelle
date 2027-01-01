@@ -4,6 +4,7 @@ import {
   Gavel,
   Pickaxe,
   Scale,
+  Stethoscope,
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -15,6 +16,7 @@ const DOMAIN_ICON_MAP = {
   "droit-minier": Pickaxe,
   "droit-des-affaires": Building2,
   "droit-de-la-famille": Users,
+  "droit-medical": Stethoscope,
 } as const;
 
 export type DomainSlug = keyof typeof DOMAIN_ICON_MAP;

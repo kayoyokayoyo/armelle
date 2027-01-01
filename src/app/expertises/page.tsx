@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata = buildPageMetadata({
   title: "Domaines de droit",
   description:
-    "Découvrez les six domaines d'intervention de KMA Légal : droit pénal, droit civil, droit du travail, droit minier, droit des affaires et droit de la famille.",
+    "Découvrez les sept domaines d'intervention de KMA Légal : droit pénal, droit civil, droit du travail, droit minier, droit des affaires, droit de la famille et droit médical.",
   path: "/expertises",
 });
 
@@ -42,7 +42,7 @@ export default function ExpertisesPage() {
             Nos domaines de droit
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-base text-white/85">
-            Six matières juridiques de référence accompagnées avec rigueur,
+            Sept matières juridiques de référence accompagnées avec rigueur,
             écoute et confidentialité par {SITE_IDENTITY.name}.
           </p>
         </div>

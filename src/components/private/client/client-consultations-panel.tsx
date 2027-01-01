@@ -58,6 +58,7 @@ export function ClientConsultationsPanel({
             <option value="Droit minier">Droit minier</option>
             <option value="Droit des affaires">Droit des affaires</option>
             <option value="Droit de la famille">Droit de la famille</option>
+            <option value="Droit médical">Droit médical</option>
           </select>
           <select name="preferred_mode" defaultValue="in_person" className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
             {Object.entries(CONSULTATION_MODE_LABELS).map(([k, v]) => (
