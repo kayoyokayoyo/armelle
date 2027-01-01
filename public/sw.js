@@ -1,4 +1,4 @@
-const CACHE_NAME = "kma-legal-static-v4";
+const CACHE_NAME = "kma-legal-static-v5";
 const OFFLINE_URL = "/offline";
 const PRECACHE_URLS = [
   OFFLINE_URL,
