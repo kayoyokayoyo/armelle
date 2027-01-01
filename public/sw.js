@@ -1,4 +1,4 @@
-const CACHE_NAME = "kma-legal-static-v5";
+const CACHE_NAME = "kma-legal-static-12a6020cb3";
 const OFFLINE_URL = "/offline";
 const PRECACHE_URLS = [
   OFFLINE_URL,
@@ -65,19 +65,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Images publiques : network-first pour garantir l'affichage des versions à jour.
+  // Les images publiques ne sont jamais stockées par le Service Worker :
+  // - les images locales passent par des imports statiques Next.js (URL hashée)
+  // - les autres URLs /images/ sont servies avec no-cache, max-age=0, must-revalidate
   if (url.pathname.startsWith("/images/")) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok && response.type === "basic") {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(request))
-    );
     return;
   }
 

@@ -37,7 +37,7 @@ export async function sendEmailViaSmtp(params: {
     });
 
     const info = await transporter.sendMail({
-      from: `"KABILA MUTEKE ARMEL — Avocat" <${from}>`,
+      from: `"KMA Légal" <${from}>`,
       to: params.to,
       replyTo: params.replyTo,
       subject: params.subject,

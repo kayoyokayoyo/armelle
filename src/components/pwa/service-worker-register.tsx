@@ -7,19 +7,44 @@ export function ServiceWorkerRegister() {
     if (process.env.NODE_ENV !== "production") return;
     if (!("serviceWorker" in navigator)) return;
 
-    const register = () => {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {
-        // Silent fail: PWA remains an enhancement and must never break navigation.
+    let registration: ServiceWorkerRegistration | undefined;
+
+    const checkForUpdates = () => {
+      registration?.update().catch(() => {
+        // Silent fail: update checks must never disrupt navigation.
       });
     };
 
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        checkForUpdates();
+      }
+    };
+
+    const register = () => {
+      navigator.serviceWorker
+        .register("/sw.js", { scope: "/", updateViaCache: "none" })
+        .then((reg) => {
+          registration = reg;
+          checkForUpdates();
+        })
+        .catch(() => {
+          // Silent fail: PWA remains an enhancement and must never break navigation.
+        });
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     if (document.readyState === "complete") {
       register();
-      return;
+    } else {
+      window.addEventListener("load", register, { once: true });
     }
 
-    window.addEventListener("load", register, { once: true });
-    return () => window.removeEventListener("load", register);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("load", register);
+    };
   }, []);
 
   return null;

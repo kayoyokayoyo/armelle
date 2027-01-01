@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/ui/breadcrumbs";
 import { Reveal } from "@/components/ui/reveal";
 import { MEDIA_ASSETS } from "@/content/site";
@@ -10,7 +10,7 @@ interface PageHeroProps {
   description?: string;
   breadcrumbs?: BreadcrumbItem[];
   tone?: "ivory" | "navy";
-  backgroundImage?: string;
+  backgroundImage?: string | StaticImageData;
   className?: string;
 }
 

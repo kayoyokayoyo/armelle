@@ -1,0 +1,17 @@
+{
+  "lawyer": {
+    "fullName": "Me KABILA MUTEKE ARMEL"
+  },
+  "clients": [
+    {
+      "email": "kayoyolandry@gmail.com",
+      "fullName": "",
+      "password": "KMAlegal"
+    },
+    {
+      "email": "marketnet243@gmail.com",
+      "fullName": "",
+      "password": "KMAlegal"
+    }
+  ]
+}

@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     description: SITE_IDENTITY.shortDescription,
     images: [
       {
-        url: "/images/hero-architecture.jpg",
+        url: `/images/hero-architecture.jpg?v=${process.env.NEXT_PUBLIC_OG_IMAGE_VERSION || "1"}`,
         width: 1200,
         height: 630,
         alt: "KMA Légal — Conseil, assistance et défense",

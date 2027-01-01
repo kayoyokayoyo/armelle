@@ -1,5 +1,6 @@
 import type { ContactFormInput, ConsultationFormInput } from "@/schemas/forms";
 import { isSmtpConfigured, sendEmailViaSmtp } from "@/lib/email/smtp";
+import { renderSubmissionEmail } from "@/lib/email/templates";
 
 export type DeliveryResult =
   | { status: "delivered"; channel: "smtp" | "resend" | "webhook"; referenceId: string }
@@ -10,15 +11,6 @@ function createReferenceId(prefix: "CNT" | "CST"): string {
   const stamp = Date.now().toString(36).toUpperCase();
   const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
   return `SP-${prefix}-${stamp}-${rand}`;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }
 
 async function sendViaResend(params: {
@@ -172,31 +164,18 @@ export async function dispatchContactSubmission(
   );
   if (webhookResult) return webhookResult;
 
-  const text = [
-    `Nouveau message de contact — KMA Légal`,
-    `Référence : ${referenceId}`,
-    `Nom : ${input.fullName}`,
-    `Email : ${input.email}`,
-    `Téléphone : ${input.phone || "Non renseigné"}`,
-    `Objet : ${input.subject}`,
-    ``,
-    input.message,
-  ].join("\n");
-
-  const html = `
-    <div style="font-family:Georgia,serif;color:#111d32;line-height:1.6;">
-      <h2 style="margin-bottom:8px;">Nouveau message de contact — KMA Légal</h2>
-      <p style="font-family:sans-serif;font-size:13px;color:#5f5b53;">Référence : <strong>${escapeHtml(referenceId)}</strong></p>
-      <hr style="border:none;border-top:1px solid #ddd7cc;margin:16px 0;" />
-      <p style="font-family:sans-serif;font-size:14px;">
-        <strong>Nom :</strong> ${escapeHtml(input.fullName)}<br/>
-        <strong>Email :</strong> ${escapeHtml(input.email)}<br/>
-        <strong>Téléphone :</strong> ${escapeHtml(input.phone || "Non renseigné")}<br/>
-        <strong>Objet :</strong> ${escapeHtml(input.subject)}
-      </p>
-      <p style="font-family:sans-serif;font-size:14px;white-space:pre-line;background:#f6f3ec;padding:16px;">${escapeHtml(input.message)}</p>
-    </div>
-  `;
+  const { html, text } = renderSubmissionEmail({
+    heading: "Nouveau message de contact",
+    referenceId,
+    fields: [
+      { label: "Nom", value: input.fullName },
+      { label: "Email", value: input.email },
+      { label: "Téléphone", value: input.phone || "Non renseigné" },
+      { label: "Objet", value: input.subject },
+    ],
+    messageLabel: "Message",
+    message: input.message,
+  });
 
   const emailResult = await sendViaResend({
     subject: `[Contact] ${input.subject} (${referenceId})`,
@@ -235,38 +214,21 @@ export async function dispatchConsultationSubmission(
   );
   if (webhookResult) return webhookResult;
 
-  const text = [
-    `Nouvelle demande de consultation — KMA Légal`,
-    `Référence : ${referenceId}`,
-    `Nom : ${input.fullName}`,
-    `Email : ${input.email}`,
-    `Téléphone : ${input.phone}`,
-    `Domaine : ${input.domain}`,
-    `Nature de la demande : ${input.requestType}`,
-    `Moyen de contact souhaité : ${input.preferredContact}`,
-    `Disponibilité : ${input.availability}`,
-    ``,
-    `Résumé de la situation :`,
-    input.situationSummary,
-  ].join("\n");
-
-  const html = `
-    <div style="font-family:Georgia,serif;color:#111d32;line-height:1.6;">
-      <h2 style="margin-bottom:8px;">Demande de consultation — KMA Légal</h2>
-      <p style="font-family:sans-serif;font-size:13px;color:#5f5b53;">Référence : <strong>${escapeHtml(referenceId)}</strong></p>
-      <hr style="border:none;border-top:1px solid #ddd7cc;margin:16px 0;" />
-      <p style="font-family:sans-serif;font-size:14px;">
-        <strong>Nom :</strong> ${escapeHtml(input.fullName)}<br/>
-        <strong>Email :</strong> ${escapeHtml(input.email)}<br/>
-        <strong>Téléphone :</strong> ${escapeHtml(input.phone)}<br/>
-        <strong>Périmètre :</strong> ${escapeHtml(input.domain)}<br/>
-        <strong>Nature :</strong> ${escapeHtml(input.requestType)}<br/>
-        <strong>Contact souhaité :</strong> ${escapeHtml(input.preferredContact)}<br/>
-        <strong>Disponibilité :</strong> ${escapeHtml(input.availability)}
-      </p>
-      <p style="font-family:sans-serif;font-size:14px;white-space:pre-line;background:#f6f3ec;padding:16px;">${escapeHtml(input.situationSummary)}</p>
-    </div>
-  `;
+  const { html, text } = renderSubmissionEmail({
+    heading: "Nouvelle demande de consultation",
+    referenceId,
+    fields: [
+      { label: "Nom", value: input.fullName },
+      { label: "Email", value: input.email },
+      { label: "Téléphone", value: input.phone },
+      { label: "Domaine", value: input.domain },
+      { label: "Nature", value: input.requestType },
+      { label: "Contact souhaité", value: input.preferredContact },
+      { label: "Disponibilité", value: input.availability },
+    ],
+    messageLabel: "Résumé de la situation",
+    message: input.situationSummary,
+  });
 
   const emailResult = await sendViaResend({
     subject: `[Consultation] ${input.domain} — ${input.fullName} (${referenceId})`,

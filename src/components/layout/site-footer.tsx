@@ -49,7 +49,7 @@ export function SiteFooter() {
                   { label: "Actualités", href: "/actualites" },
                   { label: "Suivi", href: "/suivi" },
                   { label: "Contact", href: "/contact" },
-                  { label: "Espace client", href: SITE_IDENTITY.clientPortalUrl || "/connexion" },
+                  { label: "Connexion", href: SITE_IDENTITY.clientPortalUrl || "/connexion" },
                 ].map((link) => (
                   <li key={link.href}>
                     <Link

@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 export interface ConfirmableField {
   value: string | null;
   confirmed: boolean;
@@ -30,7 +32,7 @@ export interface ExpertiseItem {
   code: string;
   confirmed: boolean;
   image: {
-    src: string;
+    src: string | StaticImageData;
     alt: string;
   };
   excerpt: string;

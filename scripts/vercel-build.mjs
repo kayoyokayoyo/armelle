@@ -58,5 +58,8 @@ if (shouldAutoMigrate) {
   );
 }
 
-// 3. Build Next.js de production
+// 3. Versionnement automatique du Service Worker (invalidation garantie du cache PWA)
+run("node", ["scripts/stamp-sw.mjs"], "Versionnement automatique du Service Worker");
+
+// 4. Build Next.js de production
 run("npx", ["next", "build"], "Compilation Next.js de production");

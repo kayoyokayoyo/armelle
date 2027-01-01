@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "node scripts/stamp-sw.mjs && next build",
     "vercel-build": "node scripts/vercel-build.mjs",
     "start": "next start",
     "lint": "eslint src",
@@ -14,7 +14,9 @@
     "db:status": "supabase migration list",
     "db:migrate": "supabase db push",
     "db:migrate:dry-run": "supabase db push --dry-run",
-    "db:seed:dev": "node scripts/seed-dev.mjs"
+    "db:seed:dev": "node scripts/seed-dev.mjs",
+    "db:reset-seed:dry-run": "node scripts/reset-and-seed-dev.mjs --dry-run",
+    "db:reset-seed:dev": "node scripts/reset-and-seed-dev.mjs --target=DEV --confirm=RESET_DATA"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -4,6 +4,18 @@ import type {
   SiteNavigationItem,
   ValueItem,
 } from "@/types/content";
+import heroArchitecture from "../../public/images/hero-architecture.jpg";
+import kmaPortrait from "../../public/images/kma-portrait.jpg";
+import cabinetInterior from "../../public/images/cabinet-interior.jpg";
+import architectureDetail from "../../public/images/architecture-detail.jpg";
+import editorialDesk from "../../public/images/editorial-desk.jpg";
+import domainPenal from "../../public/images/domain-penal.jpg";
+import domainCivil from "../../public/images/domain-civil.jpg";
+import domainTravail from "../../public/images/domain-travail.jpg";
+import domainMinier from "../../public/images/domain-minier.jpg";
+import domainAffaires from "../../public/images/domain-affaires.jpg";
+import domainFamille from "../../public/images/domain-famille.jpg";
+import domainMedical from "../../public/images/domain-medical.jpg";
 
 export const SITE_IDENTITY = {
   name: "KMA Légal",
@@ -164,16 +176,16 @@ export const PUBLIC_AUDIENCES = [
 ] as const;
 
 export const MEDIA_ASSETS = {
-  heroArchitecture: "/images/hero-architecture.jpg",
-  kmaPortrait: "/images/kma-portrait.jpg",
-  cabinetInterior: "/images/cabinet-interior.jpg",
-  architectureDetail: "/images/architecture-detail.jpg",
-  editorialDesk: "/images/editorial-desk.jpg",
-  domainPenal: "/images/domain-penal.jpg",
-  domainCivil: "/images/domain-civil.jpg",
-  domainTravail: "/images/domain-travail.jpg",
-  domainMinier: "/images/domain-minier.jpg",
-  domainAffaires: "/images/domain-affaires-v2.jpg",
-  domainFamille: "/images/domain-famille.jpg",
-  domainMedical: "/images/domain-medical.jpg",
+  heroArchitecture,
+  kmaPortrait,
+  cabinetInterior,
+  architectureDetail,
+  editorialDesk,
+  domainPenal,
+  domainCivil,
+  domainTravail,
+  domainMinier,
+  domainAffaires,
+  domainFamille,
+  domainMedical,
 } as const;

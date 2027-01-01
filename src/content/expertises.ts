@@ -1,3 +1,4 @@
+import { MEDIA_ASSETS } from "@/content/site";
 import type { ExpertiseItem } from "@/types/content";
 
 /**
@@ -19,7 +20,7 @@ export const EXPERTISES: ExpertiseItem[] = [
     title: "Droit pénal",
     confirmed: false,
     image: {
-      src: "/images/domain-penal.jpg",
+      src: MEDIA_ASSETS.domainPenal,
       alt: "Architecture solennelle d'un palais de justice illustrant le droit pénal",
     },
     excerpt:
@@ -76,7 +77,7 @@ export const EXPERTISES: ExpertiseItem[] = [
     title: "Droit civil",
     confirmed: false,
     image: {
-      src: "/images/domain-civil.jpg",
+      src: MEDIA_ASSETS.domainCivil,
       alt: "Dossiers civils et contrats sur une table en pierre claire",
     },
     excerpt:
@@ -133,7 +134,7 @@ export const EXPERTISES: ExpertiseItem[] = [
     title: "Droit du travail",
     confirmed: false,
     image: {
-      src: "/images/domain-travail.jpg",
+      src: MEDIA_ASSETS.domainTravail,
       alt: "Salle de réunion professionnelle sobre illustrant le dialogue et le droit du travail",
     },
     excerpt:
@@ -191,7 +192,7 @@ export const EXPERTISES: ExpertiseItem[] = [
     title: "Droit minier",
     confirmed: false,
     image: {
-      src: "/images/domain-minier.jpg",
+      src: MEDIA_ASSETS.domainMinier,
       alt: "Paysage industriel minier sobre évoquant le secteur extractif du Lualaba en RDC",
     },
     excerpt:
@@ -249,7 +250,7 @@ export const EXPERTISES: ExpertiseItem[] = [
     title: "Droit des affaires",
     confirmed: false,
     image: {
-      src: "/images/domain-affaires-v2.jpg",
+      src: MEDIA_ASSETS.domainAffaires,
       alt: "Contrat, balance de justice et marteau illustrant le droit des affaires",
     },
     excerpt:
@@ -307,7 +308,7 @@ export const EXPERTISES: ExpertiseItem[] = [
     title: "Droit de la famille",
     confirmed: false,
     image: {
-      src: "/images/domain-famille.jpg",
+      src: MEDIA_ASSETS.domainFamille,
       alt: "Intérieur résidentiel lumineux et apaisant illustrant le droit de la famille",
     },
     excerpt:
@@ -365,7 +366,7 @@ export const EXPERTISES: ExpertiseItem[] = [
     title: "Droit médical",
     confirmed: false,
     image: {
-      src: "/images/domain-medical.jpg",
+      src: MEDIA_ASSETS.domainMedical,
       alt: "Stéthoscope posé sur un ouvrage juridique à côté d'un marteau illustrant le droit médical",
     },
     excerpt:

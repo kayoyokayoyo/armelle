@@ -122,10 +122,10 @@ export function SiteHeader() {
               <Link
                 href={SITE_IDENTITY.clientPortalUrl}
                 className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-2.5 text-[0.85rem] font-medium text-muted transition-colors hover:text-foreground whitespace-nowrap"
-                title="Espace client"
+                title="Connexion"
               >
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Espace client</span>
+                <span>Connexion</span>
               </Link>
             )}
             <Link href="/consultation" className="btn-primary whitespace-nowrap">
@@ -222,7 +222,7 @@ export function SiteHeader() {
                       className="btn-secondary w-full"
                     >
                       <Lock className="h-4 w-4" aria-hidden="true" />
-                      <span>Espace client</span>
+                      <span>Connexion</span>
                     </Link>
                   )}
                 </div>

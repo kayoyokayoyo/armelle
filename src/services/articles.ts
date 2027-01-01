@@ -1,6 +1,16 @@
 import { ARTICLES_DATA } from "@/content/articles";
+import { MEDIA_ASSETS } from "@/content/site";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 import type { Article, ArticleBlock, ArticleQueryParams, PaginatedArticles } from "@/types/content";
+
+function withAssetVersion(url: string, version?: string | null): string {
+  if (!version || !url) return url;
+  if (/[?&](v|token)=/.test(url)) return url;
+  const parsed = new Date(version).getTime();
+  if (!Number.isFinite(parsed)) return url;
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}v=${parsed}`;
+}
 
 /**
  * Couche de service publique pour les actualités juridiques.
@@ -14,7 +24,7 @@ async function getPublicArticles(): Promise<Article[]> {
       const { data, error } = await admin
         .from("blog_posts")
         .select(
-          "id, slug, title, excerpt, content_blocks, cover_image_url, cover_image_alt, reading_time_minutes, published_at, created_at, blog_categories(name)"
+          "id, slug, title, excerpt, content_blocks, cover_image_url, cover_image_alt, reading_time_minutes, published_at, created_at, updated_at, blog_categories(name)"
         )
         .eq("status", "published")
         .order("published_at", { ascending: false });
@@ -31,7 +41,9 @@ async function getPublicArticles(): Promise<Article[]> {
             publishedAt: row.published_at || row.created_at,
             readingTimeMinutes: row.reading_time_minutes || 4,
             coverImage: {
-              src: row.cover_image_url || "/images/editorial-desk.jpg",
+              src: row.cover_image_url
+                ? withAssetVersion(row.cover_image_url, row.updated_at || row.published_at || row.created_at)
+                : MEDIA_ASSETS.editorialDesk.src,
               alt: row.cover_image_alt || row.title,
             },
             author: {

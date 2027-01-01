@@ -11,13 +11,15 @@ interface BuildMetadataOptions {
   ogImage?: string;
 }
 
+const DEFAULT_OG_IMAGE = `/images/hero-architecture.jpg?v=${process.env.NEXT_PUBLIC_OG_IMAGE_VERSION || "1"}`;
+
 export function buildPageMetadata({
   title,
   description,
   path,
   type = "website",
   publishedTime,
-  ogImage = "/images/hero-architecture.jpg",
+  ogImage = DEFAULT_OG_IMAGE,
 }: BuildMetadataOptions): Metadata {
   const siteUrl = getSiteUrl();
   const canonical = `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`;

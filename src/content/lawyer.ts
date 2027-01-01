@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+import { MEDIA_ASSETS } from "@/content/site";
 import type { ConfirmableField } from "@/types/content";
 
 /**
@@ -11,7 +13,7 @@ export const LAWYER_PROFILE = {
   location: "Kolwezi, Lualaba — RDC",
   email: "kabilaarmel@gmail.com",
   portrait: {
-    src: "/images/cabinet-interior.jpg" as string | null,
+    src: MEDIA_ASSETS.cabinetInterior as string | StaticImageData | null,
     alt: "Cabinet KMA Légal — espace d'accueil et de conseil juridique",
   },
   introduction:
