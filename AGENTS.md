@@ -19,4 +19,5 @@ Règles absolues :
    - Ne jamais inventer de coordonnées, diplômes, témoignages ou spécialités non confirmées.
    - **Aucune page publique « Rendez-vous »**.
    - **Aucun module financier**.
+   - **Aucun module Documents ni Modèles/Génération d'actes**.
    - Rôles prévus uniquement : **Avocat (propriétaire/administrateur)** et **Client**.

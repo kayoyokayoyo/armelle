@@ -20,10 +20,6 @@ erDiagram
   legal_cases ||--o{ case_events : records
   legal_cases ||--o{ case_notes : has_internal
   legal_cases ||--o{ tasks : tracks
-  legal_cases ||--o{ documents : stores
-  documents ||--o{ document_versions : versions
-  documents ||--o{ document_shares : shares
-  documents ||--o{ document_reviews : reviews
   clients ||--o{ conversations : participates
   conversations ||--o{ messages : contains
   clients ||--o{ consultation_requests : submits
@@ -35,6 +31,7 @@ erDiagram
 1. [202612290001_initial_schema.sql](../../supabase/migrations/202612290001_initial_schema.sql) — 33 tables, enums, clés étrangères, index et triggers `updated_at`.
 2. [202612290002_rls_and_storage.sql](../../supabase/migrations/202612290002_rls_and_storage.sql) — Fonctions helper `SECURITY DEFINER`, activation RLS sur toutes les tables, politiques strictes AVOCAT / CLIENT, 5 buckets privés Storage.
 3. [202612290003_seed_reference_data.sql](../../supabase/migrations/202612290003_seed_reference_data.sql) — Domaines, types de prestations, workflows par défaut, catégories blog et paramètres système (zéro donnée fictive).
+4. [202701010002_remove_documents_module.sql](../../supabase/migrations/202701010002_remove_documents_module.sql) — Suppression complète du module Documents & Modèles (tables `documents`, `document_versions`, `document_reviews`, `document_shares`, `document_templates`, `document_generations`, enums, buckets Storage associés et politique `document_policy`).
 
 ## 4. Déploiement DEV / PROD (sans Docker)
 

@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Edit3, Newspaper } from "lucide-react";
-import { updateBlogPostStatusAction } from "@/app/espace-avocat/doc-blog-actions";
+import { updateBlogPostStatusAction } from "@/app/espace-avocat/blog-actions";
 import {
   ClickableTableRow,
   DataTableToolbar,

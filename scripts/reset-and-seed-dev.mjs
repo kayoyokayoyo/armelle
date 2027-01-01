@@ -138,12 +138,6 @@ const dynamicTables = [
   ["message_attachments", "id"],
   ["messages", "id"],
   ["conversations", "id"],
-  ["document_shares", "id"],
-  ["document_reviews", "id"],
-  ["document_versions", "id"],
-  ["documents", "id"],
-  ["document_generations", "id"],
-  ["document_templates", "id"],
   ["calendar_events", "id"],
   ["consultation_requests", "id"],
   ["tasks", "id"],
@@ -164,11 +158,7 @@ const dynamicTables = [
 ];
 
 const buckets = [
-  "case-documents",
-  "client-inbox",
   "message-attachments",
-  "document-templates",
-  "generated-documents",
   "blog-covers",
 ];
 
@@ -316,9 +306,9 @@ async function seed() {
           case_type_id: typeId,
           title: "Vérification du fonctionnement du dossier",
           description:
-            "Dossier de démonstration professionnelle destiné à la validation des espaces privé, documentaire et messagerie.",
+            "Dossier de démonstration professionnelle destiné à la validation des espaces privé et messagerie.",
           client_summary:
-            "Ce dossier permet de vérifier les fonctions de suivi, les documents et les échanges sécurisés.",
+            "Ce dossier permet de vérifier les fonctions de suivi et les échanges sécurisés.",
           jurisdiction: "Kolwezi",
           status: "open",
           priority: "normal",

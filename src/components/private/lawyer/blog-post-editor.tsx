@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ImagePlus, Save, Upload } from "lucide-react";
 import type { BlogPostStatus } from "@/types/private";
-import { upsertBlogPostAction } from "@/app/espace-avocat/doc-blog-actions";
+import { upsertBlogPostAction } from "@/app/espace-avocat/blog-actions";
 import {
   FeedbackBanner,
   LoadingButton,

@@ -33,14 +33,20 @@ export default async function ClientProfilePage() {
         phone={profile.phone}
         timezone={profile.timezone}
       />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
         <Panel title="Sécurité & mot de passe">
-          <Link href="/reinitialiser-mot-de-passe" className="btn-secondary">
+          <Link
+            href="/reinitialiser-mot-de-passe"
+            className="btn-secondary w-full justify-center sm:w-auto"
+          >
             Changer mon mot de passe
           </Link>
         </Panel>
         <Panel title="Session">
-          <SignOutButton />
+          <SignOutButton
+            label="Se déconnecter"
+            className="btn-secondary w-full justify-center border-error-border text-error hover:border-error hover:bg-error-bg hover:text-error sm:w-auto"
+          />
         </Panel>
       </div>
     </div>

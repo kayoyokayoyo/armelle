@@ -27,11 +27,10 @@ export default async function EspaceAvocatLayout({
   let unreadNotifs = 0;
   let notifications: NotificationItem[] = [];
   let pendingConsults = 0;
-  let pendingDocs = 0;
   let unreadMessages = 0;
 
   if (supabase) {
-    const [n, nList, c, d, m] = await Promise.all([
+    const [n, nList, c, m] = await Promise.all([
       supabase
         .from("notifications")
         .select("id", { count: "exact", head: true })
@@ -50,10 +49,6 @@ export default async function EspaceAvocatLayout({
         .select("id", { count: "exact", head: true })
         .in("status", ["new", "under_review"]),
       supabase
-        .from("documents")
-        .select("id", { count: "exact", head: true })
-        .eq("review_status", "pending_review"),
-      supabase
         .from("messages")
         .select("id", { count: "exact", head: true })
         .eq("sender_role", "CLIENT")
@@ -62,7 +57,6 @@ export default async function EspaceAvocatLayout({
     unreadNotifs = n.count ?? 0;
     notifications = (nList.data ?? []) as NotificationItem[];
     pendingConsults = c.count ?? 0;
-    pendingDocs = d.count ?? 0;
     unreadMessages = m.count ?? 0;
   }
 
@@ -99,13 +93,6 @@ export default async function EspaceAvocatLayout({
       group: "Organisation",
     },
     {
-      label: "Documents",
-      href: "/espace-avocat/documents",
-      icon: "documents",
-      badge: pendingDocs,
-      group: "Cabinet",
-    },
-    {
       label: "Messagerie",
       href: "/espace-avocat/messagerie",
       icon: "messages",
@@ -119,9 +106,9 @@ export default async function EspaceAvocatLayout({
       group: "Publication",
     },
     {
-      label: "Paramètres",
+      label: "Profil",
       href: "/espace-avocat/parametres",
-      icon: "settings",
+      icon: "profile",
       group: "Publication",
     },
   ];

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   Calendar,
-  FileText,
   FolderKanban,
   MessageSquare,
 } from "lucide-react";
@@ -35,7 +34,6 @@ export default async function ClientDashboardPage() {
     status: CaseStatusValue;
     updated_at: string;
   }> = [];
-  let sharedDocsCount = 0;
   let appointments: Array<{
     id: string;
     title: string;
@@ -45,7 +43,7 @@ export default async function ClientDashboardPage() {
   let convCount = 0;
 
   if (supabase) {
-    const [cRes, dRes, aRes, mRes] = await Promise.all([
+    const [cRes, aRes, mRes] = await Promise.all([
       supabase
         .from("legal_cases")
         .select("id, reference, title, status, updated_at")
@@ -53,11 +51,6 @@ export default async function ClientDashboardPage() {
         .eq("is_visible_to_client", true)
         .order("updated_at", { ascending: false })
         .limit(6),
-      supabase
-        .from("document_shares")
-        .select("id", { count: "exact", head: true })
-        .eq("client_id", session.clientId)
-        .is("revoked_at", null),
       supabase
         .from("calendar_events")
         .select("id, title, event_type, starts_at")
@@ -73,7 +66,6 @@ export default async function ClientDashboardPage() {
         .eq("client_id", session.clientId),
     ]);
     cases = (cRes.data ?? []) as typeof cases;
-    sharedDocsCount = dRes.count ?? 0;
     appointments = (aRes.data ?? []) as typeof appointments;
     convCount = mRes.count ?? 0;
   }
@@ -94,21 +86,14 @@ export default async function ClientDashboardPage() {
         }
       />
 
-      {/* 4 KPI cards épurées façon Landry Net */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {/* 3 KPI cards : 2 côte à côte + 1 pleine largeur sur mobile, 3 colonnes sur desktop */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         <StatCard
           label="Dossiers"
           value={cases.length}
           href="/espace-client/dossiers"
           hint="Suivi en cours"
           icon={<FolderKanban className="h-4 w-4" aria-hidden="true" />}
-        />
-        <StatCard
-          label="Documents"
-          value={sharedDocsCount}
-          href="/espace-client/documents"
-          hint="Pièces partagées"
-          icon={<FileText className="h-4 w-4" aria-hidden="true" />}
         />
         <StatCard
           label="Rendez-vous"
@@ -123,6 +108,7 @@ export default async function ClientDashboardPage() {
           href="/espace-client/messagerie"
           hint="Conversations"
           icon={<MessageSquare className="h-4 w-4" aria-hidden="true" />}
+          className="col-span-2 sm:col-span-1"
         />
       </div>
 
@@ -138,13 +124,6 @@ export default async function ClientDashboardPage() {
           >
             <FolderKanban className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Mes dossiers</span>
-          </Link>
-          <Link
-            href="/espace-client/documents"
-            className="inline-flex min-h-[38px] items-center gap-2 rounded-full border border-border-strong bg-white px-4 text-xs font-medium text-foreground transition-all hover:border-action-500 hover:bg-surface hover:text-action-500 whitespace-nowrap"
-          >
-            <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Mes documents</span>
           </Link>
           <Link
             href="/espace-client/rendez-vous"

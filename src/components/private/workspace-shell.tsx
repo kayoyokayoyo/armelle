@@ -1,14 +1,13 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Calendar,
   CheckSquare,
   ExternalLink,
-  FileStack,
-  FileText,
   FolderKanban,
   LayoutDashboard,
   LogOut,
@@ -40,8 +39,6 @@ const ICON_MAP = {
   dashboard: LayoutDashboard,
   clients: Users,
   cases: FolderKanban,
-  documents: FileText,
-  templates: FileStack,
   consultations: Scale,
   agenda: Calendar,
   tasks: CheckSquare,
@@ -439,9 +436,19 @@ export function WorkspaceShell({
                 isProfileActive && "ring-2 ring-action-500/40"
               )}
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-action-500 text-[11px] font-bold tracking-wide text-white">
-                {initials}
-              </span>
+              {role === "AVOCAT" ? (
+                <Image
+                  src="/images/kma-portrait.jpg"
+                  alt={userName}
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 shrink-0 rounded-full object-cover object-top ring-1 ring-border-subtle"
+                />
+              ) : (
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-action-500 text-[11px] font-bold tracking-wide text-white">
+                  {initials}
+                </span>
+              )}
               <span className="hidden min-w-0 text-left sm:block">
                 <span className="block max-w-[140px] truncate text-xs font-semibold leading-tight text-foreground dark:text-[#EAF0F6]">
                   {userName}

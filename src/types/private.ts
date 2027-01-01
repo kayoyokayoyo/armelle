@@ -14,15 +14,6 @@ export type CaseStatusValue =
   | "archived";
 
 export type CasePriority = "low" | "normal" | "high" | "urgent";
-export type DocumentVisibility = "private" | "shared";
-export type DocumentReviewStatus =
-  | "pending_review"
-  | "accepted"
-  | "classified"
-  | "replacement_requested"
-  | "rejected";
-export type DocumentSource = "lawyer_upload" | "client_submission" | "generated";
-export type GenerationStatus = "draft" | "under_review" | "validated" | "exported" | "archived";
 
 export type ConsultationStatus =
   | "new"
@@ -79,14 +70,6 @@ export const PRIORITY_LABELS: Record<CasePriority, { label: string; tone: "neutr
   normal: { label: "Normale", tone: "info" },
   high: { label: "Élevée", tone: "warning" },
   urgent: { label: "Urgente", tone: "error" },
-};
-
-export const DOCUMENT_REVIEW_LABELS: Record<DocumentReviewStatus, { label: string; tone: "neutral" | "info" | "warning" | "success" | "error" }> = {
-  pending_review: { label: "À examiner", tone: "warning" },
-  accepted: { label: "Validé", tone: "success" },
-  classified: { label: "Classé", tone: "info" },
-  replacement_requested: { label: "Remplacement demandé", tone: "warning" },
-  rejected: { label: "Refusé", tone: "error" },
 };
 
 export const CONSULTATION_STATUS_LABELS: Record<ConsultationStatus, { label: string; tone: "neutral" | "info" | "warning" | "success" | "error" }> = {

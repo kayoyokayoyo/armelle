@@ -178,6 +178,7 @@ export function StatCard({
   icon,
   tone = "default",
   hint,
+  className,
 }: {
   label: string;
   value: number | string;
@@ -185,6 +186,7 @@ export function StatCard({
   icon: React.ReactNode;
   tone?: "default" | "info" | "warning" | "error" | "success";
   hint?: string;
+  className?: string;
 }) {
   const accentText =
     tone === "error"
@@ -207,7 +209,10 @@ export function StatCard({
   return (
     <Link
       href={href}
-      className="group block rounded-[var(--radius-lg)] border border-border-subtle bg-white p-4 shadow-[var(--shadow-sm)] transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-md)] sm:p-5"
+      className={cn(
+        "group block rounded-[var(--radius-lg)] border border-border-subtle bg-white p-4 shadow-[var(--shadow-sm)] transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:shadow-[var(--shadow-md)] sm:p-5",
+        className
+      )}
     >
       <div className="flex items-center justify-between gap-2">
         <p className="truncate text-xs font-medium text-muted-soft">{label}</p>

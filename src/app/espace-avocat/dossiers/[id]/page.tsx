@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { requireLawyer } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
@@ -34,7 +34,7 @@ export default async function CaseDetailPage({
 
   if (!caseRecord) notFound();
 
-  const [stepsRes, partiesRes, eventsRes, notesRes, statusHistRes, docsRes] =
+  const [stepsRes, partiesRes, eventsRes, notesRes, statusHistRes] =
     await Promise.all([
       caseRecord.workflow_template_id
         ? supabase
@@ -63,11 +63,6 @@ export default async function CaseDetailPage({
         .select("*")
         .eq("case_id", id)
         .order("changed_at", { ascending: false }),
-      supabase
-        .from("documents")
-        .select("id, title, visibility, review_status, created_at")
-        .eq("case_id", id)
-        .order("created_at", { ascending: false }),
     ]);
 
   const statusMeta = CASE_STATUS_LABELS[caseRecord.status as CaseStatusValue];
@@ -149,41 +144,6 @@ export default async function CaseDetailPage({
                 </dd>
               </div>
             </dl>
-          </Panel>
-
-          <Panel
-            title={`Documents (${docsRes.data?.length ?? 0})`}
-            action={
-              <Link
-                href="/espace-avocat/documents"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-action-500 hover:underline"
-              >
-                <span>Gérer</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            }
-            contentClassName="p-0 sm:p-0"
-          >
-            {!docsRes.data || docsRes.data.length === 0 ? (
-              <div className="p-5">
-                <p className="text-xs text-muted-soft">
-                  Aucun document rattaché.
-                </p>
-              </div>
-            ) : (
-              <div className="divide-y divide-border-subtle">
-                {docsRes.data.map((d) => (
-                  <div key={d.id} className="px-5 py-3 text-xs">
-                    <p className="truncate font-semibold text-foreground">
-                      {d.title}
-                    </p>
-                    <p className="mt-0.5 text-muted-soft">
-                      {d.visibility === "shared" ? "Partagé client" : "Privé"}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
           </Panel>
         </div>
       </div>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   Calendar,
-  FileText,
   FolderKanban,
   Plus,
   Scale,
@@ -38,7 +37,6 @@ export default async function LawyerDashboardPage() {
 
   let activeCasesCount = 0;
   let pendingConsultsCount = 0;
-  let pendingDocsCount = 0;
   let upcomingEventsCount = 0;
   let recentCases: DashboardCaseRow[] = [];
   let statusCounts: Record<string, number> = {};
@@ -55,7 +53,6 @@ export default async function LawyerDashboardPage() {
     const [
       casesCountRes,
       consultsCountRes,
-      docsCountRes,
       eventsCountRes,
       casesListRes,
       allCasesStatusRes,
@@ -74,10 +71,6 @@ export default async function LawyerDashboardPage() {
         .from("consultation_requests")
         .select("id", { count: "exact", head: true })
         .in("status", ["new", "under_review", "needs_clarification"]),
-      supabase
-        .from("documents")
-        .select("id", { count: "exact", head: true })
-        .eq("review_status", "pending_review"),
       supabase
         .from("calendar_events")
         .select("id", { count: "exact", head: true })
@@ -103,7 +96,6 @@ export default async function LawyerDashboardPage() {
 
     activeCasesCount = casesCountRes.count ?? 0;
     pendingConsultsCount = consultsCountRes.count ?? 0;
-    pendingDocsCount = docsCountRes.count ?? 0;
     upcomingEventsCount = eventsCountRes.count ?? 0;
 
     const rawCases = (casesListRes.data ?? []) as unknown as Array<{
@@ -187,8 +179,8 @@ export default async function LawyerDashboardPage() {
         }
       />
 
-      {/* 4 KPI cards épurées façon Landry Net */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {/* 3 KPI cards : 2 côte à côte + 1 pleine largeur sur mobile, 3 colonnes sur desktop */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         <StatCard
           label="Dossiers actifs"
           value={activeCasesCount}
@@ -204,20 +196,13 @@ export default async function LawyerDashboardPage() {
           icon={<Scale className="h-4 w-4" aria-hidden="true" />}
         />
         <StatCard
-          label="Documents"
-          value={pendingDocsCount}
-          href="/espace-avocat/documents"
-          tone={pendingDocsCount > 0 ? "info" : "default"}
-          hint={pendingDocsCount > 0 ? "À valider" : "Validés"}
-          icon={<FileText className="h-4 w-4" aria-hidden="true" />}
-        />
-        <StatCard
           label="Rendez-vous"
           value={upcomingEventsCount}
           href="/espace-avocat/agenda"
           tone={upcomingEventsCount > 0 ? "info" : "default"}
           hint={upcomingEventsCount > 0 ? "À venir" : "Aucun prévu"}
           icon={<Calendar className="h-4 w-4" aria-hidden="true" />}
+          className="col-span-2 sm:col-span-1"
         />
       </div>
 

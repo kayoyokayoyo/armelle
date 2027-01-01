@@ -73,12 +73,6 @@ export default async function EspaceClientLayout({
       group: "Suivi",
     },
     {
-      label: "Documents",
-      href: "/espace-client/documents",
-      icon: "documents",
-      group: "Échanges",
-    },
-    {
       label: "Messagerie",
       href: "/espace-client/messagerie",
       icon: "messages",
@@ -96,7 +90,6 @@ export default async function EspaceClientLayout({
     { label: "Accueil", href: "/espace-client", icon: "dashboard" },
     { label: "Dossiers", href: "/espace-client/dossiers", icon: "cases" },
     { label: "RDV", href: "/espace-client/rendez-vous", icon: "agenda" },
-    { label: "Docs", href: "/espace-client/documents", icon: "documents" },
     { label: "Messages", href: "/espace-client/messagerie", icon: "messages" },
   ];
 

@@ -6,7 +6,6 @@ import {
   Bell,
   Calendar,
   CheckCheck,
-  FileText,
   FolderKanban,
   MessageSquare,
   Scale,
@@ -42,9 +41,6 @@ function getNotificationIcon(entityType: string | null, kind: string) {
   }
   if (key.includes("consultation")) {
     return Scale;
-  }
-  if (key.includes("document")) {
-    return FileText;
   }
   if (key.includes("message") || key.includes("conversation")) {
     return MessageSquare;

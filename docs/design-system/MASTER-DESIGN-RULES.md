@@ -34,7 +34,7 @@ Direction visuelle **Editorial Clarity** : une interface claire, aérée, contem
 - **Présentation exclusivement institutionnelle** : aucun nom de personne dans l'interface publique, les titres, les métadonnées ou les images de partage.
 - **Aucun faux témoignage** : la section déontologique indique explicitement que seuls des témoignages réels et autorisés peuvent être publiés.
 - **Rôles uniquement** : Avocat (propriétaire/administrateur) et Client.
-- **Exclusions strictes** : aucun module financier, aucune page publique « Rendez-vous », aucune réservation automatique de créneau, aucun paiement en ligne.
+- **Exclusions strictes** : aucun module financier, aucune page publique « Rendez-vous », aucune réservation automatique de créneau, aucun paiement en ligne, aucun module Documents ni Modèles/Génération d'actes.
 
 ## 4. Documents compagnons
 

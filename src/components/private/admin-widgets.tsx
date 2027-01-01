@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   CalendarPlus,
-  FilePlus2,
   FolderPlus,
   Newspaper,
   UserPlus,
@@ -342,12 +341,6 @@ export function QuickActionsGrid() {
       label: "Rendez-vous",
       href: "/espace-avocat/agenda",
       icon: CalendarPlus,
-      primary: false,
-    },
-    {
-      label: "Documents",
-      href: "/espace-avocat/documents",
-      icon: FilePlus2,
       primary: false,
     },
     {
