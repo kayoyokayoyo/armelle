@@ -351,8 +351,8 @@ export function QuickActionsGrid() {
       primary: false,
     },
     {
-      label: "Actualité",
-      href: "/espace-avocat/actualites/nouveau",
+      label: "Actualités",
+      href: "/espace-avocat/actualites",
       icon: Newspaper,
       primary: false,
     },

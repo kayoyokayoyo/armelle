@@ -1,19 +1,27 @@
 /**
- * KMA JURIDIQUE — Réinitialisation contrôlée DEV + recréation des comptes.
+ * KMA Légal — Réinitialisation contrôlée DEV + recréation des comptes.
  *
  * Le script refuse toute exécution destructive sans :
  *   --target=DEV --confirm=RESET_DATA
  *
- * Les noms réels sont lus depuis scripts/reset-seed-config.json.
+ * Les noms réels sont lus depuis scripts/reset-seed-config.json (ignoré par Git).
  * Aucun nom fictif n'est généré automatiquement.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 
+const DEFAULT_LAWYER = {
+  email: "kabilaarmel@gmail.com",
+  password: "KMAlegal",
+  fullName: "Me KABILA MUTEKE ARMEL",
+};
+
 function loadEnvLocal() {
   const envPath = path.join(process.cwd(), ".env.local");
-  if (!fs.existsSync(envPath)) throw new Error(".env.local introuvable.");
+  if (!fs.existsSync(envPath)) {
+    throw new Error(".env.local introuvable à la racine du projet.");
+  }
   for (const line of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith("#") || !trimmed.includes("=")) continue;
@@ -30,12 +38,69 @@ function getArg(name) {
   return arg ? arg.slice(prefix.length) : null;
 }
 
+function splitFullName(fullName) {
+  const parts = String(fullName || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length <= 1) {
+    return { firstName: parts[0] || "", lastName: null };
+  }
+  return {
+    firstName: parts[0],
+    lastName: parts.slice(1).join(" "),
+  };
+}
+
+function collectValidationIssues(config, usingExampleConfig) {
+  const issues = [];
+
+  if (usingExampleConfig) {
+    issues.push(
+      "Le fichier local scripts/reset-seed-config.json n'existe pas encore (lecture de l'exemple)."
+    );
+  }
+
+  const lawyerEmail = String(config.lawyer?.email || DEFAULT_LAWYER.email).trim();
+  const lawyerName = String(config.lawyer?.fullName || DEFAULT_LAWYER.fullName).trim();
+  if (!lawyerEmail || !lawyerName) {
+    issues.push("Informations de l'avocat incomplètes (email / fullName).");
+  }
+
+  const clients = Array.isArray(config.clients) ? config.clients : [];
+  if (clients.length === 0) {
+    issues.push("Aucun client défini dans `clients`.");
+  }
+
+  const seenEmails = new Set();
+  for (const [index, client] of clients.entries()) {
+    const email = String(client?.email || "").trim().toLowerCase();
+    const fullName = String(client?.fullName || "").trim();
+    const label = email || `client #${index + 1}`;
+
+    if (!email) {
+      issues.push(`Adresse e-mail manquante pour le ${label}.`);
+    } else if (seenEmails.has(email)) {
+      issues.push(`Adresse e-mail en doublon : ${email}.`);
+    } else {
+      seenEmails.add(email);
+    }
+
+    if (!fullName) {
+      issues.push(`Nom complet manquant pour le client : ${label}.`);
+    }
+  }
+
+  return issues;
+}
+
+if (process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production") {
+  throw new Error("Sécurité : script interdit en environnement de production.");
+}
+
 loadEnvLocal();
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url || !serviceKey) {
-  throw new Error("NEXT_PUBLIC_SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont requis.");
+  throw new Error("NEXT_PUBLIC_SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont requis dans .env.local.");
 }
 
 const target = getArg("target") || process.env.RESET_TARGET;
@@ -46,39 +111,26 @@ if (!dryRun && (target !== "DEV" || confirm !== "RESET_DATA")) {
   throw new Error("Exécution refusée. Utilisez --target=DEV --confirm=RESET_DATA.");
 }
 
-const supabase = createClient(url, serviceKey, {
-  auth: { autoRefreshToken: false, persistSession: false },
-});
-
 const configPath = path.join(process.cwd(), "scripts", "reset-seed-config.json");
 const examplePath = path.join(process.cwd(), "scripts", "reset-seed-config.example.json");
-const selectedPath = fs.existsSync(configPath) ? configPath : examplePath;
-if (!fs.existsSync(selectedPath)) throw new Error("Configuration de remise à zéro introuvable.");
+const usingExampleConfig = !fs.existsSync(configPath);
+const selectedPath = usingExampleConfig ? examplePath : configPath;
+
+if (!fs.existsSync(selectedPath)) {
+  throw new Error("Aucun fichier de configuration trouvé (scripts/reset-seed-config.example.json manquant).");
+}
 
 const config = JSON.parse(fs.readFileSync(selectedPath, "utf8"));
 const lawyer = {
-  email: "kabilaarmel@gmail.com",
-  password: "KMAlegal",
-  fullName: config.lawyer?.fullName || "Me KABILA MUTEKE ARMEL",
+  email: String(config.lawyer?.email || DEFAULT_LAWYER.email).trim(),
+  password: String(config.lawyer?.password || DEFAULT_LAWYER.password),
+  fullName: String(config.lawyer?.fullName || DEFAULT_LAWYER.fullName).trim(),
 };
-
 const clients = Array.isArray(config.clients) ? config.clients : [];
 
-function validateSeedConfiguration() {
-  for (const client of clients) {
-    if (!client.email || !String(client.fullName || "").trim()) {
-      throw new Error(`Configuration incomplète pour le client : ${client.email || "adresse inconnue"}. Ajoutez son vrai nom complet.`);
-    }
-  }
-
-  const knownEmails = new Set(["kayoyolandry@gmail.com", "marketnet243@gmail.com"]);
-  const configuredEmails = new Set(clients.map((client) => String(client.email).toLowerCase()));
-  for (const email of knownEmails) {
-    if (!configuredEmails.has(email)) {
-      throw new Error(`Le compte ${email} doit être ajouté avec son vrai nom dans scripts/reset-seed-config.json.`);
-    }
-  }
-}
+const supabase = createClient(url, serviceKey, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
 
 const dynamicTables = [
   ["notification_deliveries", "id"],
@@ -105,7 +157,7 @@ const dynamicTables = [
   ["client_contacts", "id"],
   ["clients", "id"],
   ["audit_logs", "id"],
-  ["blog_post_tags", "id"],
+  ["blog_post_tags", "post_id"],
   ["blog_posts", "id"],
   ["user_roles", "user_id"],
   ["profiles", "id"],
@@ -142,7 +194,9 @@ async function ensureUser(email, password, fullName) {
     email_confirm: true,
     user_metadata: { full_name: fullName },
   });
-  if (error || !data.user) throw new Error(`Création du compte ${email} échouée : ${error?.message}`);
+  if (error || !data.user) {
+    throw new Error(`Création du compte ${email} échouée : ${error?.message || "utilisateur vide"}`);
+  }
   return data.user.id;
 }
 
@@ -172,7 +226,9 @@ async function deleteAuthUsers() {
   if (error) throw error;
   for (const user of data?.users || []) {
     const { error: deleteError } = await supabase.auth.admin.deleteUser(user.id);
-    if (deleteError) throw new Error(`Suppression Auth échouée pour ${user.email}: ${deleteError.message}`);
+    if (deleteError) {
+      throw new Error(`Suppression Auth échouée pour ${user.email}: ${deleteError.message}`);
+    }
   }
 }
 
@@ -204,13 +260,17 @@ async function seed() {
 
   for (let index = 0; index < clients.length; index += 1) {
     const client = clients[index];
-    const password = client.password || "KMAlegal";
-    const clientId = await ensureUser(client.email, password, client.fullName);
+    const email = String(client.email).trim();
+    const fullName = String(client.fullName).trim();
+    const password = String(client.password || "KMAlegal");
+    const { firstName, lastName } = splitFullName(fullName);
+
+    const clientId = await ensureUser(email, password, fullName);
 
     const { error: profileError } = await supabase.from("profiles").upsert({
       id: clientId,
-      email: client.email,
-      full_name: client.fullName,
+      email,
+      full_name: fullName,
       account_status: "active",
     });
     if (profileError) throw profileError;
@@ -223,48 +283,66 @@ async function seed() {
     if (roleError) throw roleError;
 
     const code = `CLI-${String(index + 1).padStart(3, "0")}`;
-    const { data: clientRow, error: clientError } = await supabase.from("clients").upsert({
-      user_id: clientId,
-      client_code: code,
-      client_type: "individual",
-      display_name: client.fullName,
-      first_name: client.fullName,
-      email: client.email,
-      city: "Kolwezi",
-      province: "Lualaba",
-      portal_status: "active",
-      created_by: lawyerId,
-    }, { onConflict: "client_code" }).select("id").single();
+    const { data: clientRow, error: clientError } = await supabase
+      .from("clients")
+      .upsert(
+        {
+          user_id: clientId,
+          client_code: code,
+          client_type: "individual",
+          display_name: fullName,
+          first_name: firstName,
+          last_name: lastName,
+          email,
+          city: "Kolwezi",
+          province: "Lualaba",
+          portal_status: "active",
+          created_by: lawyerId,
+        },
+        { onConflict: "client_code" }
+      )
+      .select("id")
+      .single();
     if (clientError) throw clientError;
 
     const reference = `KMA-CHECK-${String(index + 1).padStart(3, "0")}`;
-    const { data: caseRow, error: caseError } = await supabase.from("legal_cases").upsert({
-      reference,
-      client_id: clientRow.id,
-      domain_id: domainId,
-      case_type_id: typeId,
-      title: "Vérification du fonctionnement du dossier",
-      description: "Dossier de démonstration professionnelle destiné à la validation des espaces privé, documentaire et messagerie.",
-      client_summary: "Ce dossier permet de vérifier les fonctions de suivi, les documents et les échanges sécurisés.",
-      jurisdiction: "Kolwezi",
-      status: "open",
-      priority: "normal",
-      is_visible_to_client: true,
-      created_by: lawyerId,
-    }, { onConflict: "reference" }).select("id").single();
+    const { data: caseRow, error: caseError } = await supabase
+      .from("legal_cases")
+      .upsert(
+        {
+          reference,
+          client_id: clientRow.id,
+          domain_id: domainId,
+          case_type_id: typeId,
+          title: "Vérification du fonctionnement du dossier",
+          description:
+            "Dossier de démonstration professionnelle destiné à la validation des espaces privé, documentaire et messagerie.",
+          client_summary:
+            "Ce dossier permet de vérifier les fonctions de suivi, les documents et les échanges sécurisés.",
+          jurisdiction: "Kolwezi",
+          status: "open",
+          priority: "normal",
+          is_visible_to_client: true,
+          created_by: lawyerId,
+        },
+        { onConflict: "reference" }
+      )
+      .select("id")
+      .single();
     if (caseError) throw caseError;
 
-    await supabase.from("case_events").insert({
+    const { error: eventError } = await supabase.from("case_events").insert({
       case_id: caseRow.id,
       title: "Ouverture du dossier de vérification",
       description: "Création enregistrée pour vérifier le parcours de suivi du dossier.",
       is_visible_to_client: true,
       created_by: lawyerId,
     });
+    if (eventError) throw eventError;
 
     const now = new Date();
-    const inTwoDays = new Date(now.getTime() + 2 * 86400000).toISOString();
-    await supabase.from("calendar_events").insert({
+    const inTwoDays = new Date(now.getTime() + 2 * 86400000);
+    const { error: calendarError } = await supabase.from("calendar_events").insert({
       case_id: caseRow.id,
       client_id: clientRow.id,
       event_type: "consultation",
@@ -272,21 +350,27 @@ async function seed() {
       title: "Entretien de vérification",
       mode: "in_person",
       location: "Kolwezi",
-      starts_at: inTwoDays,
-      ends_at: new Date(now.getTime() + 2 * 86400000 + 3600000).toISOString(),
+      starts_at: inTwoDays.toISOString(),
+      ends_at: new Date(inTwoDays.getTime() + 3600000).toISOString(),
       is_visible_to_client: true,
       created_by: lawyerId,
     });
+    if (calendarError) throw calendarError;
 
-    const { data: conversation } = await supabase.from("conversations").insert({
-      client_id: clientRow.id,
-      case_id: caseRow.id,
-      subject: "Vérification de la messagerie",
-      created_by: lawyerId,
-    }).select("id").single();
+    const { data: conversation, error: conversationError } = await supabase
+      .from("conversations")
+      .insert({
+        client_id: clientRow.id,
+        case_id: caseRow.id,
+        subject: "Vérification de la messagerie",
+        created_by: lawyerId,
+      })
+      .select("id")
+      .single();
+    if (conversationError) throw conversationError;
 
     if (conversation) {
-      await supabase.from("messages").insert([
+      const { error: messagesError } = await supabase.from("messages").insert([
         {
           conversation_id: conversation.id,
           sender_id: lawyerId,
@@ -302,25 +386,56 @@ async function seed() {
           delivery_status: "delivered",
         },
       ]);
+      if (messagesError) throw messagesError;
     }
 
-    console.log(`- client recréé : ${client.email}`);
+    console.log(`- client recréé : ${fullName} <${email}>`);
+  }
+}
+
+function printSummary(issues) {
+  console.log("KMA Légal — Reset & Seed DEV");
+  console.log(`Configuration : ${path.relative(process.cwd(), selectedPath)}`);
+  console.log(`Avocat        : ${lawyer.fullName} <${lawyer.email}>`);
+  console.log(`Clients       : ${clients.length}`);
+  for (const client of clients) {
+    const email = String(client?.email || "(email manquant)").trim();
+    const fullName = String(client?.fullName || "").trim();
+    console.log(`  - ${fullName ? "[OK]" : "[MANQUANT]"} ${email}${fullName ? ` — ${fullName}` : " — fullName requis"}`);
+  }
+  console.log(`Tables ciblées : ${dynamicTables.length} | Buckets : ${buckets.length}`);
+
+  if (issues.length > 0) {
+    console.log("\nPoints à corriger avant exécution :");
+    for (const issue of issues) {
+      console.log(`  - ${issue}`);
+    }
+    if (usingExampleConfig) {
+      console.log("\nCommande rapide (PowerShell) :");
+      console.log("  Copy-Item scripts/reset-seed-config.example.json scripts/reset-seed-config.json");
+      console.log("  Puis renseignez les vrais noms complets (`fullName`) dans scripts/reset-seed-config.json.");
+    }
   }
 }
 
 async function main() {
-  console.log("KMA Légal — Reset & Seed DEV");
-  console.log(`Configuration : ${path.relative(process.cwd(), selectedPath)}`);
-  console.log(`Avocat : ${lawyer.email}`);
-  console.log(`Clients : ${clients.map((item) => item.email).join(", ")}`);
+  const issues = collectValidationIssues(config, usingExampleConfig);
+  printSummary(issues);
 
   if (dryRun) {
     console.log("\nMODE APERÇU — aucune modification n'a été effectuée.");
-    console.log("Pour exécuter réellement : --target=DEV --confirm=RESET_DATA");
+    if (issues.length === 0) {
+      console.log("Configuration valide. Pour exécuter réellement : pnpm db:reset-seed:dev");
+    } else {
+      console.log("Corrigez les points ci-dessus avant de lancer : pnpm db:reset-seed:dev");
+    }
     return;
   }
 
-  validateSeedConfiguration();
+  if (issues.length > 0) {
+    throw new Error("Configuration incomplète. Corrigez les points ci-dessus avant de relancer.");
+  }
+
   await emptyStorage();
   await emptyTables();
   await deleteAuthUsers();
@@ -332,6 +447,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error("❌ Échec :", error.message);
+  console.error("\n❌ Échec :", error.message);
   process.exit(1);
 });
