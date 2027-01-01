@@ -1,45 +1,13 @@
 -- ============================================================================
 -- KMA LÉGAL — Migration : Suppression complète du module Documents & Modèles
--- Retire tables, ENUMs, fonction helper, buckets Storage, paramètres,
--- notifications liées et préférence email_documents.
+-- Retire tables, ENUMs, fonction helper, paramètres, notifications liées
+-- et préférence email_documents.
 -- Conserve audit_logs pour traçabilité et conserve le bucket message-attachments.
+--
+-- Les buckets Storage ne sont pas manipulés directement depuis SQL : Supabase
+-- interdit les suppressions directes dans storage.objects/storage.buckets.
+-- Ils doivent être vidés puis supprimés via la Supabase Storage API.
 -- ============================================================================
-
--- 1. Stockage : vider puis supprimer les buckets documentaires et modèles
--- Supabase interdit les DELETE directs sur storage.objects. Les objets sont
--- supprimés via l'API Storage SQL, puis les buckets peuvent être retirés.
-DO $$
-DECLARE
-  bucket_name text;
-  object_name text;
-BEGIN
-  FOREACH bucket_name IN ARRAY ARRAY[
-    'case-documents',
-    'client-inbox',
-    'document-templates',
-    'generated-documents'
-  ]
-  LOOP
-    IF to_regprocedure('storage.delete_bucket(text)') IS NOT NULL THEN
-      PERFORM storage.delete_bucket(bucket_name);
-    ELSE
-      IF to_regprocedure('storage.delete_object(text,text)') IS NOT NULL THEN
-        FOR object_name IN
-          SELECT o.name
-          FROM storage.objects o
-          WHERE o.bucket_id = bucket_name
-        LOOP
-          PERFORM storage.delete_object(bucket_name, object_name);
-        END LOOP;
-      ELSIF to_regprocedure('storage.empty_bucket(text)') IS NOT NULL THEN
-        PERFORM storage.empty_bucket(bucket_name);
-      END IF;
-
-      DELETE FROM storage.buckets WHERE id = bucket_name;
-    END IF;
-  END LOOP;
-END
-$$;
 
 -- Mettre à jour la politique Storage avocat pour ne couvrir que message-attachments
 DROP POLICY IF EXISTS storage_lawyer_all ON storage.objects;
